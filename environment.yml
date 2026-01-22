@@ -1,0 +1,35 @@
+name: talent-match
+channels:
+  - conda-forge
+  - pytorch
+dependencies:
+  - python=3.11
+  - pip
+  - ipykernel
+
+  # Core numeric stack — keep in conda
+  - numpy
+  - scipy
+  - scikit-learn
+
+  # PyTorch (CPU-only)
+  - pytorch
+  - cpuonly
+
+  # Optional but useful for notebooks / PDFs
+  - matplotlib
+
+  - pip:
+      - openai==1.68.2
+      - langchain==0.3.21
+      - langchain-community==0.3.20
+      - langchain-openai==0.3.10
+      - chromadb==0.6.3
+      - huggingface_hub==0.29.3
+      - lark==1.2.2
+      - rank_bm25==0.2.2
+      - transformers==4.50.0
+      - pypdf==5.4.0
+      - markdown-pdf==1.7
+      - tiktoken==0.9.0
+      - sentence-transformers==4.0.0

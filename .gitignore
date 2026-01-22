@@ -1,0 +1,17 @@
+# env / caches
+.conda/
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+
+# secrets
+.env
+
+# outputs / local data
+outputs/
+data/processed/
+
+# OS/editor
+.DS_Store
+.vscode/
