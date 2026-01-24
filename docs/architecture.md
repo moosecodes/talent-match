@@ -1,8 +1,6 @@
-```md
 # Architecture
 
 ```mermaid
-
 flowchart TD
   A[Job Description PDF] --> B[PDF Loader + Normalize]
   B --> C[LLM: Skills Map Extraction]
