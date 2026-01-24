@@ -11,6 +11,7 @@ __pycache__/
 # outputs / local data
 outputs/
 data/processed/
+candidates/
 
 # OS/editor
 .DS_Store
