@@ -3,8 +3,11 @@
 __pycache__/
 .ipynb_checkpoints/
 *.pyc
+__MACOSX/
 
 .env
+
+candidate_rankings.csv
 
 candidates/
 Sample\ Resumes/
