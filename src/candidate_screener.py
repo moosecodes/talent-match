@@ -2,7 +2,7 @@
 AI-Powered Candidate Screening System
 A production-grade application for automated resume screening and candidate evaluation.
 
-Author: [Your Name]
+Author: Moosecodes<moosecodes@gmail.com>
 """
 
 import os
@@ -383,7 +383,7 @@ def main():
     if not Path(RESUMES_DIR).exists():
         print("Extracting resumes from ZIP...")
         with zipfile.ZipFile(RESUMES_ZIP, 'r') as zip_ref:
-            zip_ref.extractall("./")
+            zip_ref.extractall(root_dir)
 
     # Initialize screener
     screener = CandidateScreener(model="gpt-4o-mini", temperature=0)
