@@ -6,7 +6,6 @@ Author: [Your Name]
 """
 
 import os
-import sys
 import zipfile
 from pathlib import Path
 from typing import List, Optional, Type, TypeVar, Literal
@@ -16,8 +15,8 @@ from dotenv import load_dotenv
 from pydantic import BaseModel, Field, conint, constr
 from langchain_core.messages import SystemMessage, HumanMessage
 from langchain_openai import ChatOpenAI
-# from langchain.document_loaders import PyPDFLoader, Docx2txtLoader
-from langchain.document_loaders import PyPDFLoader, Docx2txtLoader
+from langchain_community.document_loaders import Docx2txtLoader
+from langchain_community.document_loaders import PyPDFLoader
 
 # Load environment variables
 load_dotenv()
@@ -295,6 +294,7 @@ Rules:
         print(f"\n[1/3] Extracting job requirements from: {job_description_path}")
         job_req = self.extract_job_requirements(job_description_path)
         print(f"✓ Extracted {len(job_req.core_skills)} core skill groups")
+        print(job_req.core_skills)
         print(f"  Role: {job_req.title or 'Not specified'}")
         print(f"  Seniority: {job_req.seniority}")
 
@@ -373,8 +373,8 @@ def main():
     JOB_DESCRIPTION = "/Users/moose/Developer/Portfolio Projects/Talent Match/src/job_descriptions/Job_Description_Artificial Intelligence Engineer.pdf"
     # JOB_DESCRIPTION = "/Users/moose/Developer/Portfolio Projects/Talent Match/src/job_descriptions/Job_Desription_Senior_Lead AI Developer.pdf"
 
-    RESUMES_ZIP = "/Users/moose/Developer/Portfolio Projects/Talent Match/src/candidates/Candidate_Resumes.zip"
-    RESUMES_DIR = "./Sample Resumes"
+    RESUMES_ZIP = "/Users/moose/Developer/Portfolio Projects/Talent Match/candidates/Candidate_Resumes.zip"
+    RESUMES_DIR = "/Users/moose/Developer/Portfolio Projects/Talent Match/Candidate_Resumes"
 
     # Extract resumes if needed
     if not Path(RESUMES_DIR).exists():

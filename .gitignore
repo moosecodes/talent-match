@@ -10,7 +10,7 @@ __MACOSX/
 candidate_rankings.csv
 
 candidates/
-Sample\ Resumes/
+Candidate_Resumes/
 
 .DS_Store
 .vscode/
