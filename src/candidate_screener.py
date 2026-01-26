@@ -389,7 +389,7 @@ def main():
     screener = CandidateScreener(model="gpt-4o-mini", temperature=0)
 
     # Run screening
-    results_df, job_req = screener.screen_candidates(
+    screening_results, job_req = screener.screen_candidates(
         job_description_path=JOB_DESCRIPTION,
         resumes_directory=RESUMES_DIR,
     )
@@ -398,13 +398,13 @@ def main():
     print("\n" + "=" * 80)
     print("TOP CANDIDATES")
     print("=" * 80)
-    summary = generate_selection_summary(results_df)
+    summary = generate_selection_summary(screening_results)
     print(summary)
 
     # Export results
-    export_results(results_df)
+    export_results(screening_results)
 
-    return results_df, job_req
+    return screening_results, job_req
 
 
 if __name__ == "__main__":
