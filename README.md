@@ -53,6 +53,8 @@ This project is designed as an Applied GenAI portfolio piece demonstrating LLM o
     └── Candidate_Resumes.zip    # Sample resume batch
 ```
 
+For detailed usage examples and advanced configurations, see [EXAMPLES.md](docs/EXAMPLES.md).
+
 ---
 
 # Architecture
@@ -177,6 +179,19 @@ TOP CANDIDATES
 resume_file,candidate_name,overall_fit_score,recommendation,strong_matches,gaps,red_flags,rationale
 jane_smith_resume.pdf,Jane Smith,87,Strong Yes,"Machine Learning, Python, TensorFlow","Limited NLP experience",—,"Strong ML engineering background..."
 ```
+
+### Visual Examples
+
+**Terminal Output**
+![Terminal Output](docs/images/terminal_output.png)
+*The system provides real-time progress updates and summary statistics*
+
+![Terminal Output](docs/images/terminal_output_2.png)
+*The system provides real-time progress updates and summary statistics*
+
+**CSV Results**
+![CSV Output](docs/images/csv_output.png)
+*Exported rankings include detailed evaluation metrics for each candidate*
 
 ---
 
@@ -329,7 +344,9 @@ MIT License - feel free to use this code for your own projects.
 
 ## 🤝 Contributing
 
-This is a portfolio project, but suggestions are welcome! Feel free to:
+This is a portfolio project, but suggestions are welcome! See [CONTRIBUTING.md](docs/CONTRIBUTING.md) for guidelines.
+
+Feel free to:
 - Open issues for bugs or enhancement ideas
 - Submit PRs for improvements
 - Share your own use cases

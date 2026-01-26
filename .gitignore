@@ -5,16 +5,19 @@ __pycache__/
 *.pyc
 __MACOSX/
 
-.env
-
-candidate_rankings.csv
+.vscode/
+src/notebooks/Sample*
 
 candidates/
 Candidate_Resumes/
 
+.env
+
+candidate_rankings.csv
+
 .DS_Store
-.vscode/
-src/notebooks/Sample*
+.AppleDouble
+.LSOverride
 
 *.zip
 *.pdf

@@ -294,18 +294,31 @@ Rules:
         print(f"\n[1/3] Extracting job requirements from: {job_description_path}")
         job_req = self.extract_job_requirements(job_description_path)
         print(f"✓ Extracted {len(job_req.core_skills)} core skill groups")
-        print(job_req.core_skills)
         print(f"  Role: {job_req.title or 'Not specified'}")
         print(f"  Seniority: {job_req.seniority}")
+        print("\n  Core Skills:")
+        for i, skill_group in enumerate(job_req.core_skills, 1):
+            print(f"    {i}. {skill_group.core_skill}")
+        if skill_group.additional_skills:
+            skills_str = ", ".join(skill_group.additional_skills)
+            print(f"       └─ Related: {skills_str}")
 
         # Load resume files
         print(f"\n[2/3] Loading resumes from: {resumes_directory}")
         resume_dir = Path(resumes_directory)
-        resume_files = [f for f in resume_dir.iterdir() if f.is_file()]
+
+        # Filter for valid resume files only
+        VALID_EXTENSIONS = {'.pdf', '.docx', '.doc'}
+        resume_files = [
+            f for f in resume_dir.iterdir()
+            if f.is_file()
+            and f.suffix.lower() in VALID_EXTENSIONS
+            and not f.name.startswith('.')  # Skip hidden files like .DS_Store
+        ]
         print(f"✓ Found {len(resume_files)} resume files")
 
         # Evaluate each candidate
-        print(f"\n[3/3] Evaluating candidates...")
+        print("\n[3/3] Evaluating candidates...")
         evaluations = []
         for i, resume_path in enumerate(resume_files, 1):
             print(f"  [{i}/{len(resume_files)}] Processing: {resume_path.name}")
