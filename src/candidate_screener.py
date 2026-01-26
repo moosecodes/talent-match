@@ -370,11 +370,14 @@ def export_results(df: pd.DataFrame, output_path: str = "candidate_rankings.csv"
 def main():
     """Main execution function."""
     # Configuration
-    JOB_DESCRIPTION = "/Users/moose/Developer/Portfolio Projects/Talent Match/src/job_descriptions/Job_Description_Artificial Intelligence Engineer.pdf"
-    # JOB_DESCRIPTION = "/Users/moose/Developer/Portfolio Projects/Talent Match/src/job_descriptions/Job_Desription_Senior_Lead AI Developer.pdf"
+    source_dir = Path(__file__).parent
+    root_dir = source_dir.parent
 
-    RESUMES_ZIP = "/Users/moose/Developer/Portfolio Projects/Talent Match/candidates/Candidate_Resumes.zip"
-    RESUMES_DIR = "/Users/moose/Developer/Portfolio Projects/Talent Match/Candidate_Resumes"
+    JOB_DESCRIPTION = str(source_dir / "job_descriptions" / "Job_Description_Artificial Intelligence Engineer.pdf")
+    # JOB_DESCRIPTION = str(source_dir / "job_descriptions" / "Job_Description_Senior_Lead AI Developer.pdf")
+
+    RESUMES_ZIP = str(root_dir / "candidates" / "Candidate_Resumes.zip")
+    RESUMES_DIR = str(root_dir / "Candidate_Resumes")
 
     # Extract resumes if needed
     if not Path(RESUMES_DIR).exists():
