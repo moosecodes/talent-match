@@ -45,9 +45,9 @@ This project is designed as an Applied GenAI portfolio piece demonstrating LLM o
 ├── README.md
 ├── environment.yml              # Conda environment specification
 ├── docs/
-│   └── architecture.md          # System architecture diagram
+│   └── images/                  # assets for README.md
 ├── src/
-│   ├── candidate_screener.py   # Main application code
+│   ├── candidate_screener.py    # Main application code
 │   └── job_descriptions/        # Sample job description PDFs
 └── candidates/
     └── Candidate_Resumes.zip    # Sample resume batch
@@ -320,7 +320,7 @@ See [docs/architecture.md](docs/architecture.md) for detailed flow diagram.
 
 The repository includes sample data:
 - Job description: `src/job_descriptions/Job_Description_Artificial Intelligence Engineer.pdf`
-- Resumes: `candidates/Candidate_Resumes.zip` (15 anonymized resumes)
+- Resumes: `candidates/Candidate_Resumes.zip`
 
 Simply run the script as-is to see results with sample data.
 
