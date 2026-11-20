@@ -19,7 +19,7 @@ if [ "${1:-}" = "--env" ]; then ENV_FILE="$2"; fi
 HOST="${DEPLOY_HOST:-yesterbox}"   # SSH alias or user@host
 cd "$(git rev-parse --show-toplevel)"
 VERSION="$(git describe --tags --always "$REF")"
-SHA="$(git rev-parse --short "$REF")"
+SHA="$(git rev-parse --short "$REF^{commit}")"  # the commit, not an annotated tag object
 NAME="$VERSION-$SHA"
 UPLOADS='~/talent-match-uploads'
 
