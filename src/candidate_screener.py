@@ -21,12 +21,21 @@ from langchain_community.document_loaders import PyPDFLoader
 # Load environment variables
 load_dotenv()
 
-# Validate required environment variables
-if not os.getenv("OPENAI_API_KEY"):
-    raise ValueError("Missing OPENAI_API_KEY in environment variables")
+LLM_PROVIDER = os.getenv("LLM_PROVIDER", "openai").lower()  # openai | hf
+HF_TOKEN = os.getenv("HF_TOKEN")
 
-# Remove any conflicting base URL
-os.environ.pop("OPENAI_BASE_URL", None)
+if LLM_PROVIDER == "openai":
+    if not os.getenv("OPENAI_API_KEY"):
+        raise ValueError("Missing OPENAI_API_KEY")
+    os.environ.pop("OPENAI_BASE_URL", None)  # keep for OpenAI only
+elif LLM_PROVIDER == "hf":
+    if not HF_TOKEN:
+        raise ValueError("Missing HF_TOKEN")
+    # Hugging Face Inference Providers OpenAI-compatible router
+    os.environ["OPENAI_API_KEY"] = HF_TOKEN
+    os.environ["OPENAI_BASE_URL"] = "https://router.huggingface.co/v1"
+else:
+    raise ValueError(f"Invalid LLM_PROVIDER: {LLM_PROVIDER}")
 
 # Type variable for generic schema handling
 T = TypeVar("T", bound=BaseModel)
@@ -92,11 +101,11 @@ CANDIDATE_SYSTEM_PROMPT = (
 # ============================================================================
 # CORE FUNCTIONS
 # ============================================================================
-
 class CandidateScreener:
     """Main application class for AI-powered candidate screening."""
+    model = os.getenv("HF_MODEL") if LLM_PROVIDER == "hf" else os.getenv("OPENAI_MODEL", "gpt-4o-mini")
 
-    def __init__(self, model: str = "gpt-4o-mini", temperature: float = 0):
+    def __init__(self, model: str = model, temperature: float = 0):
         """Initialize the screener with LLM configuration."""
         self.llm = ChatOpenAI(model=model, temperature=temperature)
 
@@ -275,7 +284,7 @@ Rules:
         self,
         job_description_path: str,
         resumes_directory: str,
-    ) -> pd.DataFrame:
+    ) -> tuple[pd.DataFrame, "JobRequirements"]:
         """
         Screen all candidates in a directory against a job description.
 
@@ -299,9 +308,9 @@ Rules:
         print("\n  Core Skills:")
         for i, skill_group in enumerate(job_req.core_skills, 1):
             print(f"    {i}. {skill_group.core_skill}")
-        if skill_group.additional_skills:
-            skills_str = ", ".join(skill_group.additional_skills)
-            print(f"       └─ Related: {skills_str}")
+            if skill_group.additional_skills:
+                skills_str = ", ".join(skill_group.additional_skills)
+                print(f"       └─ Related: {skills_str}")
 
         # Load resume files
         print(f"\n[2/3] Loading resumes from: {resumes_directory}")

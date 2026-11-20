@@ -4,6 +4,7 @@ __pycache__/
 .ipynb_checkpoints/
 *.pyc
 __MACOSX/
+.mypy_cache
 
 .vscode/
 src/notebooks/Sample*
