@@ -1,55 +1,39 @@
 #!/usr/bin/env bash
-# Deploy a git ref to the droplet.
+# Deploy a git ref to talent.moosecodes.net.
 #
-#   deploy/deploy.sh            # deploy HEAD
-#   deploy/deploy.sh v1.0.0     # deploy a tag
+#   deploy/deploy.sh                           # deploy HEAD
+#   deploy/deploy.sh v1.0.0                    # deploy a tag
+#   deploy/deploy.sh v1.0.0 --env talent.env   # also install/replace the secrets file
 #
-# Ships `git archive` of the ref over SSH (the repo is private, so the droplet
-# never needs GitHub credentials), builds the image there, and switches the
-# `current` symlink only after the new container passes its health check.
+# Uploads `git archive` of the ref to the deploy user's home (the repo is
+# private, so the droplet never needs GitHub credentials), then runs
+# deploy/remote-deploy.sh with sudo. You'll be asked for the deploy user's
+# sudo password once.
 set -euo pipefail
 
 REF="${1:-HEAD}"
-HOST="${DEPLOY_HOST:-yesterbox}"          # SSH alias or user@host
-BASE="${DEPLOY_DIR:-/opt/talent-match}"
-PORT="${TALENT_PORT:-8100}"
-KEEP=5
+shift || true
+ENV_FILE=""
+if [ "${1:-}" = "--env" ]; then ENV_FILE="$2"; fi
 
+HOST="${DEPLOY_HOST:-yesterbox}"   # SSH alias or user@host
 cd "$(git rev-parse --show-toplevel)"
 VERSION="$(git describe --tags --always "$REF")"
 SHA="$(git rev-parse --short "$REF")"
-RELEASE="$BASE/releases/$VERSION-$SHA"
+NAME="$VERSION-$SHA"
+UPLOADS='~/talent-match-uploads'
 
-echo "Deploying $VERSION ($SHA) to $HOST:$RELEASE"
+if [ -n "$(git status --porcelain)" ] && [ "$REF" = "HEAD" ]; then
+  echo "Note: uncommitted changes are NOT deployed (git archive uses the commit)."
+fi
 
-git archive --format=tar.gz "$REF" | ssh "$HOST" "
-  set -euo pipefail
-  test -f '$BASE/shared/talent.env' || { echo 'Missing $BASE/shared/talent.env'; exit 1; }
-  mkdir -p '$RELEASE' && tar -xz -C '$RELEASE'
-  cd '$RELEASE'
-  export TALENT_VERSION='$VERSION' TALENT_PORT='$PORT' TALENT_ENV_FILE='$BASE/shared/talent.env'
-  docker compose -f deploy/compose.production.yaml build
-  docker compose -f deploy/compose.production.yaml up -d --remove-orphans
+echo "Uploading $NAME to $HOST"
+ssh "$HOST" "mkdir -p $UPLOADS && chmod 700 $UPLOADS"
+git archive --format=tar.gz "$REF" | ssh "$HOST" "cat > $UPLOADS/$NAME.tar.gz"
+git show "$REF:deploy/remote-deploy.sh" | ssh "$HOST" "cat > $UPLOADS/remote-deploy.sh"
+if [ -n "$ENV_FILE" ]; then
+  ssh "$HOST" "umask 077 && cat > $UPLOADS/talent.env" < "$ENV_FILE"
+fi
 
-  echo 'Waiting for health check...'
-  for i in \$(seq 1 30); do
-    if curl -fsS 'http://127.0.0.1:$PORT/api/health' >/dev/null 2>&1; then
-      ln -sfn '$RELEASE' '$BASE/current'
-      echo \"Healthy: \$(curl -fsS http://127.0.0.1:$PORT/api/health)\"
-      ls -1dt '$BASE'/releases/* | tail -n +$((KEEP + 1)) | xargs -r rm -rf
-      docker image prune -f >/dev/null
-      exit 0
-    fi
-    sleep 2
-  done
-
-  echo 'Health check failed. Recent logs:'
-  docker compose -f deploy/compose.production.yaml logs --tail 50
-  if [ -L '$BASE/current' ]; then
-    echo 'Rolling back to the previous release...'
-    cd \"\$(readlink -f '$BASE/current')\"
-    export TALENT_VERSION=\"\$(basename \"\$PWD\" | sed 's/-[^-]*\$//')\"
-    docker compose -f deploy/compose.production.yaml up -d
-  fi
-  exit 1
-"
+echo "Running the deploy on $HOST (sudo password needed)"
+ssh -t "$HOST" "sudo bash $UPLOADS/remote-deploy.sh '$NAME' \$HOME/talent-match-uploads/$NAME.tar.gz"

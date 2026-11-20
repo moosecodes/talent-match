@@ -1,5 +1,5 @@
 # Production stack for talent.moosecodes.net
-# Started by deploy/deploy.sh from /opt/talent-match/current on the droplet.
+# Started by deploy/remote-deploy.sh from /opt/talent-match/releases/<release>.
 name: talent-match
 
 services:
@@ -11,9 +11,11 @@ services:
     restart: unless-stopped
     env_file:
       - ${TALENT_ENV_FILE:-/opt/talent-match/shared/talent.env}
-    # Only reachable from the droplet itself; Caddy proxies to it.
+    # Published only on the gateway of the Docker network the Caddy (edge)
+    # container lives on, so Caddy can reach it but the internet can't.
+    # Same pattern as the RAG chatbot. Use 127.0.0.1 for a Caddy on the host.
     ports:
-      - "127.0.0.1:${TALENT_PORT:-8100}:8000"
+      - "${TALENT_BIND:-127.0.0.1}:${TALENT_PORT:-8100}:8000"
     read_only: true
     tmpfs:
       - /tmp:size=256m

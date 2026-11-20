@@ -1,71 +1,89 @@
 # Deployment
 
 Talent Match runs as one Docker container on the `yesterbox-prod-01` droplet,
-next to Yesterbox and the RAG chatbot. The droplet's existing Caddy server
-terminates HTTPS and proxies `talent.moosecodes.net` to the container.
+next to Yesterbox and the RAG chatbot. HTTPS is handled by the Caddy server in
+the Yesterbox `edge` container, which owns ports 80/443 for every site on the
+droplet.
 
 ```
-Internet ──443──> Caddy (droplet) ──127.0.0.1:8100──> talent-match container (uvicorn :8000)
-                                                       ├─ /api/*   FastAPI
-                                                       └─ /*       React build
+Internet ──443──> Caddy (yesterbox "edge" container, 172.30.77.10)
+                     │  reverse_proxy 172.30.77.1:8100
+                     ▼
+              talent-match container (uvicorn :8000)
+               ├─ /api/*   FastAPI
+               └─ /*       React build
 ```
+
+The container's port is published only on `172.30.77.1`, the gateway of the
+Docker network Caddy lives on, the same way the RAG chatbot uses `:8090`.
+Caddy can reach it; the internet can't.
 
 | What | Where |
 |---|---|
 | Releases | `/opt/talent-match/releases/<version>-<sha>` (last 5 kept) |
 | Current release | `/opt/talent-match/current` (symlink) |
-| Secrets | `/opt/talent-match/shared/talent.env` (mode 600, never in git) |
-| Compose file | `deploy/compose.production.yaml` |
-| Caddy site block | `deploy/Caddyfile.talent` |
-| Host port | `127.0.0.1:8100` (not reachable from outside) |
+| Secrets | `/opt/talent-match/shared/talent.env` (root, mode 600, never in git) |
+| Compose file | `deploy/compose.production.yaml` (project name `talent-match`) |
+| Caddy site block | `deploy/Caddyfile.talent`, appended to `/opt/yesterbox/app/deploy/Caddyfile` |
+| Port | `172.30.77.1:8100` |
 
-## One-time setup
+## Before the first deploy
 
-1. **DNS**: add an `A` record `talent` → `107.170.64.16` for `moosecodes.net`.
-2. **Server folders and secrets file**:
-   ```bash
-   ssh yesterbox 'bash -s' < deploy/setup-server.sh
-   ssh yesterbox 'nano /opt/talent-match/shared/talent.env'   # add OPENAI_API_KEY, ACCESS_CODES
-   ```
-   See `deploy/talent.env.example` for every setting.
-3. **Caddy**: add the block from `deploy/Caddyfile.talent` to the droplet's
-   Caddyfile and reload Caddy. If Caddy runs in a container instead of on the
-   host, use `reverse_proxy host.docker.internal:8100` (with
-   `extra_hosts: ["host.docker.internal:host-gateway"]` on the Caddy service),
-   or attach both containers to a shared Docker network.
-4. **OpenAI spending limit**: set a monthly budget in the OpenAI dashboard.
+1. **DNS**: add an `A` record `talent` → `107.170.64.16` for `moosecodes.net`,
+   and wait until `dig +short talent.moosecodes.net` returns it. Caddy needs it
+   to get the HTTPS certificate.
+2. **Secrets file**: copy `deploy/talent.env.example`, fill in
+   `OPENAI_API_KEY` and `ACCESS_CODES`, and pass it with `--env` on the first
+   deploy (or whenever it changes).
+3. **OpenAI spending limit**: set a monthly budget in the OpenAI dashboard.
    The app's own limits (`SCREENINGS_PER_DAY` and friends) are a second line of
    defense.
 
 ## Deploying
 
-From your laptop:
+From your laptop (the SSH key must be loaded: `ssh-add ~/.ssh/yesterbox_do`):
 
 ```bash
-deploy/deploy.sh v1.0.0      # or HEAD
+deploy/deploy.sh v1.0.0 --env ~/secure/talent.env   # first deploy
+deploy/deploy.sh v1.0.1                             # later deploys
 ```
 
-It ships `git archive` of the ref over SSH, builds the image on the droplet,
-starts it, waits for `/api/health`, and only then switches `current`. If the
-health check fails it prints the logs and restarts the previous release.
+You'll be asked for the deploy user's sudo password once. The script:
 
-From GitHub Actions: push a tag like `v1.0.1`. `.github/workflows/deploy.yml`
-runs the tests and then the same script. It needs three repository secrets:
-`DEPLOY_SSH_KEY`, `DEPLOY_HOST` (`deploy@107.170.64.16`) and
-`DEPLOY_KNOWN_HOSTS` (`ssh-keyscan 107.170.64.16`).
+1. uploads `git archive` of the ref to `~/talent-match-uploads/` (the repo is
+   private, so the droplet never needs GitHub credentials);
+2. runs `deploy/remote-deploy.sh` with sudo, which creates `/opt/talent-match`
+   on first run, installs the secrets file, builds the image and starts the
+   container;
+3. waits for `/api/health`, then switches `current`. If the health check fails
+   it prints the logs and restarts the previous release;
+4. on the first deploy only, backs up the shared Caddyfile, appends the
+   `talent.moosecodes.net` block, validates it inside the Caddy container and
+   reloads Caddy. If validation fails it restores the backup, so Yesterbox and
+   the RAG chatbot are never left with a broken config.
+
+### Deploying from GitHub Actions (optional)
+
+`.github/workflows/deploy.yml` can run the same script, but only if the deploy
+user can run it without a sudo password. Because the script lives in a folder the
+deploy user can write to, that gives anyone holding the deploy SSH key root on
+the droplet, so it's off by default. To turn it on, add
+`/etc/sudoers.d/talent-match` with
+`deploy ALL=(root) NOPASSWD: /usr/bin/bash /home/deploy/talent-match-uploads/remote-deploy.sh *`
+and the repository secrets `DEPLOY_SSH_KEY`, `DEPLOY_HOST`
+(`deploy@107.170.64.16`) and `DEPLOY_KNOWN_HOSTS` (`ssh-keyscan 107.170.64.16`).
 
 ## Operating it
 
 ```bash
 ssh yesterbox
-cd /opt/talent-match/current
-docker compose -f deploy/compose.production.yaml ps
-docker compose -f deploy/compose.production.yaml logs -f --tail 100
-curl -s 127.0.0.1:8100/api/health
+sudo docker ps --filter name=talent-match
+sudo docker logs -f --tail 100 talent-match-app-1
+curl -s 172.30.77.1:8100/api/health
 ```
 
-- **Rotate access codes**: edit `ACCESS_CODES` in `talent.env`, then
-  `docker compose -f deploy/compose.production.yaml up -d` (recreates the container).
+- **Rotate access codes or the API key**: edit your local copy of `talent.env`
+  and redeploy with `--env`.
 - **Turn live screening off**: set `ACCESS_CODES=` (empty). The demo keeps working.
 - **Resources**: the container is capped at 768 MB RAM and 1 CPU. It idles at
   roughly 150 MB.

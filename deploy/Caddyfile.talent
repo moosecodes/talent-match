@@ -1,20 +1,22 @@
-# Add this site block to the droplet's Caddyfile, then reload Caddy.
+# Site block appended to the Caddyfile of the Caddy that owns :80/:443 on the
+# droplet (the Yesterbox "edge" container). deploy/remote-deploy.sh adds it
+# once, validates the config, and reloads Caddy.
 talent.moosecodes.net {
-	# 25 resumes x 5 MB plus the job description, with headroom
-	request_body {
-		max_size 140MB
-	}
+    # 25 resumes x 5 MB plus the job description, with headroom
+    request_body {
+        max_size 140MB
+    }
 
-	# Don't compress the live progress stream (it must flush immediately)
-	@compressible not path /api/screenings/*/events
-	encode @compressible zstd gzip
+    # Don't compress the live progress stream (it must flush immediately)
+    @compressible not path /api/screenings/*/events
+    encode @compressible zstd gzip
 
-	header {
-		Strict-Transport-Security "max-age=31536000; includeSubDomains"
-		-Server
-	}
+    header {
+        Strict-Transport-Security "max-age=31536000"
+        -Server
+    }
 
-	reverse_proxy 127.0.0.1:8100 {
-		flush_interval -1
-	}
+    reverse_proxy 172.30.77.1:8100 {
+        flush_interval -1
+    }
 }

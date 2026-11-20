@@ -1,0 +1,1002 @@
+{
+  "id": "senior-lead-ai-developer",
+  "title": "Senior/Lead AI Developer",
+  "job_file": "Job_Desription_Senior_Lead AI Developer.pdf",
+  "model": "gpt-4o-mini",
+  "generated_at": "2026-11-20T19:32:17+00:00",
+  "requirements": {
+    "title": "Senior/Lead AI Developer",
+    "seniority": "Senior",
+    "core_skills": [
+      {
+        "core_skill": "Production AI Development",
+        "additional_skills": [
+          "Large Language Models (LLMs)",
+          "Retrieval-Augmented Generation (RAG)",
+          "OpenAI APIs",
+          "Anthropic",
+          "Google"
+        ]
+      },
+      {
+        "core_skill": "Data Pipeline Development",
+        "additional_skills": [
+          "Structured Data (SQL, CSV)",
+          "Unstructured Data (PDFs, documents, emails)"
+        ]
+      },
+      {
+        "core_skill": "Cloud Deployment",
+        "additional_skills": [
+          "Azure"
+        ]
+      },
+      {
+        "core_skill": "Quality Assurance in AI",
+        "additional_skills": [
+          "Evaluation methodologies",
+          "Hallucination mitigation",
+          "Drift detection"
+        ]
+      },
+      {
+        "core_skill": "Agentic Systems Development",
+        "additional_skills": [
+          "Multi-agent systems",
+          "Agent orchestration"
+        ]
+      },
+      {
+        "core_skill": "AI FinOps",
+        "additional_skills": [
+          "Cost management",
+          "Latency optimization",
+          "Throughput management"
+        ]
+      }
+    ],
+    "nice_to_have": [],
+    "must_have_constraints": [
+      "Full-time, US-based role",
+      "Ability to work PST \u00b1 4 hours",
+      "Professional references required"
+    ]
+  },
+  "results": [
+    {
+      "resume_file": "junior-software-developer - Template 15.pdf",
+      "truncated": false,
+      "candidate_name": "First Last",
+      "overall_fit_score": 55,
+      "strong_matches": [],
+      "gaps": [
+        "Production AI Development experience is not evident.",
+        "Experience with Large Language Models (LLMs) is not mentioned.",
+        "Experience with Retrieval-Augmented Generation (RAG) is not mentioned.",
+        "Experience with OpenAI APIs is not mentioned.",
+        "Experience with Anthropic is not mentioned.",
+        "Experience with Google is not mentioned.",
+        "Data Pipeline Development experience is not evident.",
+        "Experience with Structured Data (SQL, CSV) is not mentioned.",
+        "Experience with Unstructured Data (PDFs, documents, emails) is not mentioned.",
+        "Cloud Deployment experience is limited to Azure and AWS, but not specifically mentioned in the context of AI.",
+        "Quality Assurance in AI experience is not evident.",
+        "Experience with Evaluation methodologies, Hallucination mitigation, and Drift detection is not mentioned.",
+        "Agentic Systems Development experience is not evident.",
+        "Experience with Multi-agent systems and Agent orchestration is not mentioned.",
+        "AI FinOps experience is not evident.",
+        "Experience with Cost management, Latency optimization, and Throughput management is not mentioned."
+      ],
+      "red_flags": [],
+      "rationale": "The candidate has a background in software development and quality assurance but lacks specific experience in AI development and related technologies required for the Senior/Lead AI Developer role. There are no mentions of core skills such as Production AI Development, Data Pipeline Development, or Cloud Deployment in the context of AI. Overall, the candidate does not meet the core requirements for this position.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_fbrvwczl8sb8.docx",
+      "truncated": false,
+      "candidate_name": "Ivy Haddington",
+      "overall_fit_score": 55,
+      "strong_matches": [],
+      "gaps": [
+        "Production AI Development",
+        "Data Pipeline Development",
+        "Quality Assurance in AI",
+        "Agentic Systems Development",
+        "AI FinOps"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate has a strong background in systems engineering and cloud infrastructure but lacks specific experience in AI development and related technologies such as LLMs, RAG, and quality assurance methodologies in AI. There is no mention of experience with data pipelines or AI FinOps, which are critical for the role. Overall, the candidate's experience does not align closely with the core requirements for a Senior/Lead AI Developer position.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "5. Software Developer.pdf",
+      "truncated": false,
+      "candidate_name": "First Last",
+      "overall_fit_score": 50,
+      "strong_matches": [],
+      "gaps": [
+        "Production AI Development experience is not mentioned, specifically with LLMs, RAG, or OpenAI APIs.",
+        "No experience in Data Pipeline Development for unstructured data.",
+        "Cloud Deployment experience with Azure is not mentioned.",
+        "Quality Assurance in AI methodologies are not referenced.",
+        "No experience in Agentic Systems Development or AI FinOps."
+      ],
+      "red_flags": [],
+      "rationale": "The candidate has a background in software development but lacks specific experience in key areas required for the Senior/Lead AI Developer role, such as Production AI Development and Cloud Deployment. There is no mention of relevant AI technologies or methodologies, indicating a significant gap in the core skills needed for this position. Overall, the candidate does not meet the essential requirements for this role.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "senior-software-developer - Template 16.pdf",
+      "truncated": false,
+      "candidate_name": "First Last",
+      "overall_fit_score": 50,
+      "strong_matches": [],
+      "gaps": [
+        "Production AI Development experience is not mentioned.",
+        "Data Pipeline Development experience is not mentioned.",
+        "Cloud Deployment experience is not mentioned.",
+        "Quality Assurance in AI experience is not mentioned.",
+        "Agentic Systems Development experience is not mentioned.",
+        "AI FinOps experience is not mentioned."
+      ],
+      "red_flags": [],
+      "rationale": "The candidate has a strong background in software development and project management but lacks specific experience in the core areas required for the Senior/Lead AI Developer role. There is no mention of AI development, data pipelines, cloud deployment, or quality assurance methodologies related to AI, which are critical for this position. Overall, the candidate does not meet the core requirements for this role.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "angularjs-developer - Template 12.pdf",
+      "truncated": false,
+      "candidate_name": "First Last",
+      "overall_fit_score": 45,
+      "strong_matches": [],
+      "gaps": [
+        "Production AI Development",
+        "Data Pipeline Development",
+        "Cloud Deployment",
+        "Quality Assurance in AI",
+        "Agentic Systems Development",
+        "AI FinOps"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate's experience primarily focuses on web and mobile application development, with no demonstrated experience in AI development or related technologies such as LLMs, RAG, or cloud deployment on Azure. Additionally, there is no mention of data pipeline development or quality assurance methodologies specific to AI, indicating a significant gap in the required skills for the Senior/Lead AI Developer position.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "backend-developer - Template 9.pdf",
+      "truncated": false,
+      "candidate_name": "FIRST LAST",
+      "overall_fit_score": 45,
+      "strong_matches": [],
+      "gaps": [
+        "Production AI Development experience is not mentioned, including specific skills like LLMs, RAG, OpenAI APIs, Anthropic, or Google.",
+        "No experience in Data Pipeline Development for unstructured data (PDFs, documents, emails).",
+        "No mention of Cloud Deployment experience, specifically with Azure.",
+        "Quality Assurance in AI skills such as evaluation methodologies, hallucination mitigation, or drift detection are not present.",
+        "No experience in Agentic Systems Development or AI FinOps."
+      ],
+      "red_flags": [],
+      "rationale": "The candidate's resume does not demonstrate relevant experience in key areas required for the Senior/Lead AI Developer position, particularly in AI development, data pipeline development, and cloud deployment. The lack of specific AI-related skills and experience raises concerns about their fit for this role. Overall, the candidate appears to have a background more aligned with backend development rather than the specialized AI focus needed.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "backend-developer2 - Template 18.pdf",
+      "truncated": false,
+      "candidate_name": "First Last",
+      "overall_fit_score": 45,
+      "strong_matches": [],
+      "gaps": [
+        "Production AI Development experience",
+        "Experience with Large Language Models (LLMs)",
+        "Experience with Retrieval-Augmented Generation (RAG)",
+        "Experience with OpenAI APIs",
+        "Experience with Anthropic and Google technologies",
+        "Data Pipeline Development experience",
+        "Experience with Structured and Unstructured Data",
+        "Cloud Deployment experience, specifically Azure",
+        "Quality Assurance in AI methodologies",
+        "Agentic Systems Development experience",
+        "AI FinOps knowledge"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate's resume does not demonstrate any relevant experience in AI development, data pipelines, or cloud deployment, which are critical for the Senior/Lead AI Developer role. Additionally, there is no mention of working with large language models or AI quality assurance methodologies. Overall, the candidate lacks the necessary skills and experience for this position.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Copy of New template 3 - Software developer (Alt color).pdf",
+      "truncated": false,
+      "candidate_name": "First Last",
+      "overall_fit_score": 45,
+      "strong_matches": [],
+      "gaps": [
+        "Production AI Development experience",
+        "Data Pipeline Development experience",
+        "Cloud Deployment experience",
+        "Quality Assurance in AI experience",
+        "Agentic Systems Development experience",
+        "AI FinOps experience"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate has a background in software development and data analysis but lacks specific experience in AI development, data pipeline development, cloud deployment, and quality assurance in AI. The resume does not mention any relevant projects or skills related to the core requirements for the Senior/Lead AI Developer position. Overall, the candidate does not meet the essential qualifications for this role.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "node-js-developer - Template 11.pdf",
+      "truncated": false,
+      "candidate_name": "First LastNode",
+      "overall_fit_score": 45,
+      "strong_matches": [],
+      "gaps": [
+        "Production AI Development",
+        "Data Pipeline Development",
+        "Cloud Deployment",
+        "Quality Assurance in AI",
+        "Agentic Systems Development",
+        "AI FinOps"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate has extensive experience in back-end development and JavaScript but lacks any demonstrated experience in AI development, data pipelines, or cloud deployment, which are critical for the Senior/Lead AI Developer role. There is no mention of relevant AI technologies or methodologies, indicating a significant gap in the required skills for this position.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Node.js Developer.pdf",
+      "truncated": false,
+      "candidate_name": "First Last",
+      "overall_fit_score": 45,
+      "strong_matches": [],
+      "gaps": [
+        "Production AI Development experience is not mentioned.",
+        "Experience with Large Language Models (LLMs) is not mentioned.",
+        "Experience with Retrieval-Augmented Generation (RAG) is not mentioned.",
+        "Experience with OpenAI APIs is not mentioned.",
+        "Experience with Anthropic is not mentioned.",
+        "Experience with Google is not mentioned.",
+        "Data Pipeline Development experience is not mentioned.",
+        "Experience with Structured Data (SQL, CSV) is not mentioned.",
+        "Experience with Unstructured Data (PDFs, documents, emails) is not mentioned.",
+        "Cloud Deployment experience is limited to Azure Functions, but lacks depth in cloud deployment for AI.",
+        "Quality Assurance in AI experience is not mentioned.",
+        "Agentic Systems Development experience is not mentioned.",
+        "AI FinOps experience is not mentioned."
+      ],
+      "red_flags": [],
+      "rationale": "The candidate has a background in Node.js development and some experience with Azure, but lacks any direct experience or skills related to AI development, data pipelines, or quality assurance in AI. The absence of relevant AI technologies and methodologies indicates a significant gap in meeting the core requirements for the Senior/Lead AI Developer position. Overall, the candidate does not demonstrate the necessary qualifications for this role.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "nodejs-developer2 - Template 18.pdf",
+      "truncated": false,
+      "candidate_name": "First Last",
+      "overall_fit_score": 45,
+      "strong_matches": [],
+      "gaps": [
+        "Production AI Development experience",
+        "Data Pipeline Development experience",
+        "Cloud Deployment experience",
+        "Quality Assurance in AI experience",
+        "Agentic Systems Development experience",
+        "AI FinOps experience"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate's experience primarily revolves around Node.js development and mobile application development, with no demonstrated experience in AI development or related fields. There is a lack of relevant skills in production AI development, data pipeline development, cloud deployment, and quality assurance in AI, which are critical for the Senior/Lead AI Developer role. Overall, the candidate does not meet the core requirements for this position.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_8s9xonu4opt6.docx",
+      "truncated": false,
+      "candidate_name": "John Smith",
+      "overall_fit_score": 45,
+      "strong_matches": [],
+      "gaps": [
+        "Production AI Development",
+        "Data Pipeline Development",
+        "Cloud Deployment",
+        "Quality Assurance in AI",
+        "Agentic Systems Development",
+        "AI FinOps"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate has extensive experience in operations and business analysis but lacks specific experience in AI development, data pipeline development, and cloud deployment, which are critical for the role. There is no mention of relevant AI technologies or methodologies, indicating a significant gap in the required core skills. Overall, the candidate does not meet the essential qualifications for the Senior/Lead AI Developer position.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_erpv8brzk5h4.docx",
+      "truncated": false,
+      "candidate_name": "Ebony Moore",
+      "overall_fit_score": 45,
+      "strong_matches": [],
+      "gaps": [
+        "Production AI Development experience",
+        "Data Pipeline Development experience",
+        "Cloud Deployment experience",
+        "Quality Assurance in AI experience",
+        "Agentic Systems Development experience",
+        "AI FinOps experience"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate has a background in DevOps and systems engineering but lacks specific experience in AI development and related core skills required for the Senior/Lead AI Developer position. There is no mention of working with AI technologies, data pipelines, or cloud deployment specifically related to AI. Overall, the candidate does not meet the core requirements for this role.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_exsx77l6lmn8.docx",
+      "truncated": false,
+      "candidate_name": "Sofia Flores",
+      "overall_fit_score": 45,
+      "strong_matches": [],
+      "gaps": [
+        "Production AI Development experience",
+        "Data Pipeline Development experience",
+        "Cloud Deployment experience",
+        "Quality Assurance in AI experience",
+        "Agentic Systems Development experience",
+        "AI FinOps experience"
+      ],
+      "red_flags": [],
+      "rationale": "Sofia Flores has a background as a Software Architect but lacks specific experience in AI development, data pipeline development, cloud deployment, and quality assurance in AI, which are critical for the Senior/Lead AI Developer role. Her resume does not mention any relevant technologies or methodologies related to AI, nor does it demonstrate experience with the required core skills. Therefore, she does not meet the core requirements for this position.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_ga6lx0soy3dd.docx",
+      "truncated": false,
+      "candidate_name": "Gloria Cardon",
+      "overall_fit_score": 45,
+      "strong_matches": [],
+      "gaps": [
+        "Production AI Development",
+        "Data Pipeline Development",
+        "Cloud Deployment",
+        "Quality Assurance in AI",
+        "Agentic Systems Development",
+        "AI FinOps"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate has extensive experience in data analysis and business reporting but lacks specific experience in AI development, data pipeline development, cloud deployment, and quality assurance in AI. There is no mention of relevant technologies or methodologies related to the core skills required for the Senior/Lead AI Developer position. Overall, the candidate does not meet the core requirements for this role.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_hg1qiquj856n.docx",
+      "truncated": false,
+      "candidate_name": "Cody Fredrickson",
+      "overall_fit_score": 45,
+      "strong_matches": [],
+      "gaps": [
+        "Production AI Development experience",
+        "Data Pipeline Development experience with specific technologies",
+        "Cloud Deployment experience with Azure",
+        "Quality Assurance in AI methodologies",
+        "Agentic Systems Development experience",
+        "AI FinOps knowledge"
+      ],
+      "red_flags": [],
+      "rationale": "Cody has experience as a Hadoop Developer, primarily focused on managing and processing data, but lacks specific experience in AI development, particularly with the required technologies and methodologies. The resume does not indicate familiarity with production AI development, cloud deployment on Azure, or quality assurance practices in AI, which are critical for the role. Overall, the candidate does not meet the core requirements for the Senior/Lead AI Developer position.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "software-developer - Template 6.pdf",
+      "truncated": false,
+      "candidate_name": "FIRST LAST",
+      "overall_fit_score": 45,
+      "strong_matches": [],
+      "gaps": [
+        "Production AI Development",
+        "Data Pipeline Development",
+        "Cloud Deployment",
+        "Quality Assurance in AI",
+        "Agentic Systems Development",
+        "AI FinOps"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate's resume does not demonstrate any relevant experience or skills in AI development, data pipeline development, or cloud deployment, which are critical for the Senior/Lead AI Developer role. Additionally, there is no mention of experience with AI quality assurance or FinOps, indicating a significant gap in the required core skills. Overall, the candidate lacks the necessary qualifications for this position.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_3y048j6b0vst.docx",
+      "truncated": false,
+      "candidate_name": "Ivy Haddington",
+      "overall_fit_score": 40,
+      "strong_matches": [],
+      "gaps": [
+        "Production AI Development",
+        "Data Pipeline Development",
+        "Cloud Deployment",
+        "Quality Assurance in AI",
+        "Agentic Systems Development",
+        "AI FinOps"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate's resume does not demonstrate any relevant experience or skills in AI development, data pipeline development, or cloud deployment, which are critical for the Senior/Lead AI Developer role. Additionally, there is no mention of experience with large language models, quality assurance methodologies, or AI FinOps. Overall, the candidate lacks the necessary qualifications for this position.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_93r9tgip56zc.docx",
+      "truncated": false,
+      "candidate_name": "Ivy Haddington",
+      "overall_fit_score": 40,
+      "strong_matches": [],
+      "gaps": [
+        "Production AI Development",
+        "Data Pipeline Development",
+        "Cloud Deployment",
+        "Quality Assurance in AI",
+        "Agentic Systems Development",
+        "AI FinOps"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate's resume does not demonstrate any relevant experience or skills in AI development, data pipeline development, or cloud deployment, which are critical for the Senior/Lead AI Developer role. Additionally, there is no mention of experience with large language models, quality assurance methodologies, or AI FinOps. Overall, the candidate lacks the necessary qualifications for this position.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_axp7igng0euy.docx",
+      "truncated": false,
+      "candidate_name": "Cody Fredrickson",
+      "overall_fit_score": 40,
+      "strong_matches": [],
+      "gaps": [
+        "Production AI Development experience",
+        "Data Pipeline Development experience",
+        "Cloud Deployment experience",
+        "Quality Assurance in AI experience",
+        "Agentic Systems Development experience",
+        "AI FinOps experience"
+      ],
+      "red_flags": [],
+      "rationale": "Cody Fredrickson's resume indicates experience primarily as a Systems Analyst and Business Analyst, with no direct mention of AI development or related technologies. The lack of specific skills in production AI development, data pipeline development, cloud deployment, and quality assurance in AI suggests significant gaps in the core requirements for the Senior/Lead AI Developer position. Overall, the candidate does not meet the essential qualifications for this role.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_qmpqqwrcyl9k.docx",
+      "truncated": false,
+      "candidate_name": "Cody Fredrickson",
+      "overall_fit_score": 40,
+      "strong_matches": [],
+      "gaps": [
+        "Production AI Development",
+        "Data Pipeline Development",
+        "Cloud Deployment",
+        "Quality Assurance in AI",
+        "Agentic Systems Development",
+        "AI FinOps"
+      ],
+      "red_flags": [],
+      "rationale": "Cody's resume indicates experience in software development but lacks any specific mention of AI development, data pipelines, or cloud deployment, which are critical for the Senior/Lead AI Developer role. Additionally, there is no evidence of experience with the required AI technologies or methodologies. Overall, the candidate does not meet the core requirements for this position.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_v4h79rr0egxr.docx",
+      "truncated": false,
+      "candidate_name": "Sofia Flores",
+      "overall_fit_score": 40,
+      "strong_matches": [],
+      "gaps": [
+        "Production AI Development",
+        "Data Pipeline Development",
+        "Cloud Deployment",
+        "Quality Assurance in AI",
+        "Agentic Systems Development",
+        "AI FinOps"
+      ],
+      "red_flags": [],
+      "rationale": "Sofia Flores has experience as a Senior Engineer but lacks specific experience in AI development, data pipelines, and cloud deployment, which are critical for the Senior/Lead AI Developer role. Her resume does not mention any relevant AI technologies or methodologies, indicating a significant gap in the required skills. Overall, her background does not align with the core requirements of the position.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_xvzx85nhz6gw.docx",
+      "truncated": false,
+      "candidate_name": "John Smith",
+      "overall_fit_score": 40,
+      "strong_matches": [],
+      "gaps": [
+        "Production AI Development",
+        "Data Pipeline Development",
+        "Cloud Deployment",
+        "Quality Assurance in AI",
+        "Agentic Systems Development",
+        "AI FinOps"
+      ],
+      "red_flags": [
+        "No direct experience in AI development or related technologies",
+        "No evidence of working with LLMs, RAG, or OpenAI APIs",
+        "No experience with cloud deployment, specifically Azure"
+      ],
+      "rationale": "The candidate has extensive experience in IT project management but lacks any direct experience or skills related to AI development, data pipelines, or cloud deployment, which are critical for the Senior/Lead AI Developer role. There is no mention of relevant technologies such as LLMs or Azure, indicating a significant gap in the required qualifications.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "entry-level-software-developer  - Template 17.pdf",
+      "truncated": false,
+      "candidate_name": "First Last",
+      "overall_fit_score": 30,
+      "strong_matches": [],
+      "gaps": [
+        "Production AI Development",
+        "Data Pipeline Development",
+        "Cloud Deployment",
+        "Quality Assurance in AI",
+        "Agentic Systems Development",
+        "AI FinOps"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate has experience as a software developer but lacks any relevant experience in AI development, data pipeline development, or cloud deployment, which are critical for the Senior/Lead AI Developer role. Additionally, there is no mention of working with large language models, retrieval-augmented generation, or any of the specific AI-related skills required. Overall, the candidate does not meet the core requirements for this position.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "react-developer - Template 16 .pdf",
+      "truncated": false,
+      "candidate_name": "First Last",
+      "overall_fit_score": 30,
+      "strong_matches": [],
+      "gaps": [
+        "Production AI Development",
+        "Data Pipeline Development",
+        "Cloud Deployment",
+        "Quality Assurance in AI",
+        "Agentic Systems Development",
+        "AI FinOps"
+      ],
+      "red_flags": [
+        "No relevant AI development experience",
+        "No experience with cloud deployment specifically Azure",
+        "No mention of working with LLMs or RAG"
+      ],
+      "rationale": "The candidate has a strong background in web and mobile development but lacks any relevant experience in AI development, data pipelines, or cloud deployment, which are critical for the Senior/Lead AI Developer role. There is no evidence of familiarity with the specific technologies and methodologies required for this position, leading to a low overall fit score.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_1kv7tm6pfh6p.docx",
+      "truncated": false,
+      "candidate_name": "Sofia Flores",
+      "overall_fit_score": 30,
+      "strong_matches": [],
+      "gaps": [
+        "Production AI Development",
+        "Data Pipeline Development",
+        "Cloud Deployment",
+        "Quality Assurance in AI",
+        "Agentic Systems Development",
+        "AI FinOps"
+      ],
+      "red_flags": [],
+      "rationale": "Sofia Flores has experience as a Java Developer but lacks any relevant experience or skills in AI development, data pipelines, cloud deployment, or quality assurance in AI. Her background is primarily in web application development, which does not align with the core requirements for a Senior/Lead AI Developer role. Therefore, she does not meet the necessary qualifications for this position.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_1nqkcu5bghys.docx",
+      "truncated": false,
+      "candidate_name": "Kendra Handle",
+      "overall_fit_score": 30,
+      "strong_matches": [],
+      "gaps": [
+        "Production AI Development",
+        "Data Pipeline Development",
+        "Cloud Deployment",
+        "Quality Assurance in AI",
+        "Agentic Systems Development",
+        "AI FinOps"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate has a background in process engineering with no relevant experience in AI development or the specific technologies mentioned in the job requirements. There is no evidence of skills related to AI, data pipelines, cloud deployment, or quality assurance methodologies in AI. Overall, the candidate does not meet the core requirements for the Senior/Lead AI Developer position.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_35j7x2l8u5vm.docx",
+      "truncated": false,
+      "candidate_name": "Ivy Haddington",
+      "overall_fit_score": 30,
+      "strong_matches": [],
+      "gaps": [
+        "Production AI Development",
+        "Data Pipeline Development",
+        "Cloud Deployment",
+        "Quality Assurance in AI",
+        "Agentic Systems Development",
+        "AI FinOps"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate has experience as a Hadoop developer but lacks any direct experience or skills related to AI development, cloud deployment, or quality assurance in AI. There is no mention of working with large language models, data pipelines, or any of the specific technologies and methodologies required for the role. Overall, the candidate does not meet the core requirements for the Senior/Lead AI Developer position.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_5hlrwnr2nqie.docx",
+      "truncated": false,
+      "candidate_name": "Ebony Moore",
+      "overall_fit_score": 30,
+      "strong_matches": [],
+      "gaps": [
+        "Production AI Development",
+        "Data Pipeline Development",
+        "Cloud Deployment",
+        "Quality Assurance in AI",
+        "Agentic Systems Development",
+        "AI FinOps"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate's experience is primarily in technical support and help desk roles, with no demonstrated experience in AI development, data pipeline development, or cloud deployment. The resume lacks any mention of relevant skills or projects related to the core requirements for the Senior/Lead AI Developer position. Overall, the candidate does not meet the essential qualifications for this role.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_do38d5veb986.docx",
+      "truncated": false,
+      "candidate_name": "Cody Fredrickson",
+      "overall_fit_score": 30,
+      "strong_matches": [],
+      "gaps": [
+        "Production AI Development",
+        "Data Pipeline Development",
+        "Cloud Deployment",
+        "Quality Assurance in AI",
+        "Agentic Systems Development",
+        "AI FinOps"
+      ],
+      "red_flags": [
+        "Lack of relevant experience in AI development",
+        "No evidence of working with LLMs or related technologies",
+        "No experience in cloud deployment specifically with Azure"
+      ],
+      "rationale": "Cody Fredrickson's resume indicates experience primarily in support roles with a focus on cybersecurity and IT assistance, lacking any direct experience in AI development or related technologies. There are no mentions of production AI development, data pipeline development, or cloud deployment, which are critical for the Senior/Lead AI Developer position. Overall, the candidate does not meet the core requirements for this role.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_e0k2qv3kbos3.docx",
+      "truncated": false,
+      "candidate_name": "Ebony Moore",
+      "overall_fit_score": 30,
+      "strong_matches": [],
+      "gaps": [
+        "Production AI Development",
+        "Data Pipeline Development",
+        "Cloud Deployment",
+        "Quality Assurance in AI",
+        "Agentic Systems Development",
+        "AI FinOps"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate has extensive experience as a Senior Front-End Developer but lacks any relevant experience or skills in AI development, data pipelines, cloud deployment, or quality assurance in AI. There is no mention of working with large language models, retrieval-augmented generation, or any of the specific AI-related technologies listed in the job requirements. Overall, the candidate does not meet the core requirements for the Senior/Lead AI Developer position.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_h39w4msbujde.docx",
+      "truncated": false,
+      "candidate_name": "Ivy Haddington",
+      "overall_fit_score": 30,
+      "strong_matches": [],
+      "gaps": [
+        "Production AI Development",
+        "Data Pipeline Development",
+        "Cloud Deployment",
+        "Quality Assurance in AI",
+        "Agentic Systems Development",
+        "AI FinOps"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate has experience as an IT project manager but lacks any direct experience or skills related to AI development, data pipelines, cloud deployment, or quality assurance in AI. There is no mention of relevant technologies or methodologies that align with the job requirements. Overall, the candidate does not meet the core requirements for the Senior/Lead AI Developer position.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_iemj6oi15erf.docx",
+      "truncated": false,
+      "candidate_name": "Malik Rabb",
+      "overall_fit_score": 30,
+      "strong_matches": [],
+      "gaps": [
+        "Production AI Development",
+        "Data Pipeline Development",
+        "Cloud Deployment",
+        "Quality Assurance in AI",
+        "Agentic Systems Development",
+        "AI FinOps"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate has a background in systems administration with experience in managing Windows Server environments, but lacks any relevant experience or skills in AI development, data pipelines, cloud deployment, or quality assurance in AI. There are no mentions of working with large language models, retrieval-augmented generation, or any of the specific AI-related skills required for the position. Overall, the candidate does not meet the core requirements for the Senior/Lead AI Developer role.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_k33s9bfd17sf.docx",
+      "truncated": false,
+      "candidate_name": "Ebony Moore",
+      "overall_fit_score": 30,
+      "strong_matches": [],
+      "gaps": [
+        "Production AI Development",
+        "Data Pipeline Development",
+        "Cloud Deployment",
+        "Quality Assurance in AI",
+        "Agentic Systems Development",
+        "AI FinOps"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate's experience primarily focuses on system engineering and mechanical systems, with no relevant experience in AI development or the specific technologies mentioned in the job requirements. There is no evidence of skills related to data pipelines, cloud deployment, or AI quality assurance, which are critical for the role. Overall, the candidate does not meet the core requirements for the Senior/Lead AI Developer position.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_km2bi06tr4tg.docx",
+      "truncated": false,
+      "candidate_name": "Malik Rabb",
+      "overall_fit_score": 30,
+      "strong_matches": [],
+      "gaps": [
+        "Production AI Development",
+        "Data Pipeline Development",
+        "Cloud Deployment",
+        "Quality Assurance in AI",
+        "Agentic Systems Development",
+        "AI FinOps"
+      ],
+      "red_flags": [
+        "No experience in AI development or related technologies",
+        "No relevant certifications or training in AI"
+      ],
+      "rationale": "The candidate has extensive experience as a Senior iOS Developer but lacks any relevant experience or skills in AI development, data pipelines, cloud deployment, or quality assurance in AI. There are no mentions of working with large language models, retrieval-augmented generation, or any of the specific AI technologies listed in the job requirements. Overall, the candidate does not meet the core requirements for the Senior/Lead AI Developer position.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_l4oujxmbtjrm.docx",
+      "truncated": false,
+      "candidate_name": "John Smith",
+      "overall_fit_score": 30,
+      "strong_matches": [],
+      "gaps": [
+        "Production AI Development",
+        "Data Pipeline Development",
+        "Cloud Deployment",
+        "Quality Assurance in AI",
+        "Agentic Systems Development",
+        "AI FinOps"
+      ],
+      "red_flags": [
+        "No relevant experience in AI development or related fields",
+        "No evidence of working with large language models or cloud technologies"
+      ],
+      "rationale": "The candidate has extensive experience in help desk support but lacks any relevant experience in AI development, data pipeline development, or cloud deployment, which are critical for the Senior/Lead AI Developer role. There are no strong matches to the core skills required, and the candidate's background does not align with the job requirements.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_mjda4j9p88gr.docx",
+      "truncated": false,
+      "candidate_name": "Ebony Moore",
+      "overall_fit_score": 30,
+      "strong_matches": [],
+      "gaps": [
+        "Production AI Development",
+        "Data Pipeline Development",
+        "Cloud Deployment",
+        "Quality Assurance in AI",
+        "Agentic Systems Development",
+        "AI FinOps"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate has extensive experience as a Linux System Administrator but lacks any relevant experience or skills in AI development, data pipelines, cloud deployment, or quality assurance in AI. There is no mention of working with large language models, retrieval-augmented generation, or any of the specific AI-related technologies listed in the job requirements. Overall, the candidate does not meet the core requirements for the Senior/Lead AI Developer position.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_nfgqb08quk35.docx",
+      "truncated": false,
+      "candidate_name": "Ebony Moore",
+      "overall_fit_score": 30,
+      "strong_matches": [],
+      "gaps": [
+        "Production AI Development experience",
+        "Data Pipeline Development experience",
+        "Cloud Deployment experience",
+        "Quality Assurance in AI experience",
+        "Agentic Systems Development experience",
+        "AI FinOps experience"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate has a background as a Technical Program Manager with experience in product launches and project management, but lacks any direct experience or skills related to AI development, data pipelines, cloud deployment, or quality assurance in AI. This indicates a significant gap in the core skills required for the Senior/Lead AI Developer position. Overall, the candidate does not meet the essential qualifications for this role.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_njjxj8ippxqd.docx",
+      "truncated": false,
+      "candidate_name": "Leo Lopez",
+      "overall_fit_score": 30,
+      "strong_matches": [],
+      "gaps": [
+        "Production AI Development",
+        "Data Pipeline Development",
+        "Cloud Deployment",
+        "Quality Assurance in AI",
+        "Agentic Systems Development",
+        "AI FinOps"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate has a strong background in mechanical engineering but lacks any relevant experience or skills in AI development, data pipelines, cloud deployment, or quality assurance in AI. There are no mentions of working with large language models, retrieval-augmented generation, or any AI-related technologies. Overall, the candidate does not meet the core requirements for the Senior/Lead AI Developer position.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_nrhh2q0ps0d0.docx",
+      "truncated": false,
+      "candidate_name": "Cody Fredrickson",
+      "overall_fit_score": 30,
+      "strong_matches": [],
+      "gaps": [
+        "Production AI Development",
+        "Data Pipeline Development",
+        "Cloud Deployment",
+        "Quality Assurance in AI",
+        "Agentic Systems Development",
+        "AI FinOps"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate has a background in support and cybersecurity but lacks any relevant experience or skills in AI development, data pipeline development, or cloud deployment, which are critical for the Senior/Lead AI Developer role. There is no evidence of working with AI technologies or methodologies, which are essential for this position. Overall, the candidate does not meet the core requirements for the role.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_ot7ix71pfa9g.docx",
+      "truncated": false,
+      "candidate_name": "Cody Fredrickson",
+      "overall_fit_score": 30,
+      "strong_matches": [],
+      "gaps": [
+        "Production AI Development",
+        "Data Pipeline Development",
+        "Cloud Deployment",
+        "Quality Assurance in AI",
+        "Agentic Systems Development",
+        "AI FinOps"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate's experience primarily revolves around operations analysis and process management, with no demonstrated experience in AI development or related technologies. There is no mention of skills in production AI development, data pipelines, cloud deployment, or quality assurance in AI, which are critical for the role. Overall, the candidate does not meet the core requirements for the Senior/Lead AI Developer position.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_pmxofbx4unb0.docx",
+      "truncated": false,
+      "candidate_name": "John Smith",
+      "overall_fit_score": 30,
+      "strong_matches": [],
+      "gaps": [
+        "Production AI Development",
+        "Data Pipeline Development",
+        "Cloud Deployment",
+        "Quality Assurance in AI",
+        "Agentic Systems Development",
+        "AI FinOps"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate's experience as a Program Analyst does not align with the core requirements for a Senior/Lead AI Developer role. There is no evidence of experience in AI development, data pipeline development, or cloud deployment, which are critical for this position. Additionally, the candidate lacks relevant skills in quality assurance for AI and agentic systems development, indicating a significant gap in qualifications.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_qwo8wiytpu96.docx",
+      "truncated": false,
+      "candidate_name": "Ebony Moore",
+      "overall_fit_score": 30,
+      "strong_matches": [],
+      "gaps": [
+        "No experience in Production AI Development",
+        "No experience in Data Pipeline Development",
+        "No experience in Cloud Deployment",
+        "No experience in Quality Assurance in AI",
+        "No experience in Agentic Systems Development",
+        "No experience in AI FinOps"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate has a background in technical writing but lacks any relevant experience or skills in AI development, data pipelines, cloud deployment, or quality assurance in AI, which are critical for the Senior/Lead AI Developer role. The resume does not demonstrate any familiarity with the technologies or methodologies required for this position, indicating a poor match overall.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_r6e1p6jv7xzv.docx",
+      "truncated": false,
+      "candidate_name": "Ebony Moore",
+      "overall_fit_score": 30,
+      "strong_matches": [],
+      "gaps": [
+        "Production AI Development",
+        "Data Pipeline Development",
+        "Cloud Deployment",
+        "Quality Assurance in AI",
+        "Agentic Systems Development",
+        "AI FinOps"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate has a background in software development but lacks specific experience in AI development, data pipelines, cloud deployment, and quality assurance methodologies relevant to AI. There is no mention of working with large language models, retrieval-augmented generation, or any of the required additional skills. Overall, the candidate does not meet the core requirements for the Senior/Lead AI Developer position.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_rumkfzatnyoc.docx",
+      "truncated": false,
+      "candidate_name": "John Smith",
+      "overall_fit_score": 30,
+      "strong_matches": [],
+      "gaps": [
+        "Production AI Development",
+        "Data Pipeline Development",
+        "Cloud Deployment",
+        "Quality Assurance in AI",
+        "Agentic Systems Development",
+        "AI FinOps"
+      ],
+      "red_flags": [
+        "No direct experience in AI development or related fields",
+        "No evidence of working with LLMs, RAG, or OpenAI APIs",
+        "No relevant cloud deployment experience, specifically Azure"
+      ],
+      "rationale": "The candidate has a background in IT support but lacks any relevant experience in AI development, data pipeline development, or cloud deployment, which are critical for the Senior/Lead AI Developer role. Additionally, there is no mention of experience with quality assurance methodologies specific to AI or any of the required additional skills. Overall, the candidate does not meet the core requirements for this position.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_uswk9kp0976x.docx",
+      "truncated": false,
+      "candidate_name": "Cody Fredrickson",
+      "overall_fit_score": 20,
+      "strong_matches": [],
+      "gaps": [
+        "Production AI Development",
+        "Data Pipeline Development",
+        "Cloud Deployment",
+        "Quality Assurance in AI",
+        "Agentic Systems Development",
+        "AI FinOps"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate's experience is primarily in electrical systems and service technician roles, which do not align with the requirements for a Senior/Lead AI Developer position. There is no evidence of experience in AI development, data pipelines, cloud deployment, or any of the specified core skills. Overall, the candidate does not meet the necessary qualifications for this role.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_xjfy28m8mou3.docx",
+      "truncated": false,
+      "candidate_name": "Ivy Haddington",
+      "overall_fit_score": 20,
+      "strong_matches": [],
+      "gaps": [
+        "Production AI Development",
+        "Data Pipeline Development",
+        "Cloud Deployment",
+        "Quality Assurance in AI",
+        "Agentic Systems Development",
+        "AI FinOps"
+      ],
+      "red_flags": [
+        "No relevant experience in AI development or related fields",
+        "No evidence of working with large language models or AI technologies"
+      ],
+      "rationale": "The candidate has a background in iOS development with no relevant experience in AI development, data pipelines, or cloud deployment specifically related to AI. There are significant gaps in the core skills required for the Senior/Lead AI Developer position, and the candidate does not meet the necessary qualifications or experience for this role.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_zosnlz1cmq74.docx",
+      "truncated": false,
+      "candidate_name": "Ebony Moore",
+      "overall_fit_score": 20,
+      "strong_matches": [],
+      "gaps": [
+        "Production AI Development",
+        "Data Pipeline Development",
+        "Cloud Deployment",
+        "Quality Assurance in AI",
+        "Agentic Systems Development",
+        "AI FinOps"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate has a background in mechanical engineering and experience in project management, but lacks any relevant experience or skills in AI development, data pipelines, cloud deployment, or quality assurance in AI. There are no mentions of working with AI technologies or methodologies, which are critical for the Senior/Lead AI Developer role. Overall, the candidate does not meet the core requirements for this position.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_h98eflns2jdq.docx",
+      "truncated": false,
+      "candidate_name": "Cody Fredrickson",
+      "overall_fit_score": 10,
+      "strong_matches": [],
+      "gaps": [
+        "No experience in Production AI Development",
+        "No experience in Data Pipeline Development",
+        "No experience in Cloud Deployment",
+        "No experience in Quality Assurance in AI",
+        "No experience in Agentic Systems Development",
+        "No experience in AI FinOps"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate's resume indicates experience as a Service Technician, primarily focused on electrical systems, which is unrelated to the AI development role. There are no relevant skills or experiences that align with the core requirements of the Senior/Lead AI Developer position. Therefore, the candidate does not meet the necessary qualifications for this role.",
+      "recommendation": "No"
+    }
+  ],
+  "errors": [],
+  "summary_markdown": "### Top Pick: First Last (junior-software-developer - Template 15.pdf)\n- **Fit score:** 55 / 100\n- **Recommendation:** No\n- **Strong matches:** \u2014\n- **Gaps:** Production AI Development experience is not evident., Experience with Large Language Models (LLMs) is not mentioned., Experience with Retrieval-Augmented Generation (RAG) is not mentioned., Experience with OpenAI APIs is not mentioned., Experience with Anthropic is not mentioned., Experience with Google is not mentioned., Data Pipeline Development experience is not evident., Experience with Structured Data (SQL, CSV) is not mentioned., Experience with Unstructured Data (PDFs, documents, emails) is not mentioned., Cloud Deployment experience is limited to Azure and AWS, but not specifically mentioned in the context of AI., Quality Assurance in AI experience is not evident., Experience with Evaluation methodologies, Hallucination mitigation, and Drift detection is not mentioned., Agentic Systems Development experience is not evident., Experience with Multi-agent systems and Agent orchestration is not mentioned., AI FinOps experience is not evident., Experience with Cost management, Latency optimization, and Throughput management is not mentioned.\n- **Red flags:** \u2014\n- **Rationale:** The candidate has a background in software development and quality assurance but lacks specific experience in AI development and related technologies required for the Senior/Lead AI Developer role. There are no mentions of core skills such as Production AI Development, Data Pipeline Development, or Cloud Deployment in the context of AI. Overall, the candidate does not meet the core requirements for this position.\n\n### Runner-up #1: Ivy Haddington (Resume_fbrvwczl8sb8.docx)\n- **Fit score:** 55 / 100\n- **Recommendation:** No\n- **Strong matches:** \u2014\n- **Gaps:** Production AI Development, Data Pipeline Development, Quality Assurance in AI, Agentic Systems Development, AI FinOps\n- **Red flags:** \u2014\n- **Rationale:** The candidate has a strong background in systems engineering and cloud infrastructure but lacks specific experience in AI development and related technologies such as LLMs, RAG, and quality assurance methodologies in AI. There is no mention of experience with data pipelines or AI FinOps, which are critical for the role. Overall, the candidate's experience does not align closely with the core requirements for a Senior/Lead AI Developer position.\n\n### Runner-up #2: First Last (5. Software Developer.pdf)\n- **Fit score:** 50 / 100\n- **Recommendation:** No\n- **Strong matches:** \u2014\n- **Gaps:** Production AI Development experience is not mentioned, specifically with LLMs, RAG, or OpenAI APIs., No experience in Data Pipeline Development for unstructured data., Cloud Deployment experience with Azure is not mentioned., Quality Assurance in AI methodologies are not referenced., No experience in Agentic Systems Development or AI FinOps.\n- **Red flags:** \u2014\n- **Rationale:** The candidate has a background in software development but lacks specific experience in key areas required for the Senior/Lead AI Developer role, such as Production AI Development and Cloud Deployment. There is no mention of relevant AI technologies or methodologies, indicating a significant gap in the core skills needed for this position. Overall, the candidate does not meet the essential requirements for this role.\n",
+  "csv": "resume_file,candidate_name,overall_fit_score,recommendation,strong_matches,gaps,red_flags,rationale\njunior-software-developer - Template 15.pdf,First Last,55,No,,\"Production AI Development experience is not evident., Experience with Large Language Models (LLMs) is not mentioned., Experience with Retrieval-Augmented Generation (RAG) is not mentioned., Experience with OpenAI APIs is not mentioned., Experience with Anthropic is not mentioned., Experience with Google is not mentioned., Data Pipeline Development experience is not evident., Experience with Structured Data (SQL, CSV) is not mentioned., Experience with Unstructured Data (PDFs, documents, emails) is not mentioned., Cloud Deployment experience is limited to Azure and AWS, but not specifically mentioned in the context of AI., Quality Assurance in AI experience is not evident., Experience with Evaluation methodologies, Hallucination mitigation, and Drift detection is not mentioned., Agentic Systems Development experience is not evident., Experience with Multi-agent systems and Agent orchestration is not mentioned., AI FinOps experience is not evident., Experience with Cost management, Latency optimization, and Throughput management is not mentioned.\",,\"The candidate has a background in software development and quality assurance but lacks specific experience in AI development and related technologies required for the Senior/Lead AI Developer role. There are no mentions of core skills such as Production AI Development, Data Pipeline Development, or Cloud Deployment in the context of AI. Overall, the candidate does not meet the core requirements for this position.\"\nResume_fbrvwczl8sb8.docx,Ivy Haddington,55,No,,\"Production AI Development, Data Pipeline Development, Quality Assurance in AI, Agentic Systems Development, AI FinOps\",,\"The candidate has a strong background in systems engineering and cloud infrastructure but lacks specific experience in AI development and related technologies such as LLMs, RAG, and quality assurance methodologies in AI. There is no mention of experience with data pipelines or AI FinOps, which are critical for the role. Overall, the candidate's experience does not align closely with the core requirements for a Senior/Lead AI Developer position.\"\n5. Software Developer.pdf,First Last,50,No,,\"Production AI Development experience is not mentioned, specifically with LLMs, RAG, or OpenAI APIs., No experience in Data Pipeline Development for unstructured data., Cloud Deployment experience with Azure is not mentioned., Quality Assurance in AI methodologies are not referenced., No experience in Agentic Systems Development or AI FinOps.\",,\"The candidate has a background in software development but lacks specific experience in key areas required for the Senior/Lead AI Developer role, such as Production AI Development and Cloud Deployment. There is no mention of relevant AI technologies or methodologies, indicating a significant gap in the core skills needed for this position. Overall, the candidate does not meet the essential requirements for this role.\"\nsenior-software-developer - Template 16.pdf,First Last,50,No,,\"Production AI Development experience is not mentioned., Data Pipeline Development experience is not mentioned., Cloud Deployment experience is not mentioned., Quality Assurance in AI experience is not mentioned., Agentic Systems Development experience is not mentioned., AI FinOps experience is not mentioned.\",,\"The candidate has a strong background in software development and project management but lacks specific experience in the core areas required for the Senior/Lead AI Developer role. There is no mention of AI development, data pipelines, cloud deployment, or quality assurance methodologies related to AI, which are critical for this position. Overall, the candidate does not meet the core requirements for this role.\"\nangularjs-developer - Template 12.pdf,First Last,45,No,,\"Production AI Development, Data Pipeline Development, Cloud Deployment, Quality Assurance in AI, Agentic Systems Development, AI FinOps\",,\"The candidate's experience primarily focuses on web and mobile application development, with no demonstrated experience in AI development or related technologies such as LLMs, RAG, or cloud deployment on Azure. Additionally, there is no mention of data pipeline development or quality assurance methodologies specific to AI, indicating a significant gap in the required skills for the Senior/Lead AI Developer position.\"\nbackend-developer - Template 9.pdf,FIRST LAST,45,No,,\"Production AI Development experience is not mentioned, including specific skills like LLMs, RAG, OpenAI APIs, Anthropic, or Google., No experience in Data Pipeline Development for unstructured data (PDFs, documents, emails)., No mention of Cloud Deployment experience, specifically with Azure., Quality Assurance in AI skills such as evaluation methodologies, hallucination mitigation, or drift detection are not present., No experience in Agentic Systems Development or AI FinOps.\",,\"The candidate's resume does not demonstrate relevant experience in key areas required for the Senior/Lead AI Developer position, particularly in AI development, data pipeline development, and cloud deployment. The lack of specific AI-related skills and experience raises concerns about their fit for this role. Overall, the candidate appears to have a background more aligned with backend development rather than the specialized AI focus needed.\"\nbackend-developer2 - Template 18.pdf,First Last,45,No,,\"Production AI Development experience, Experience with Large Language Models (LLMs), Experience with Retrieval-Augmented Generation (RAG), Experience with OpenAI APIs, Experience with Anthropic and Google technologies, Data Pipeline Development experience, Experience with Structured and Unstructured Data, Cloud Deployment experience, specifically Azure, Quality Assurance in AI methodologies, Agentic Systems Development experience, AI FinOps knowledge\",,\"The candidate's resume does not demonstrate any relevant experience in AI development, data pipelines, or cloud deployment, which are critical for the Senior/Lead AI Developer role. Additionally, there is no mention of working with large language models or AI quality assurance methodologies. Overall, the candidate lacks the necessary skills and experience for this position.\"\nCopy of New template 3 - Software developer (Alt color).pdf,First Last,45,No,,\"Production AI Development experience, Data Pipeline Development experience, Cloud Deployment experience, Quality Assurance in AI experience, Agentic Systems Development experience, AI FinOps experience\",,\"The candidate has a background in software development and data analysis but lacks specific experience in AI development, data pipeline development, cloud deployment, and quality assurance in AI. The resume does not mention any relevant projects or skills related to the core requirements for the Senior/Lead AI Developer position. Overall, the candidate does not meet the essential qualifications for this role.\"\nnode-js-developer - Template 11.pdf,First LastNode,45,No,,\"Production AI Development, Data Pipeline Development, Cloud Deployment, Quality Assurance in AI, Agentic Systems Development, AI FinOps\",,\"The candidate has extensive experience in back-end development and JavaScript but lacks any demonstrated experience in AI development, data pipelines, or cloud deployment, which are critical for the Senior/Lead AI Developer role. There is no mention of relevant AI technologies or methodologies, indicating a significant gap in the required skills for this position.\"\nNode.js Developer.pdf,First Last,45,No,,\"Production AI Development experience is not mentioned., Experience with Large Language Models (LLMs) is not mentioned., Experience with Retrieval-Augmented Generation (RAG) is not mentioned., Experience with OpenAI APIs is not mentioned., Experience with Anthropic is not mentioned., Experience with Google is not mentioned., Data Pipeline Development experience is not mentioned., Experience with Structured Data (SQL, CSV) is not mentioned., Experience with Unstructured Data (PDFs, documents, emails) is not mentioned., Cloud Deployment experience is limited to Azure Functions, but lacks depth in cloud deployment for AI., Quality Assurance in AI experience is not mentioned., Agentic Systems Development experience is not mentioned., AI FinOps experience is not mentioned.\",,\"The candidate has a background in Node.js development and some experience with Azure, but lacks any direct experience or skills related to AI development, data pipelines, or quality assurance in AI. The absence of relevant AI technologies and methodologies indicates a significant gap in meeting the core requirements for the Senior/Lead AI Developer position. Overall, the candidate does not demonstrate the necessary qualifications for this role.\"\nnodejs-developer2 - Template 18.pdf,First Last,45,No,,\"Production AI Development experience, Data Pipeline Development experience, Cloud Deployment experience, Quality Assurance in AI experience, Agentic Systems Development experience, AI FinOps experience\",,\"The candidate's experience primarily revolves around Node.js development and mobile application development, with no demonstrated experience in AI development or related fields. There is a lack of relevant skills in production AI development, data pipeline development, cloud deployment, and quality assurance in AI, which are critical for the Senior/Lead AI Developer role. Overall, the candidate does not meet the core requirements for this position.\"\nResume_8s9xonu4opt6.docx,John Smith,45,No,,\"Production AI Development, Data Pipeline Development, Cloud Deployment, Quality Assurance in AI, Agentic Systems Development, AI FinOps\",,\"The candidate has extensive experience in operations and business analysis but lacks specific experience in AI development, data pipeline development, and cloud deployment, which are critical for the role. There is no mention of relevant AI technologies or methodologies, indicating a significant gap in the required core skills. Overall, the candidate does not meet the essential qualifications for the Senior/Lead AI Developer position.\"\nResume_erpv8brzk5h4.docx,Ebony Moore,45,No,,\"Production AI Development experience, Data Pipeline Development experience, Cloud Deployment experience, Quality Assurance in AI experience, Agentic Systems Development experience, AI FinOps experience\",,\"The candidate has a background in DevOps and systems engineering but lacks specific experience in AI development and related core skills required for the Senior/Lead AI Developer position. There is no mention of working with AI technologies, data pipelines, or cloud deployment specifically related to AI. Overall, the candidate does not meet the core requirements for this role.\"\nResume_exsx77l6lmn8.docx,Sofia Flores,45,No,,\"Production AI Development experience, Data Pipeline Development experience, Cloud Deployment experience, Quality Assurance in AI experience, Agentic Systems Development experience, AI FinOps experience\",,\"Sofia Flores has a background as a Software Architect but lacks specific experience in AI development, data pipeline development, cloud deployment, and quality assurance in AI, which are critical for the Senior/Lead AI Developer role. Her resume does not mention any relevant technologies or methodologies related to AI, nor does it demonstrate experience with the required core skills. Therefore, she does not meet the core requirements for this position.\"\nResume_ga6lx0soy3dd.docx,Gloria Cardon,45,No,,\"Production AI Development, Data Pipeline Development, Cloud Deployment, Quality Assurance in AI, Agentic Systems Development, AI FinOps\",,\"The candidate has extensive experience in data analysis and business reporting but lacks specific experience in AI development, data pipeline development, cloud deployment, and quality assurance in AI. There is no mention of relevant technologies or methodologies related to the core skills required for the Senior/Lead AI Developer position. Overall, the candidate does not meet the core requirements for this role.\"\nResume_hg1qiquj856n.docx,Cody Fredrickson,45,No,,\"Production AI Development experience, Data Pipeline Development experience with specific technologies, Cloud Deployment experience with Azure, Quality Assurance in AI methodologies, Agentic Systems Development experience, AI FinOps knowledge\",,\"Cody has experience as a Hadoop Developer, primarily focused on managing and processing data, but lacks specific experience in AI development, particularly with the required technologies and methodologies. The resume does not indicate familiarity with production AI development, cloud deployment on Azure, or quality assurance practices in AI, which are critical for the role. Overall, the candidate does not meet the core requirements for the Senior/Lead AI Developer position.\"\nsoftware-developer - Template 6.pdf,FIRST LAST,45,No,,\"Production AI Development, Data Pipeline Development, Cloud Deployment, Quality Assurance in AI, Agentic Systems Development, AI FinOps\",,\"The candidate's resume does not demonstrate any relevant experience or skills in AI development, data pipeline development, or cloud deployment, which are critical for the Senior/Lead AI Developer role. Additionally, there is no mention of experience with AI quality assurance or FinOps, indicating a significant gap in the required core skills. Overall, the candidate lacks the necessary qualifications for this position.\"\nResume_3y048j6b0vst.docx,Ivy Haddington,40,No,,\"Production AI Development, Data Pipeline Development, Cloud Deployment, Quality Assurance in AI, Agentic Systems Development, AI FinOps\",,\"The candidate's resume does not demonstrate any relevant experience or skills in AI development, data pipeline development, or cloud deployment, which are critical for the Senior/Lead AI Developer role. Additionally, there is no mention of experience with large language models, quality assurance methodologies, or AI FinOps. Overall, the candidate lacks the necessary qualifications for this position.\"\nResume_93r9tgip56zc.docx,Ivy Haddington,40,No,,\"Production AI Development, Data Pipeline Development, Cloud Deployment, Quality Assurance in AI, Agentic Systems Development, AI FinOps\",,\"The candidate's resume does not demonstrate any relevant experience or skills in AI development, data pipeline development, or cloud deployment, which are critical for the Senior/Lead AI Developer role. Additionally, there is no mention of experience with large language models, quality assurance methodologies, or AI FinOps. Overall, the candidate lacks the necessary qualifications for this position.\"\nResume_axp7igng0euy.docx,Cody Fredrickson,40,No,,\"Production AI Development experience, Data Pipeline Development experience, Cloud Deployment experience, Quality Assurance in AI experience, Agentic Systems Development experience, AI FinOps experience\",,\"Cody Fredrickson's resume indicates experience primarily as a Systems Analyst and Business Analyst, with no direct mention of AI development or related technologies. The lack of specific skills in production AI development, data pipeline development, cloud deployment, and quality assurance in AI suggests significant gaps in the core requirements for the Senior/Lead AI Developer position. Overall, the candidate does not meet the essential qualifications for this role.\"\nResume_qmpqqwrcyl9k.docx,Cody Fredrickson,40,No,,\"Production AI Development, Data Pipeline Development, Cloud Deployment, Quality Assurance in AI, Agentic Systems Development, AI FinOps\",,\"Cody's resume indicates experience in software development but lacks any specific mention of AI development, data pipelines, or cloud deployment, which are critical for the Senior/Lead AI Developer role. Additionally, there is no evidence of experience with the required AI technologies or methodologies. Overall, the candidate does not meet the core requirements for this position.\"\nResume_v4h79rr0egxr.docx,Sofia Flores,40,No,,\"Production AI Development, Data Pipeline Development, Cloud Deployment, Quality Assurance in AI, Agentic Systems Development, AI FinOps\",,\"Sofia Flores has experience as a Senior Engineer but lacks specific experience in AI development, data pipelines, and cloud deployment, which are critical for the Senior/Lead AI Developer role. Her resume does not mention any relevant AI technologies or methodologies, indicating a significant gap in the required skills. Overall, her background does not align with the core requirements of the position.\"\nResume_xvzx85nhz6gw.docx,John Smith,40,No,,\"Production AI Development, Data Pipeline Development, Cloud Deployment, Quality Assurance in AI, Agentic Systems Development, AI FinOps\",\"No direct experience in AI development or related technologies, No evidence of working with LLMs, RAG, or OpenAI APIs, No experience with cloud deployment, specifically Azure\",\"The candidate has extensive experience in IT project management but lacks any direct experience or skills related to AI development, data pipelines, or cloud deployment, which are critical for the Senior/Lead AI Developer role. There is no mention of relevant technologies such as LLMs or Azure, indicating a significant gap in the required qualifications.\"\nentry-level-software-developer  - Template 17.pdf,First Last,30,No,,\"Production AI Development, Data Pipeline Development, Cloud Deployment, Quality Assurance in AI, Agentic Systems Development, AI FinOps\",,\"The candidate has experience as a software developer but lacks any relevant experience in AI development, data pipeline development, or cloud deployment, which are critical for the Senior/Lead AI Developer role. Additionally, there is no mention of working with large language models, retrieval-augmented generation, or any of the specific AI-related skills required. Overall, the candidate does not meet the core requirements for this position.\"\nreact-developer - Template 16 .pdf,First Last,30,No,,\"Production AI Development, Data Pipeline Development, Cloud Deployment, Quality Assurance in AI, Agentic Systems Development, AI FinOps\",\"No relevant AI development experience, No experience with cloud deployment specifically Azure, No mention of working with LLMs or RAG\",\"The candidate has a strong background in web and mobile development but lacks any relevant experience in AI development, data pipelines, or cloud deployment, which are critical for the Senior/Lead AI Developer role. There is no evidence of familiarity with the specific technologies and methodologies required for this position, leading to a low overall fit score.\"\nResume_1kv7tm6pfh6p.docx,Sofia Flores,30,No,,\"Production AI Development, Data Pipeline Development, Cloud Deployment, Quality Assurance in AI, Agentic Systems Development, AI FinOps\",,\"Sofia Flores has experience as a Java Developer but lacks any relevant experience or skills in AI development, data pipelines, cloud deployment, or quality assurance in AI. Her background is primarily in web application development, which does not align with the core requirements for a Senior/Lead AI Developer role. Therefore, she does not meet the necessary qualifications for this position.\"\nResume_1nqkcu5bghys.docx,Kendra Handle,30,No,,\"Production AI Development, Data Pipeline Development, Cloud Deployment, Quality Assurance in AI, Agentic Systems Development, AI FinOps\",,\"The candidate has a background in process engineering with no relevant experience in AI development or the specific technologies mentioned in the job requirements. There is no evidence of skills related to AI, data pipelines, cloud deployment, or quality assurance methodologies in AI. Overall, the candidate does not meet the core requirements for the Senior/Lead AI Developer position.\"\nResume_35j7x2l8u5vm.docx,Ivy Haddington,30,No,,\"Production AI Development, Data Pipeline Development, Cloud Deployment, Quality Assurance in AI, Agentic Systems Development, AI FinOps\",,\"The candidate has experience as a Hadoop developer but lacks any direct experience or skills related to AI development, cloud deployment, or quality assurance in AI. There is no mention of working with large language models, data pipelines, or any of the specific technologies and methodologies required for the role. Overall, the candidate does not meet the core requirements for the Senior/Lead AI Developer position.\"\nResume_5hlrwnr2nqie.docx,Ebony Moore,30,No,,\"Production AI Development, Data Pipeline Development, Cloud Deployment, Quality Assurance in AI, Agentic Systems Development, AI FinOps\",,\"The candidate's experience is primarily in technical support and help desk roles, with no demonstrated experience in AI development, data pipeline development, or cloud deployment. The resume lacks any mention of relevant skills or projects related to the core requirements for the Senior/Lead AI Developer position. Overall, the candidate does not meet the essential qualifications for this role.\"\nResume_do38d5veb986.docx,Cody Fredrickson,30,No,,\"Production AI Development, Data Pipeline Development, Cloud Deployment, Quality Assurance in AI, Agentic Systems Development, AI FinOps\",\"Lack of relevant experience in AI development, No evidence of working with LLMs or related technologies, No experience in cloud deployment specifically with Azure\",\"Cody Fredrickson's resume indicates experience primarily in support roles with a focus on cybersecurity and IT assistance, lacking any direct experience in AI development or related technologies. There are no mentions of production AI development, data pipeline development, or cloud deployment, which are critical for the Senior/Lead AI Developer position. Overall, the candidate does not meet the core requirements for this role.\"\nResume_e0k2qv3kbos3.docx,Ebony Moore,30,No,,\"Production AI Development, Data Pipeline Development, Cloud Deployment, Quality Assurance in AI, Agentic Systems Development, AI FinOps\",,\"The candidate has extensive experience as a Senior Front-End Developer but lacks any relevant experience or skills in AI development, data pipelines, cloud deployment, or quality assurance in AI. There is no mention of working with large language models, retrieval-augmented generation, or any of the specific AI-related technologies listed in the job requirements. Overall, the candidate does not meet the core requirements for the Senior/Lead AI Developer position.\"\nResume_h39w4msbujde.docx,Ivy Haddington,30,No,,\"Production AI Development, Data Pipeline Development, Cloud Deployment, Quality Assurance in AI, Agentic Systems Development, AI FinOps\",,\"The candidate has experience as an IT project manager but lacks any direct experience or skills related to AI development, data pipelines, cloud deployment, or quality assurance in AI. There is no mention of relevant technologies or methodologies that align with the job requirements. Overall, the candidate does not meet the core requirements for the Senior/Lead AI Developer position.\"\nResume_iemj6oi15erf.docx,Malik Rabb,30,No,,\"Production AI Development, Data Pipeline Development, Cloud Deployment, Quality Assurance in AI, Agentic Systems Development, AI FinOps\",,\"The candidate has a background in systems administration with experience in managing Windows Server environments, but lacks any relevant experience or skills in AI development, data pipelines, cloud deployment, or quality assurance in AI. There are no mentions of working with large language models, retrieval-augmented generation, or any of the specific AI-related skills required for the position. Overall, the candidate does not meet the core requirements for the Senior/Lead AI Developer role.\"\nResume_k33s9bfd17sf.docx,Ebony Moore,30,No,,\"Production AI Development, Data Pipeline Development, Cloud Deployment, Quality Assurance in AI, Agentic Systems Development, AI FinOps\",,\"The candidate's experience primarily focuses on system engineering and mechanical systems, with no relevant experience in AI development or the specific technologies mentioned in the job requirements. There is no evidence of skills related to data pipelines, cloud deployment, or AI quality assurance, which are critical for the role. Overall, the candidate does not meet the core requirements for the Senior/Lead AI Developer position.\"\nResume_km2bi06tr4tg.docx,Malik Rabb,30,No,,\"Production AI Development, Data Pipeline Development, Cloud Deployment, Quality Assurance in AI, Agentic Systems Development, AI FinOps\",\"No experience in AI development or related technologies, No relevant certifications or training in AI\",\"The candidate has extensive experience as a Senior iOS Developer but lacks any relevant experience or skills in AI development, data pipelines, cloud deployment, or quality assurance in AI. There are no mentions of working with large language models, retrieval-augmented generation, or any of the specific AI technologies listed in the job requirements. Overall, the candidate does not meet the core requirements for the Senior/Lead AI Developer position.\"\nResume_l4oujxmbtjrm.docx,John Smith,30,No,,\"Production AI Development, Data Pipeline Development, Cloud Deployment, Quality Assurance in AI, Agentic Systems Development, AI FinOps\",\"No relevant experience in AI development or related fields, No evidence of working with large language models or cloud technologies\",\"The candidate has extensive experience in help desk support but lacks any relevant experience in AI development, data pipeline development, or cloud deployment, which are critical for the Senior/Lead AI Developer role. There are no strong matches to the core skills required, and the candidate's background does not align with the job requirements.\"\nResume_mjda4j9p88gr.docx,Ebony Moore,30,No,,\"Production AI Development, Data Pipeline Development, Cloud Deployment, Quality Assurance in AI, Agentic Systems Development, AI FinOps\",,\"The candidate has extensive experience as a Linux System Administrator but lacks any relevant experience or skills in AI development, data pipelines, cloud deployment, or quality assurance in AI. There is no mention of working with large language models, retrieval-augmented generation, or any of the specific AI-related technologies listed in the job requirements. Overall, the candidate does not meet the core requirements for the Senior/Lead AI Developer position.\"\nResume_nfgqb08quk35.docx,Ebony Moore,30,No,,\"Production AI Development experience, Data Pipeline Development experience, Cloud Deployment experience, Quality Assurance in AI experience, Agentic Systems Development experience, AI FinOps experience\",,\"The candidate has a background as a Technical Program Manager with experience in product launches and project management, but lacks any direct experience or skills related to AI development, data pipelines, cloud deployment, or quality assurance in AI. This indicates a significant gap in the core skills required for the Senior/Lead AI Developer position. Overall, the candidate does not meet the essential qualifications for this role.\"\nResume_njjxj8ippxqd.docx,Leo Lopez,30,No,,\"Production AI Development, Data Pipeline Development, Cloud Deployment, Quality Assurance in AI, Agentic Systems Development, AI FinOps\",,\"The candidate has a strong background in mechanical engineering but lacks any relevant experience or skills in AI development, data pipelines, cloud deployment, or quality assurance in AI. There are no mentions of working with large language models, retrieval-augmented generation, or any AI-related technologies. Overall, the candidate does not meet the core requirements for the Senior/Lead AI Developer position.\"\nResume_nrhh2q0ps0d0.docx,Cody Fredrickson,30,No,,\"Production AI Development, Data Pipeline Development, Cloud Deployment, Quality Assurance in AI, Agentic Systems Development, AI FinOps\",,\"The candidate has a background in support and cybersecurity but lacks any relevant experience or skills in AI development, data pipeline development, or cloud deployment, which are critical for the Senior/Lead AI Developer role. There is no evidence of working with AI technologies or methodologies, which are essential for this position. Overall, the candidate does not meet the core requirements for the role.\"\nResume_ot7ix71pfa9g.docx,Cody Fredrickson,30,No,,\"Production AI Development, Data Pipeline Development, Cloud Deployment, Quality Assurance in AI, Agentic Systems Development, AI FinOps\",,\"The candidate's experience primarily revolves around operations analysis and process management, with no demonstrated experience in AI development or related technologies. There is no mention of skills in production AI development, data pipelines, cloud deployment, or quality assurance in AI, which are critical for the role. Overall, the candidate does not meet the core requirements for the Senior/Lead AI Developer position.\"\nResume_pmxofbx4unb0.docx,John Smith,30,No,,\"Production AI Development, Data Pipeline Development, Cloud Deployment, Quality Assurance in AI, Agentic Systems Development, AI FinOps\",,\"The candidate's experience as a Program Analyst does not align with the core requirements for a Senior/Lead AI Developer role. There is no evidence of experience in AI development, data pipeline development, or cloud deployment, which are critical for this position. Additionally, the candidate lacks relevant skills in quality assurance for AI and agentic systems development, indicating a significant gap in qualifications.\"\nResume_qwo8wiytpu96.docx,Ebony Moore,30,No,,\"No experience in Production AI Development, No experience in Data Pipeline Development, No experience in Cloud Deployment, No experience in Quality Assurance in AI, No experience in Agentic Systems Development, No experience in AI FinOps\",,\"The candidate has a background in technical writing but lacks any relevant experience or skills in AI development, data pipelines, cloud deployment, or quality assurance in AI, which are critical for the Senior/Lead AI Developer role. The resume does not demonstrate any familiarity with the technologies or methodologies required for this position, indicating a poor match overall.\"\nResume_r6e1p6jv7xzv.docx,Ebony Moore,30,No,,\"Production AI Development, Data Pipeline Development, Cloud Deployment, Quality Assurance in AI, Agentic Systems Development, AI FinOps\",,\"The candidate has a background in software development but lacks specific experience in AI development, data pipelines, cloud deployment, and quality assurance methodologies relevant to AI. There is no mention of working with large language models, retrieval-augmented generation, or any of the required additional skills. Overall, the candidate does not meet the core requirements for the Senior/Lead AI Developer position.\"\nResume_rumkfzatnyoc.docx,John Smith,30,No,,\"Production AI Development, Data Pipeline Development, Cloud Deployment, Quality Assurance in AI, Agentic Systems Development, AI FinOps\",\"No direct experience in AI development or related fields, No evidence of working with LLMs, RAG, or OpenAI APIs, No relevant cloud deployment experience, specifically Azure\",\"The candidate has a background in IT support but lacks any relevant experience in AI development, data pipeline development, or cloud deployment, which are critical for the Senior/Lead AI Developer role. Additionally, there is no mention of experience with quality assurance methodologies specific to AI or any of the required additional skills. Overall, the candidate does not meet the core requirements for this position.\"\nResume_uswk9kp0976x.docx,Cody Fredrickson,20,No,,\"Production AI Development, Data Pipeline Development, Cloud Deployment, Quality Assurance in AI, Agentic Systems Development, AI FinOps\",,\"The candidate's experience is primarily in electrical systems and service technician roles, which do not align with the requirements for a Senior/Lead AI Developer position. There is no evidence of experience in AI development, data pipelines, cloud deployment, or any of the specified core skills. Overall, the candidate does not meet the necessary qualifications for this role.\"\nResume_xjfy28m8mou3.docx,Ivy Haddington,20,No,,\"Production AI Development, Data Pipeline Development, Cloud Deployment, Quality Assurance in AI, Agentic Systems Development, AI FinOps\",\"No relevant experience in AI development or related fields, No evidence of working with large language models or AI technologies\",\"The candidate has a background in iOS development with no relevant experience in AI development, data pipelines, or cloud deployment specifically related to AI. There are significant gaps in the core skills required for the Senior/Lead AI Developer position, and the candidate does not meet the necessary qualifications or experience for this role.\"\nResume_zosnlz1cmq74.docx,Ebony Moore,20,No,,\"Production AI Development, Data Pipeline Development, Cloud Deployment, Quality Assurance in AI, Agentic Systems Development, AI FinOps\",,\"The candidate has a background in mechanical engineering and experience in project management, but lacks any relevant experience or skills in AI development, data pipelines, cloud deployment, or quality assurance in AI. There are no mentions of working with AI technologies or methodologies, which are critical for the Senior/Lead AI Developer role. Overall, the candidate does not meet the core requirements for this position.\"\nResume_h98eflns2jdq.docx,Cody Fredrickson,10,No,,\"No experience in Production AI Development, No experience in Data Pipeline Development, No experience in Cloud Deployment, No experience in Quality Assurance in AI, No experience in Agentic Systems Development, No experience in AI FinOps\",,\"The candidate's resume indicates experience as a Service Technician, primarily focused on electrical systems, which is unrelated to the AI development role. There are no relevant skills or experiences that align with the core requirements of the Senior/Lead AI Developer position. Therefore, the candidate does not meet the necessary qualifications for this role.\"\n",
+  "stats": {
+    "evaluated": 49,
+    "failed": 0,
+    "top_score": 55,
+    "average_score": 36.0
+  }
+}

@@ -1,13 +1,18 @@
 name: Deploy
 
-# Deploys a version tag (v1.2.3) to talent.moosecodes.net.
+# Manual deploy to talent.moosecodes.net.
+#
+# Not triggered automatically: deploying runs `sudo docker` on the droplet and
+# the deploy user's sudo needs a password. To use this workflow, give the deploy
+# user passwordless sudo for /opt/talent-match deploys (see docs/DEPLOYMENT.md),
+# then run it from the Actions tab. Otherwise deploy from your laptop with
+# deploy/deploy.sh.
+#
 # Needs repository secrets:
 #   DEPLOY_SSH_KEY      private key for the droplet's deploy user
 #   DEPLOY_HOST         e.g. deploy@107.170.64.16
 #   DEPLOY_KNOWN_HOSTS  output of `ssh-keyscan 107.170.64.16`
 on:
-  push:
-    tags: ["v*.*.*"]
   workflow_dispatch:
     inputs:
       ref:
@@ -39,7 +44,7 @@ jobs:
           printf 'Host droplet\n  HostName %s\n  User %s\n  IdentityFile ~/.ssh/deploy_key\n  IdentitiesOnly yes\n' \
             "$(echo '${{ secrets.DEPLOY_HOST }}' | cut -d@ -f2)" "$(echo '${{ secrets.DEPLOY_HOST }}' | cut -d@ -f1)" > ~/.ssh/config
       - name: Deploy
-        run: DEPLOY_HOST=droplet deploy/deploy.sh HEAD
+        run: DEPLOY_HOST=droplet deploy/deploy.sh HEAD < /dev/null
       - name: Check the public site
         run: |
           for i in $(seq 1 10); do curl -fsS https://talent.moosecodes.net/api/health && exit 0; sleep 3; done

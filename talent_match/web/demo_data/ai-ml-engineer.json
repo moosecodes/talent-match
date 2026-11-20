@@ -1,0 +1,993 @@
+{
+  "id": "ai-ml-engineer",
+  "title": "AI Engineer",
+  "job_file": "Job_Description_AI_ML Engineer.pdf",
+  "model": "gpt-4o-mini",
+  "generated_at": "2026-11-20T19:31:41+00:00",
+  "requirements": {
+    "title": "AI Engineer",
+    "seniority": "Mid",
+    "core_skills": [
+      {
+        "core_skill": "Machine Learning",
+        "additional_skills": [
+          "Deep Learning",
+          "ML Frameworks",
+          "PyTorch",
+          "Regression Models",
+          "Tree-based Algorithms",
+          "CNNs",
+          "RNNs",
+          "Transformers",
+          "Self-supervised Learning"
+        ]
+      },
+      {
+        "core_skill": "Medical Image Analysis",
+        "additional_skills": [
+          "Computer Vision",
+          "3D Image Analysis",
+          "DICOM",
+          "NIfTI"
+        ]
+      },
+      {
+        "core_skill": "Software Engineering",
+        "additional_skills": [
+          "Python",
+          "Networking Principles"
+        ]
+      },
+      {
+        "core_skill": "Cloud Computing",
+        "additional_skills": [
+          "Microsoft Azure"
+        ]
+      }
+    ],
+    "nice_to_have": [
+      "Experience with quantitative imaging biomarker development",
+      "Knowledge of regulatory considerations for medical AI",
+      "Background in computer architecture",
+      "Familiarity with cloud-based ML pipelines",
+      "Experience in high-growth tech companies or research labs"
+    ],
+    "must_have_constraints": [
+      "Bachelor's Degree in Computer Science, Mathematics, Biomedical Engineering, Electrical Engineering, or related field",
+      "3+ years of experience in deep learning projects"
+    ]
+  },
+  "results": [
+    {
+      "resume_file": "Copy of New template 3 - Software developer (Alt color).pdf",
+      "truncated": false,
+      "candidate_name": "First Last",
+      "overall_fit_score": 55,
+      "strong_matches": [
+        "Bachelor of Engineering in Computer Science",
+        "Experience with Python",
+        "Experience with machine learning frameworks (Keras, Scikit-learn)"
+      ],
+      "gaps": [
+        "3+ years of experience in deep learning projects",
+        "Experience in medical image analysis",
+        "Experience with cloud computing (Microsoft Azure)",
+        "Experience with quantitative imaging biomarker development",
+        "Knowledge of regulatory considerations for medical AI",
+        "Background in computer architecture",
+        "Familiarity with cloud-based ML pipelines",
+        "Experience in high-growth tech companies or research labs"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate has a Bachelor's degree in Computer Science and some experience with Python and machine learning frameworks, which are relevant to the AI Engineer role. However, they lack the required 3+ years of experience in deep learning projects and do not demonstrate any experience in medical image analysis or cloud computing, which are critical for this position. Overall, the candidate shows potential but has significant gaps in the core requirements.",
+      "recommendation": "Maybe"
+    },
+    {
+      "resume_file": "Resume_fbrvwczl8sb8.docx",
+      "truncated": false,
+      "candidate_name": "Ivy Haddington",
+      "overall_fit_score": 50,
+      "strong_matches": [],
+      "gaps": [
+        "No experience in Machine Learning or Deep Learning projects mentioned",
+        "No experience in Medical Image Analysis or related skills",
+        "No evidence of software engineering skills specifically in Python",
+        "No experience with Microsoft Azure in the context of AI or ML",
+        "No mention of quantitative imaging biomarker development or regulatory considerations for medical AI"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate has a strong background in systems engineering and cloud infrastructure but lacks specific experience in machine learning, deep learning, and medical image analysis, which are critical for the AI Engineer role. Additionally, there is no mention of relevant programming skills or experience with AI frameworks, which are essential for this position. Overall, the candidate does not meet the core requirements for the role.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "5. Software Developer.pdf",
+      "truncated": false,
+      "candidate_name": "First Last",
+      "overall_fit_score": 45,
+      "strong_matches": [],
+      "gaps": [
+        "No experience in Machine Learning or Deep Learning projects",
+        "No experience in Medical Image Analysis or related skills",
+        "No experience with Cloud Computing or Microsoft Azure",
+        "No relevant certifications or training in AI or ML",
+        "Less than 3 years of experience in deep learning projects"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate has a background in software development but lacks any direct experience or skills related to machine learning, deep learning, or medical image analysis, which are critical for the AI Engineer role. Additionally, the candidate does not meet the minimum requirement of 3 years of experience in deep learning projects, indicating a significant gap in qualifications for this position.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "backend-developer - Template 9.pdf",
+      "truncated": false,
+      "candidate_name": "FIRST LAST",
+      "overall_fit_score": 45,
+      "strong_matches": [],
+      "gaps": [
+        "No experience in Machine Learning or Deep Learning projects",
+        "No experience in Medical Image Analysis or related skills",
+        "No experience in Cloud Computing or Microsoft Azure",
+        "No experience in Software Engineering related to the job requirements"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate has a strong background in backend development and database management but lacks any relevant experience in machine learning, deep learning, or medical image analysis, which are critical for the AI Engineer role. Additionally, there is no evidence of experience with cloud computing or the specific technologies mentioned in the job requirements. Overall, the candidate does not meet the core requirements for this position.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "backend-developer2 - Template 18.pdf",
+      "truncated": false,
+      "candidate_name": "First Last",
+      "overall_fit_score": 45,
+      "strong_matches": [],
+      "gaps": [
+        "No experience in Machine Learning or Deep Learning projects",
+        "No experience in Medical Image Analysis",
+        "No experience with Cloud Computing or Microsoft Azure",
+        "No experience in quantitative imaging biomarker development",
+        "No knowledge of regulatory considerations for medical AI",
+        "No background in computer architecture",
+        "No familiarity with cloud-based ML pipelines",
+        "No experience in high-growth tech companies or research labs",
+        "Does not hold a Bachelor's Degree in a relevant field",
+        "Less than 3 years of experience in deep learning projects"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate lacks relevant experience in key areas such as Machine Learning, Medical Image Analysis, and Cloud Computing, which are critical for the AI Engineer role. Additionally, the educational background does not meet the required Bachelor's degree criteria, and there is no evidence of experience in deep learning projects. Overall, the candidate does not meet the core requirements for this position.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "junior-software-developer - Template 15.pdf",
+      "truncated": false,
+      "candidate_name": "First Last",
+      "overall_fit_score": 45,
+      "strong_matches": [],
+      "gaps": [
+        "No experience in Machine Learning or Deep Learning projects",
+        "No experience in Medical Image Analysis or related technologies",
+        "No experience with Cloud Computing specifically related to AI",
+        "Less than 3 years of experience in deep learning projects",
+        "No Bachelor's Degree in relevant fields such as Computer Science or Biomedical Engineering"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate has a background in software development but lacks specific experience in machine learning, deep learning, and medical image analysis, which are critical for the AI Engineer role. Additionally, the candidate does not meet the educational requirements as their degree is in Software Engineering, which is not listed as a relevant field. Overall, the candidate does not demonstrate the necessary qualifications for this position.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Node.js Developer.pdf",
+      "truncated": false,
+      "candidate_name": "First Last",
+      "overall_fit_score": 45,
+      "strong_matches": [],
+      "gaps": [
+        "No experience in Machine Learning or Deep Learning projects mentioned.",
+        "No experience in Medical Image Analysis or related skills.",
+        "No experience in Software Engineering skills like Python or Networking Principles.",
+        "No experience in Cloud Computing specifically related to Microsoft Azure beyond basic usage."
+      ],
+      "red_flags": [],
+      "rationale": "The candidate has a background in Node.js development but lacks direct experience in key areas required for the AI Engineer position, such as Machine Learning, Medical Image Analysis, and relevant software engineering skills. Additionally, while they have some experience with Azure, it does not align with the specific cloud computing requirements for this role. Overall, the candidate does not meet the core requirements for the position.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_3y048j6b0vst.docx",
+      "truncated": false,
+      "candidate_name": "Ivy Haddington",
+      "overall_fit_score": 45,
+      "strong_matches": [],
+      "gaps": [
+        "No experience in Machine Learning or Deep Learning projects",
+        "No experience in Medical Image Analysis or related skills",
+        "No experience with Cloud Computing or Microsoft Azure",
+        "No experience in quantitative imaging biomarker development",
+        "No knowledge of regulatory considerations for medical AI",
+        "No background in computer architecture",
+        "No familiarity with cloud-based ML pipelines",
+        "No experience in high-growth tech companies or research labs"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate has a Bachelor's degree in Computer Science, which meets the educational requirement. However, there is no evidence of experience in deep learning projects or any of the core skills required for the AI Engineer position. The lack of relevant experience in machine learning, medical image analysis, and cloud computing indicates significant gaps in qualifications for this role.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_93r9tgip56zc.docx",
+      "truncated": false,
+      "candidate_name": "Ivy Haddington",
+      "overall_fit_score": 45,
+      "strong_matches": [],
+      "gaps": [
+        "No experience in Machine Learning or Deep Learning projects",
+        "No experience in Medical Image Analysis or related skills",
+        "No experience with Cloud Computing or Microsoft Azure",
+        "No experience in quantitative imaging biomarker development",
+        "No knowledge of regulatory considerations for medical AI",
+        "No background in computer architecture",
+        "No familiarity with cloud-based ML pipelines",
+        "No experience in high-growth tech companies or research labs"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate has a Bachelor's degree in Computer Science, which meets the educational requirement. However, there is no evidence of experience in deep learning projects or any of the core skills required for the AI Engineer position. The lack of relevant experience in machine learning, medical image analysis, and cloud computing indicates significant gaps in qualifications for this role.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_erpv8brzk5h4.docx",
+      "truncated": false,
+      "candidate_name": "Ebony Moore",
+      "overall_fit_score": 45,
+      "strong_matches": [],
+      "gaps": [
+        "No experience in Machine Learning or Deep Learning projects",
+        "No experience in Medical Image Analysis",
+        "No experience in Software Engineering related to Python or Networking Principles",
+        "No experience in Cloud Computing specifically with Microsoft Azure",
+        "No experience in quantitative imaging biomarker development",
+        "No knowledge of regulatory considerations for medical AI",
+        "No background in computer architecture",
+        "No familiarity with cloud-based ML pipelines",
+        "No experience in high-growth tech companies or research labs"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate has a bachelor's degree in computer science, which meets the educational requirement. However, there is no evidence of experience in deep learning projects or any of the core skills required for the AI Engineer position. The candidate's experience is primarily in DevOps and systems engineering, which does not align with the job requirements for an AI Engineer.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_exsx77l6lmn8.docx",
+      "truncated": false,
+      "candidate_name": "Sofia Flores",
+      "overall_fit_score": 45,
+      "strong_matches": [],
+      "gaps": [
+        "No experience in Machine Learning or Deep Learning projects",
+        "No experience in Medical Image Analysis or related technologies",
+        "No experience with Cloud Computing or Microsoft Azure",
+        "No experience with quantitative imaging biomarker development",
+        "No knowledge of regulatory considerations for medical AI"
+      ],
+      "red_flags": [],
+      "rationale": "Sofia Flores has a Bachelor's Degree in Computer Science, which meets the educational requirement. However, she lacks the necessary experience in deep learning projects and does not demonstrate any relevant skills in machine learning, medical image analysis, or cloud computing. Overall, her experience does not align with the core requirements for the AI Engineer position, resulting in a low fit score.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_qmpqqwrcyl9k.docx",
+      "truncated": false,
+      "candidate_name": "Cody Fredrickson",
+      "overall_fit_score": 45,
+      "strong_matches": [],
+      "gaps": [
+        "No experience in Machine Learning or Deep Learning projects",
+        "No experience in Medical Image Analysis or related skills",
+        "No experience in Cloud Computing or Microsoft Azure",
+        "No experience with quantitative imaging biomarker development",
+        "No knowledge of regulatory considerations for medical AI",
+        "No background in computer architecture",
+        "No familiarity with cloud-based ML pipelines",
+        "No experience in high-growth tech companies or research labs"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate has a Bachelor's degree in software engineering, which meets the educational requirement. However, there is no evidence of experience in deep learning or machine learning projects, which is critical for the AI Engineer role. Additionally, the candidate lacks relevant experience in medical image analysis and cloud computing, resulting in a poor overall fit for the position.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_r6e1p6jv7xzv.docx",
+      "truncated": false,
+      "candidate_name": "Ebony Moore",
+      "overall_fit_score": 45,
+      "strong_matches": [],
+      "gaps": [
+        "No experience in Machine Learning or Deep Learning projects",
+        "No experience in Medical Image Analysis or related skills",
+        "No experience with Cloud Computing or Microsoft Azure",
+        "No experience in quantitative imaging biomarker development",
+        "No knowledge of regulatory considerations for medical AI",
+        "No background in computer architecture",
+        "No familiarity with cloud-based ML pipelines",
+        "No experience in high-growth tech companies or research labs"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate has a background in software development but lacks any relevant experience in machine learning, deep learning, or medical image analysis, which are critical for the AI Engineer role. Additionally, there is no evidence of experience with cloud computing or the specific technologies mentioned in the job requirements. Overall, the candidate does not meet the core requirements for this position.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_v4h79rr0egxr.docx",
+      "truncated": false,
+      "candidate_name": "Sofia Flores",
+      "overall_fit_score": 45,
+      "strong_matches": [],
+      "gaps": [
+        "No experience in Machine Learning or Deep Learning projects",
+        "No experience in Medical Image Analysis or related skills",
+        "No experience in Cloud Computing specifically with Microsoft Azure",
+        "No experience in Software Engineering beyond basic Python knowledge",
+        "No Bachelor's Degree listed in relevant fields"
+      ],
+      "red_flags": [],
+      "rationale": "Sofia Flores has over three years of experience as a Senior Engineer, but her resume does not demonstrate any relevant experience in AI, Machine Learning, or Medical Image Analysis, which are critical for the AI Engineer position. Additionally, there is no mention of a Bachelor's Degree in a relevant field, which is a must-have requirement. Overall, her experience does not align with the core skills and requirements of the job.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "senior-software-developer - Template 16.pdf",
+      "truncated": false,
+      "candidate_name": "First Last",
+      "overall_fit_score": 45,
+      "strong_matches": [],
+      "gaps": [
+        "Machine Learning experience",
+        "Deep Learning experience",
+        "Experience with ML Frameworks",
+        "Experience with PyTorch",
+        "Experience with Regression Models",
+        "Experience with Tree-based Algorithms",
+        "Experience with CNNs",
+        "Experience with RNNs",
+        "Experience with Transformers",
+        "Experience with Self-supervised Learning",
+        "Medical Image Analysis experience",
+        "Computer Vision experience",
+        "3D Image Analysis experience",
+        "DICOM experience",
+        "NIfTI experience",
+        "Software Engineering experience",
+        "Python experience",
+        "Networking Principles experience",
+        "Cloud Computing experience",
+        "Microsoft Azure experience",
+        "Bachelor's Degree in Computer Science, Mathematics, Biomedical Engineering, Electrical Engineering, or related field",
+        "3+ years of experience in deep learning projects"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate has a strong background in software development and project management but lacks specific experience in machine learning, deep learning, and medical image analysis, which are critical for the AI Engineer role. Additionally, there is no evidence of relevant educational qualifications or experience in cloud computing and related technologies. Overall, the candidate does not meet the core requirements for this position.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "software-developer - Template 6.pdf",
+      "truncated": false,
+      "candidate_name": "Cheyenne",
+      "overall_fit_score": 45,
+      "strong_matches": [],
+      "gaps": [
+        "No experience in Machine Learning or Deep Learning projects mentioned.",
+        "No experience with Medical Image Analysis or related technologies.",
+        "No evidence of Software Engineering skills specifically in Python or Networking Principles.",
+        "No experience with Cloud Computing or Microsoft Azure."
+      ],
+      "red_flags": [],
+      "rationale": "The candidate does not demonstrate any relevant experience in machine learning, deep learning, or medical image analysis, which are critical for the AI Engineer role. Additionally, there is no mention of the required programming skills in Python or experience with cloud computing. Overall, the candidate's background does not align with the core requirements of the position.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "entry-level-software-developer  - Template 17.pdf",
+      "truncated": false,
+      "candidate_name": "First Last",
+      "overall_fit_score": 40,
+      "strong_matches": [],
+      "gaps": [
+        "No experience in Machine Learning or Deep Learning projects",
+        "No experience in Medical Image Analysis",
+        "No experience in Cloud Computing or Microsoft Azure",
+        "No experience with quantitative imaging biomarker development",
+        "No knowledge of regulatory considerations for medical AI",
+        "No background in computer architecture",
+        "No familiarity with cloud-based ML pipelines",
+        "Less than 3 years of experience in deep learning projects"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate has a background in software development but lacks the core skills required for the AI Engineer position, particularly in Machine Learning, Medical Image Analysis, and Cloud Computing. Additionally, the candidate does not meet the experience requirement of 3+ years in deep learning projects, which is critical for this role. Overall, the candidate does not demonstrate the necessary qualifications for the position.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "node-js-developer - Template 11.pdf",
+      "truncated": false,
+      "candidate_name": "First LastNode",
+      "overall_fit_score": 40,
+      "strong_matches": [],
+      "gaps": [
+        "No experience in Machine Learning or Deep Learning projects",
+        "No experience in Medical Image Analysis",
+        "No experience in Cloud Computing or Microsoft Azure",
+        "No experience with quantitative imaging biomarker development",
+        "No knowledge of regulatory considerations for medical AI",
+        "No background in computer architecture",
+        "No familiarity with cloud-based ML pipelines",
+        "No experience in high-growth tech companies or research labs",
+        "Does not meet the requirement of 3+ years of experience in deep learning projects"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate has a strong background in software development and back-end technologies but lacks any relevant experience in machine learning, deep learning, or medical image analysis, which are critical for the AI Engineer role. Additionally, the candidate does not meet the required experience in deep learning projects, which is a significant gap for this position.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_35j7x2l8u5vm.docx",
+      "truncated": false,
+      "candidate_name": "Ivy Haddington",
+      "overall_fit_score": 40,
+      "strong_matches": [],
+      "gaps": [
+        "Machine Learning experience",
+        "Medical Image Analysis experience",
+        "Software Engineering skills related to Python",
+        "Cloud Computing experience",
+        "Bachelor's Degree in a relevant field",
+        "3+ years of experience in deep learning projects"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate has a background in software engineering and experience as a Hadoop developer, but lacks specific experience in machine learning, medical image analysis, and deep learning projects. Additionally, the educational background does not align with the required fields, and there is no evidence of relevant cloud computing skills or experience. Overall, the candidate does not meet the core requirements for the AI Engineer position.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_axp7igng0euy.docx",
+      "truncated": false,
+      "candidate_name": "Cody Fredrickson",
+      "overall_fit_score": 40,
+      "strong_matches": [],
+      "gaps": [
+        "No relevant experience in Machine Learning or Deep Learning projects",
+        "No experience in Medical Image Analysis or related fields",
+        "No demonstrated software engineering skills, particularly in Python",
+        "No experience with Cloud Computing or Microsoft Azure",
+        "No Bachelor's Degree listed in relevant fields",
+        "Less than 3 years of experience in deep learning projects"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate does not demonstrate any relevant experience or skills in the core areas required for the AI Engineer position, such as Machine Learning, Medical Image Analysis, or Software Engineering. Additionally, there is no evidence of a Bachelor's Degree in a related field or the required experience in deep learning projects, which are critical for this role.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_hg1qiquj856n.docx",
+      "truncated": false,
+      "candidate_name": "Cody Fredrickson",
+      "overall_fit_score": 40,
+      "strong_matches": [],
+      "gaps": [
+        "Machine Learning experience",
+        "Medical Image Analysis experience",
+        "Software Engineering skills",
+        "Cloud Computing experience",
+        "Deep Learning projects experience"
+      ],
+      "red_flags": [],
+      "rationale": "Cody has a Bachelor's Degree in Computer Science, which meets the educational requirement. However, there is no evidence of experience in machine learning, deep learning, or medical image analysis, which are critical for the AI Engineer role. Additionally, the resume does not mention any relevant software engineering skills or cloud computing experience, leading to significant gaps in the core requirements.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_k33s9bfd17sf.docx",
+      "truncated": false,
+      "candidate_name": "Ebony Moore",
+      "overall_fit_score": 40,
+      "strong_matches": [],
+      "gaps": [
+        "No experience in Machine Learning or Deep Learning projects",
+        "No experience in Medical Image Analysis or related skills",
+        "No experience in Software Engineering with Python or Networking Principles",
+        "No experience in Cloud Computing or Microsoft Azure",
+        "No Bachelor's Degree in a relevant field as required"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate does not meet the core requirements for the AI Engineer position. There is no evidence of experience in machine learning, deep learning, or medical image analysis, which are critical for this role. Additionally, the educational background does not align with the specified requirements, and there is no relevant programming experience mentioned.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "angularjs-developer - Template 12.pdf",
+      "truncated": false,
+      "candidate_name": "First Last",
+      "overall_fit_score": 30,
+      "strong_matches": [],
+      "gaps": [
+        "No experience in Machine Learning or Deep Learning projects",
+        "No experience in Medical Image Analysis",
+        "No experience in Software Engineering relevant to AI",
+        "No experience with Cloud Computing or Microsoft Azure",
+        "No Bachelor's Degree in relevant fields such as Computer Science or Biomedical Engineering",
+        "Less than 3 years of experience in deep learning projects"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate has a strong background in software development and mobile application development but lacks any relevant experience in AI, machine learning, or medical image analysis, which are critical for the AI Engineer role. Additionally, the educational background does not meet the specified requirements, and there is no evidence of experience in deep learning projects. Overall, the candidate does not meet the core requirements for this position.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "nodejs-developer2 - Template 18.pdf",
+      "truncated": false,
+      "candidate_name": "First Last",
+      "overall_fit_score": 30,
+      "strong_matches": [],
+      "gaps": [
+        "No experience in Machine Learning or Deep Learning projects",
+        "No experience in Medical Image Analysis or related fields",
+        "No experience with Cloud Computing, specifically Microsoft Azure",
+        "No Bachelor's Degree in relevant fields as required",
+        "Less than 3 years of experience in deep learning projects"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate's resume does not demonstrate any relevant experience in machine learning, deep learning, or medical image analysis, which are critical for the AI Engineer role. Additionally, the candidate lacks the required educational background and experience in deep learning projects, resulting in a poor overall fit for the position.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "react-developer - Template 16 .pdf",
+      "truncated": false,
+      "candidate_name": "First Last",
+      "overall_fit_score": 30,
+      "strong_matches": [],
+      "gaps": [
+        "No experience in Machine Learning or Deep Learning projects",
+        "No experience in Medical Image Analysis",
+        "No experience in Software Engineering relevant to AI",
+        "No experience with Cloud Computing or Microsoft Azure",
+        "No experience with quantitative imaging biomarker development",
+        "No knowledge of regulatory considerations for medical AI",
+        "No background in computer architecture",
+        "No familiarity with cloud-based ML pipelines",
+        "Less than 3 years of experience in deep learning projects"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate has a background in software development but lacks any relevant experience in AI, machine learning, or medical image analysis, which are critical for the AI Engineer role. Additionally, they do not meet the minimum requirement of 3 years of experience in deep learning projects. Overall, the candidate does not align with the core skills and must-have constraints outlined in the job description.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_1kv7tm6pfh6p.docx",
+      "truncated": false,
+      "candidate_name": "Sofia Flores",
+      "overall_fit_score": 30,
+      "strong_matches": [],
+      "gaps": [
+        "Machine Learning experience",
+        "Deep Learning experience",
+        "Medical Image Analysis experience",
+        "Software Engineering experience in Python",
+        "Cloud Computing experience",
+        "3+ years of experience in deep learning projects"
+      ],
+      "red_flags": [],
+      "rationale": "Sofia has a Bachelor's degree in Computer Science, which meets the educational requirement. However, she has only three years of experience as a Java Developer, with no mention of machine learning, deep learning, or medical image analysis, which are critical for the AI Engineer role. Additionally, her experience is primarily in web development rather than the required AI and cloud computing domains, resulting in significant gaps.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_1nqkcu5bghys.docx",
+      "truncated": false,
+      "candidate_name": "Kendra Handle",
+      "overall_fit_score": 30,
+      "strong_matches": [],
+      "gaps": [
+        "No experience in Machine Learning or Deep Learning projects",
+        "No experience in Medical Image Analysis or related fields",
+        "No experience in Software Engineering or relevant programming languages",
+        "No experience in Cloud Computing or Microsoft Azure",
+        "No Bachelor's Degree in a relevant field as required"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate has a background in engineering but lacks any relevant experience or skills in AI, Machine Learning, or Medical Image Analysis, which are critical for the AI Engineer position. Additionally, the educational background does not align with the specified requirements. Overall, the candidate does not meet the core requirements for this role.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_5hlrwnr2nqie.docx",
+      "truncated": false,
+      "candidate_name": "Ebony Moore",
+      "overall_fit_score": 30,
+      "strong_matches": [],
+      "gaps": [
+        "No experience in Machine Learning or Deep Learning projects",
+        "No experience in Medical Image Analysis",
+        "No experience in Software Engineering with Python",
+        "No experience in Cloud Computing with Microsoft Azure",
+        "No Bachelor's Degree in a relevant field as required"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate does not meet the core requirements for the AI Engineer position. There is no evidence of experience in machine learning, deep learning, or medical image analysis, which are critical for this role. Additionally, the candidate's educational background does not align with the specified requirements, and there is no relevant experience in software engineering or cloud computing.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_8s9xonu4opt6.docx",
+      "truncated": false,
+      "candidate_name": "John Smith",
+      "overall_fit_score": 30,
+      "strong_matches": [],
+      "gaps": [
+        "No experience in Machine Learning or Deep Learning projects",
+        "No experience in Medical Image Analysis",
+        "No experience in Software Engineering or relevant programming skills",
+        "No experience with Cloud Computing or Microsoft Azure",
+        "No Bachelor's Degree in a relevant field"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate has a background in operations and business management but lacks any relevant experience or education in AI, Machine Learning, or related fields. There are significant gaps in the core skills required for the AI Engineer position, including deep learning and medical image analysis. Overall, the candidate does not meet the essential qualifications for this role.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_do38d5veb986.docx",
+      "truncated": false,
+      "candidate_name": "Cody Fredrickson",
+      "overall_fit_score": 30,
+      "strong_matches": [],
+      "gaps": [
+        "Machine Learning experience",
+        "Medical Image Analysis experience",
+        "Software Engineering skills",
+        "Cloud Computing experience",
+        "Bachelor's Degree in relevant field",
+        "3+ years of experience in deep learning projects"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate has a background in cybersecurity and support roles, but lacks any relevant experience or education in AI, machine learning, or medical image analysis. There is no evidence of the required technical skills or experience in deep learning projects, which are critical for the AI Engineer position. Overall, the candidate does not meet the core requirements for this role.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_e0k2qv3kbos3.docx",
+      "truncated": false,
+      "candidate_name": "Ebony Moore",
+      "overall_fit_score": 30,
+      "strong_matches": [],
+      "gaps": [
+        "No experience in Machine Learning or Deep Learning projects",
+        "No experience in Medical Image Analysis",
+        "No experience in Cloud Computing or Microsoft Azure",
+        "No experience in Software Engineering relevant to AI",
+        "No experience with quantitative imaging biomarker development",
+        "No knowledge of regulatory considerations for medical AI",
+        "No background in computer architecture",
+        "No familiarity with cloud-based ML pipelines",
+        "No experience in high-growth tech companies or research labs"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate has a strong background in front-end development but lacks any relevant experience in AI, machine learning, or medical image analysis, which are critical for the AI Engineer role. Additionally, there is no evidence of experience with cloud computing or software engineering principles related to AI. Overall, the candidate does not meet the core requirements for this position.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_ga6lx0soy3dd.docx",
+      "truncated": false,
+      "candidate_name": "Gloria Cardon",
+      "overall_fit_score": 30,
+      "strong_matches": [],
+      "gaps": [
+        "Bachelor's Degree in Computer Science, Mathematics, Biomedical Engineering, Electrical Engineering, or related field (unknown)",
+        "3+ years of experience in deep learning projects (unknown)",
+        "Machine Learning (unknown)",
+        "Deep Learning (unknown)",
+        "ML Frameworks (unknown)",
+        "PyTorch (unknown)",
+        "Regression Models (unknown)",
+        "Tree-based Algorithms (unknown)",
+        "CNNs (unknown)",
+        "RNNs (unknown)",
+        "Transformers (unknown)",
+        "Self-supervised Learning (unknown)",
+        "Medical Image Analysis (unknown)",
+        "Computer Vision (unknown)",
+        "3D Image Analysis (unknown)",
+        "DICOM (unknown)",
+        "NIfTI (unknown)",
+        "Software Engineering (unknown)",
+        "Python (unknown)",
+        "Networking Principles (unknown)",
+        "Cloud Computing (unknown)",
+        "Microsoft Azure (unknown)"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate does not demonstrate any relevant experience or skills related to AI engineering, machine learning, or medical image analysis. Their background is primarily in research and data analysis within financial and business contexts, which does not align with the core requirements of the AI Engineer position. There is no evidence of a relevant degree or experience in deep learning projects, leading to a low overall fit score.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_h39w4msbujde.docx",
+      "truncated": false,
+      "candidate_name": "Ivy Haddington",
+      "overall_fit_score": 30,
+      "strong_matches": [],
+      "gaps": [
+        "No experience in Machine Learning or Deep Learning projects",
+        "No experience in Medical Image Analysis",
+        "No experience in Software Engineering or relevant programming languages",
+        "No experience in Cloud Computing or Microsoft Azure",
+        "No Bachelor's Degree in a relevant field such as Computer Science or Engineering",
+        "Less than 3 years of experience in deep learning projects"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate does not meet the core requirements for the AI Engineer position. There is no evidence of experience in machine learning, deep learning, or medical image analysis, which are critical for this role. Additionally, the educational background does not align with the required fields, and the candidate lacks the necessary years of experience in relevant projects.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_iemj6oi15erf.docx",
+      "truncated": false,
+      "candidate_name": "Malik Rabb",
+      "overall_fit_score": 30,
+      "strong_matches": [],
+      "gaps": [
+        "No experience in Machine Learning or Deep Learning projects",
+        "No experience in Medical Image Analysis or related fields",
+        "No experience in Software Engineering or relevant programming languages like Python",
+        "No experience in Cloud Computing or Microsoft Azure",
+        "No Bachelor's Degree in a relevant field as required"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate does not meet the core requirements for the AI Engineer position. There is no evidence of experience in machine learning, deep learning, or medical image analysis, which are critical for this role. Additionally, the candidate's educational background does not align with the required fields, and there is no mention of relevant programming skills or cloud computing experience.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_km2bi06tr4tg.docx",
+      "truncated": false,
+      "candidate_name": "Malik Rabb",
+      "overall_fit_score": 30,
+      "strong_matches": [],
+      "gaps": [
+        "No experience in Machine Learning or Deep Learning projects",
+        "No experience in Medical Image Analysis",
+        "No experience in Software Engineering with Python",
+        "No experience in Cloud Computing with Microsoft Azure",
+        "No relevant certifications or experience in AI or ML frameworks"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate has extensive experience in software development but lacks any relevant experience or skills in AI, Machine Learning, or Medical Image Analysis, which are critical for the AI Engineer position. Additionally, the candidate does not meet the educational or experience requirements related to deep learning projects. Overall, the candidate does not align with the core job requirements.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_mjda4j9p88gr.docx",
+      "truncated": false,
+      "candidate_name": "Ebony Moore",
+      "overall_fit_score": 30,
+      "strong_matches": [],
+      "gaps": [
+        "No experience in Machine Learning or Deep Learning projects",
+        "No experience in Medical Image Analysis or related skills",
+        "No experience in Software Engineering or relevant programming languages",
+        "No experience in Cloud Computing or Microsoft Azure",
+        "No Bachelor's Degree in relevant fields"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate has extensive experience as a Linux System Administrator but lacks any relevant experience or skills in AI, Machine Learning, or Medical Image Analysis, which are critical for the AI Engineer position. Additionally, the educational background does not align with the required fields, and there is no evidence of experience in deep learning projects, which is a must-have for this role.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_nfgqb08quk35.docx",
+      "truncated": false,
+      "candidate_name": "Ebony Moore",
+      "overall_fit_score": 30,
+      "strong_matches": [],
+      "gaps": [
+        "No experience in Machine Learning or Deep Learning projects",
+        "No experience in Medical Image Analysis",
+        "No experience in Software Engineering or relevant programming skills",
+        "No experience in Cloud Computing or Microsoft Azure"
+      ],
+      "red_flags": [
+        "Candidate has only project management experience, not technical expertise in AI or related fields"
+      ],
+      "rationale": "The candidate has a background in Computer Science but lacks any direct experience or skills related to AI engineering, machine learning, or medical image analysis. Their experience is primarily in technical program management, which does not align with the core technical requirements of the AI Engineer position. Overall, the candidate does not meet the essential qualifications for this role.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_njjxj8ippxqd.docx",
+      "truncated": false,
+      "candidate_name": "Leo Lopez",
+      "overall_fit_score": 30,
+      "strong_matches": [],
+      "gaps": [
+        "No experience in Machine Learning or Deep Learning projects",
+        "No experience in Medical Image Analysis or related fields",
+        "No experience in Software Engineering or relevant programming languages like Python",
+        "No experience in Cloud Computing or Microsoft Azure",
+        "No relevant certifications or experience in quantitative imaging biomarker development",
+        "No knowledge of regulatory considerations for medical AI"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate has a strong background in mechanical engineering but lacks any relevant experience or skills in AI, machine learning, or medical image analysis, which are critical for the AI Engineer position. Additionally, there is no evidence of programming skills or cloud computing experience, which are essential for this role. Overall, the candidate does not meet the core requirements for the position.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_nrhh2q0ps0d0.docx",
+      "truncated": false,
+      "candidate_name": "Cody Fredrickson",
+      "overall_fit_score": 30,
+      "strong_matches": [],
+      "gaps": [
+        "No experience in Machine Learning or Deep Learning projects",
+        "No experience in Medical Image Analysis or related skills",
+        "No experience in Software Engineering or relevant programming languages",
+        "No experience in Cloud Computing or Microsoft Azure"
+      ],
+      "red_flags": [],
+      "rationale": "Cody's resume indicates a background in cybersecurity and support roles, but lacks any relevant experience or skills in AI, machine learning, or medical image analysis, which are critical for the AI Engineer position. Additionally, the educational background in cybersecurity does not align with the required fields such as Computer Science or Biomedical Engineering. Overall, there is a significant mismatch with the job requirements.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_ot7ix71pfa9g.docx",
+      "truncated": false,
+      "candidate_name": "Cody Fredrickson",
+      "overall_fit_score": 30,
+      "strong_matches": [],
+      "gaps": [
+        "Bachelor's Degree in Computer Science, Mathematics, Biomedical Engineering, Electrical Engineering, or related field (Candidate has a degree in business operations)",
+        "3+ years of experience in deep learning projects (Candidate has experience in operations analysis, not deep learning)",
+        "Machine Learning (No evidence of experience or skills in machine learning)",
+        "Medical Image Analysis (No evidence of experience or skills in medical image analysis)",
+        "Software Engineering (No evidence of software engineering skills such as Python)",
+        "Cloud Computing (No evidence of experience with Microsoft Azure)"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate does not meet the educational requirements as they hold a degree in business operations rather than a relevant technical field. Additionally, there is no evidence of experience in machine learning, deep learning projects, or any of the core skills required for the AI Engineer position. Overall, the candidate's background in operations analysis does not align with the technical demands of the role.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_pmxofbx4unb0.docx",
+      "truncated": false,
+      "candidate_name": "John Smith",
+      "overall_fit_score": 30,
+      "strong_matches": [],
+      "gaps": [
+        "Bachelor's Degree in Computer Science, Mathematics, Biomedical Engineering, Electrical Engineering, or related field (unknown)",
+        "3+ years of experience in deep learning projects (unknown)",
+        "Machine Learning (unknown)",
+        "Medical Image Analysis (unknown)",
+        "Software Engineering (unknown)",
+        "Cloud Computing (unknown)",
+        "Experience with quantitative imaging biomarker development (unknown)",
+        "Knowledge of regulatory considerations for medical AI (unknown)",
+        "Background in computer architecture (unknown)",
+        "Familiarity with cloud-based ML pipelines (unknown)",
+        "Experience in high-growth tech companies or research labs (unknown)"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate does not demonstrate any relevant experience or skills related to AI engineering, machine learning, or medical image analysis. Their background as a Program Analyst does not align with the core requirements of the position. Additionally, there is no evidence of a relevant degree or experience in deep learning projects, which are critical for this role.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_rumkfzatnyoc.docx",
+      "truncated": false,
+      "candidate_name": "John Smith",
+      "overall_fit_score": 30,
+      "strong_matches": [],
+      "gaps": [
+        "No experience in Machine Learning or Deep Learning projects",
+        "No experience in Medical Image Analysis",
+        "No experience in Software Engineering with Python",
+        "No experience in Cloud Computing with Microsoft Azure",
+        "No relevant certifications or experience in AI or ML frameworks"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate has a background in IT support but lacks the necessary experience and skills in AI engineering, particularly in machine learning, deep learning, and medical image analysis. There is no evidence of relevant projects or technical expertise in the required areas, leading to a poor overall fit for the AI Engineer position.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_xjfy28m8mou3.docx",
+      "truncated": false,
+      "candidate_name": "Ivy Haddington",
+      "overall_fit_score": 30,
+      "strong_matches": [],
+      "gaps": [
+        "Machine Learning experience",
+        "Medical Image Analysis experience",
+        "Software Engineering skills (Python, Networking Principles)",
+        "Cloud Computing experience (Microsoft Azure)",
+        "Deep Learning projects experience",
+        "Bachelor's Degree in Computer Science, Mathematics, Biomedical Engineering, Electrical Engineering, or related field"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate has a Bachelor's degree in Electrical Engineering, which is relevant but not a direct match for the preferred fields. They have 3 years of experience as an iOS Developer, but there is no evidence of experience in machine learning, medical image analysis, or deep learning projects, which are critical for the AI Engineer role. Overall, the candidate does not meet the core requirements for this position.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_xvzx85nhz6gw.docx",
+      "truncated": false,
+      "candidate_name": "John Smith",
+      "overall_fit_score": 30,
+      "strong_matches": [],
+      "gaps": [
+        "No relevant experience in Machine Learning or Deep Learning projects",
+        "No experience in Medical Image Analysis or related technologies",
+        "No demonstrated software engineering skills, particularly in Python",
+        "No experience with Cloud Computing or Microsoft Azure",
+        "No Bachelor's Degree in relevant fields mentioned"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate has extensive experience in IT project management but lacks any relevant skills or experience in AI engineering, particularly in machine learning, medical image analysis, and software engineering. The educational background does not align with the required fields, and there is no evidence of experience in deep learning projects, which is a critical requirement for this role.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_zosnlz1cmq74.docx",
+      "truncated": false,
+      "candidate_name": "Ebony Moore",
+      "overall_fit_score": 30,
+      "strong_matches": [],
+      "gaps": [
+        "No experience in Machine Learning or Deep Learning projects",
+        "No experience in Medical Image Analysis or related skills",
+        "No experience in Software Engineering or relevant programming languages",
+        "No experience in Cloud Computing or Microsoft Azure",
+        "No Bachelor's Degree in a relevant field as required"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate has a background in Mechanical Engineering with experience in project management and design, but lacks any relevant experience or skills in AI, Machine Learning, or Medical Image Analysis. The absence of a degree in a related field and the lack of required technical skills indicate a poor fit for the AI Engineer position.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_h98eflns2jdq.docx",
+      "truncated": false,
+      "candidate_name": "Cody Fredrickson",
+      "overall_fit_score": 20,
+      "strong_matches": [],
+      "gaps": [
+        "No relevant experience in Machine Learning or Deep Learning projects",
+        "No experience in Medical Image Analysis or related fields",
+        "No software engineering skills mentioned, particularly in Python",
+        "No experience with Cloud Computing or Microsoft Azure",
+        "No Bachelor's Degree in relevant fields"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate has a background as a Service Technician with experience in electrical systems, but lacks any relevant experience or education in AI, Machine Learning, or related fields. There is no evidence of the required Bachelor's Degree or the 3+ years of experience in deep learning projects, which are critical for the AI Engineer position. Overall, the candidate does not meet the core requirements for this role.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_l4oujxmbtjrm.docx",
+      "truncated": false,
+      "candidate_name": "John Smith",
+      "overall_fit_score": 20,
+      "strong_matches": [],
+      "gaps": [
+        "No experience in Machine Learning or Deep Learning projects",
+        "No experience in Medical Image Analysis",
+        "No experience in Software Engineering or relevant programming languages",
+        "No experience in Cloud Computing or Microsoft Azure",
+        "No Bachelor's Degree in a relevant field"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate has a strong background in help desk support but lacks any relevant experience or education in AI engineering, machine learning, or medical image analysis. There are no qualifications that align with the core skills or must-have constraints for the AI Engineer position. Overall, the candidate does not meet the requirements for this role.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_qwo8wiytpu96.docx",
+      "truncated": false,
+      "candidate_name": "Ebony Moore",
+      "overall_fit_score": 20,
+      "strong_matches": [],
+      "gaps": [
+        "Bachelor's Degree in a relevant field (Computer Science, Mathematics, Biomedical Engineering, Electrical Engineering) is not met; candidate has a degree in writing.",
+        "No experience in Machine Learning, Deep Learning, or related AI technologies.",
+        "No experience in Medical Image Analysis or Computer Vision.",
+        "No experience in Software Engineering or relevant programming languages like Python.",
+        "No experience in Cloud Computing or Microsoft Azure."
+      ],
+      "red_flags": [],
+      "rationale": "The candidate does not meet the educational requirements as their degree is in writing, not a relevant technical field. Additionally, there is no evidence of experience in any of the core skills required for the AI Engineer position, such as Machine Learning, Medical Image Analysis, or Software Engineering. Overall, the candidate lacks the necessary qualifications and experience for this role.",
+      "recommendation": "No"
+    },
+    {
+      "resume_file": "Resume_uswk9kp0976x.docx",
+      "truncated": false,
+      "candidate_name": "Cody Fredrickson",
+      "overall_fit_score": 20,
+      "strong_matches": [],
+      "gaps": [
+        "No relevant experience in Machine Learning or Deep Learning projects",
+        "No experience in Medical Image Analysis or related fields",
+        "No software engineering skills mentioned, particularly in Python",
+        "No experience with Cloud Computing or Microsoft Azure",
+        "No Bachelor's Degree in relevant fields"
+      ],
+      "red_flags": [],
+      "rationale": "The candidate has a background as a Service Technician with experience in electrical systems, but lacks any relevant experience or education in AI, Machine Learning, or related fields. There is no evidence of the required Bachelor's Degree or the 3+ years of experience in deep learning projects, which are critical for the AI Engineer position. Overall, the candidate does not meet the core requirements for this role.",
+      "recommendation": "No"
+    }
+  ],
+  "errors": [],
+  "summary_markdown": "### Top Pick: First Last (Copy of New template 3 - Software developer (Alt color).pdf)\n- **Fit score:** 55 / 100\n- **Recommendation:** Maybe\n- **Strong matches:** Bachelor of Engineering in Computer Science, Experience with Python, Experience with machine learning frameworks (Keras, Scikit-learn)\n- **Gaps:** 3+ years of experience in deep learning projects, Experience in medical image analysis, Experience with cloud computing (Microsoft Azure), Experience with quantitative imaging biomarker development, Knowledge of regulatory considerations for medical AI, Background in computer architecture, Familiarity with cloud-based ML pipelines, Experience in high-growth tech companies or research labs\n- **Red flags:** \u2014\n- **Rationale:** The candidate has a Bachelor's degree in Computer Science and some experience with Python and machine learning frameworks, which are relevant to the AI Engineer role. However, they lack the required 3+ years of experience in deep learning projects and do not demonstrate any experience in medical image analysis or cloud computing, which are critical for this position. Overall, the candidate shows potential but has significant gaps in the core requirements.\n\n### Runner-up #1: Ivy Haddington (Resume_fbrvwczl8sb8.docx)\n- **Fit score:** 50 / 100\n- **Recommendation:** No\n- **Strong matches:** \u2014\n- **Gaps:** No experience in Machine Learning or Deep Learning projects mentioned, No experience in Medical Image Analysis or related skills, No evidence of software engineering skills specifically in Python, No experience with Microsoft Azure in the context of AI or ML, No mention of quantitative imaging biomarker development or regulatory considerations for medical AI\n- **Red flags:** \u2014\n- **Rationale:** The candidate has a strong background in systems engineering and cloud infrastructure but lacks specific experience in machine learning, deep learning, and medical image analysis, which are critical for the AI Engineer role. Additionally, there is no mention of relevant programming skills or experience with AI frameworks, which are essential for this position. Overall, the candidate does not meet the core requirements for the role.\n\n### Runner-up #2: First Last (5. Software Developer.pdf)\n- **Fit score:** 45 / 100\n- **Recommendation:** No\n- **Strong matches:** \u2014\n- **Gaps:** No experience in Machine Learning or Deep Learning projects, No experience in Medical Image Analysis or related skills, No experience with Cloud Computing or Microsoft Azure, No relevant certifications or training in AI or ML, Less than 3 years of experience in deep learning projects\n- **Red flags:** \u2014\n- **Rationale:** The candidate has a background in software development but lacks any direct experience or skills related to machine learning, deep learning, or medical image analysis, which are critical for the AI Engineer role. Additionally, the candidate does not meet the minimum requirement of 3 years of experience in deep learning projects, indicating a significant gap in qualifications for this position.\n",
+  "csv": "resume_file,candidate_name,overall_fit_score,recommendation,strong_matches,gaps,red_flags,rationale\nCopy of New template 3 - Software developer (Alt color).pdf,First Last,55,Maybe,\"Bachelor of Engineering in Computer Science, Experience with Python, Experience with machine learning frameworks (Keras, Scikit-learn)\",\"3+ years of experience in deep learning projects, Experience in medical image analysis, Experience with cloud computing (Microsoft Azure), Experience with quantitative imaging biomarker development, Knowledge of regulatory considerations for medical AI, Background in computer architecture, Familiarity with cloud-based ML pipelines, Experience in high-growth tech companies or research labs\",,\"The candidate has a Bachelor's degree in Computer Science and some experience with Python and machine learning frameworks, which are relevant to the AI Engineer role. However, they lack the required 3+ years of experience in deep learning projects and do not demonstrate any experience in medical image analysis or cloud computing, which are critical for this position. Overall, the candidate shows potential but has significant gaps in the core requirements.\"\nResume_fbrvwczl8sb8.docx,Ivy Haddington,50,No,,\"No experience in Machine Learning or Deep Learning projects mentioned, No experience in Medical Image Analysis or related skills, No evidence of software engineering skills specifically in Python, No experience with Microsoft Azure in the context of AI or ML, No mention of quantitative imaging biomarker development or regulatory considerations for medical AI\",,\"The candidate has a strong background in systems engineering and cloud infrastructure but lacks specific experience in machine learning, deep learning, and medical image analysis, which are critical for the AI Engineer role. Additionally, there is no mention of relevant programming skills or experience with AI frameworks, which are essential for this position. Overall, the candidate does not meet the core requirements for the role.\"\n5. Software Developer.pdf,First Last,45,No,,\"No experience in Machine Learning or Deep Learning projects, No experience in Medical Image Analysis or related skills, No experience with Cloud Computing or Microsoft Azure, No relevant certifications or training in AI or ML, Less than 3 years of experience in deep learning projects\",,\"The candidate has a background in software development but lacks any direct experience or skills related to machine learning, deep learning, or medical image analysis, which are critical for the AI Engineer role. Additionally, the candidate does not meet the minimum requirement of 3 years of experience in deep learning projects, indicating a significant gap in qualifications for this position.\"\nbackend-developer - Template 9.pdf,FIRST LAST,45,No,,\"No experience in Machine Learning or Deep Learning projects, No experience in Medical Image Analysis or related skills, No experience in Cloud Computing or Microsoft Azure, No experience in Software Engineering related to the job requirements\",,\"The candidate has a strong background in backend development and database management but lacks any relevant experience in machine learning, deep learning, or medical image analysis, which are critical for the AI Engineer role. Additionally, there is no evidence of experience with cloud computing or the specific technologies mentioned in the job requirements. Overall, the candidate does not meet the core requirements for this position.\"\nbackend-developer2 - Template 18.pdf,First Last,45,No,,\"No experience in Machine Learning or Deep Learning projects, No experience in Medical Image Analysis, No experience with Cloud Computing or Microsoft Azure, No experience in quantitative imaging biomarker development, No knowledge of regulatory considerations for medical AI, No background in computer architecture, No familiarity with cloud-based ML pipelines, No experience in high-growth tech companies or research labs, Does not hold a Bachelor's Degree in a relevant field, Less than 3 years of experience in deep learning projects\",,\"The candidate lacks relevant experience in key areas such as Machine Learning, Medical Image Analysis, and Cloud Computing, which are critical for the AI Engineer role. Additionally, the educational background does not meet the required Bachelor's degree criteria, and there is no evidence of experience in deep learning projects. Overall, the candidate does not meet the core requirements for this position.\"\njunior-software-developer - Template 15.pdf,First Last,45,No,,\"No experience in Machine Learning or Deep Learning projects, No experience in Medical Image Analysis or related technologies, No experience with Cloud Computing specifically related to AI, Less than 3 years of experience in deep learning projects, No Bachelor's Degree in relevant fields such as Computer Science or Biomedical Engineering\",,\"The candidate has a background in software development but lacks specific experience in machine learning, deep learning, and medical image analysis, which are critical for the AI Engineer role. Additionally, the candidate does not meet the educational requirements as their degree is in Software Engineering, which is not listed as a relevant field. Overall, the candidate does not demonstrate the necessary qualifications for this position.\"\nNode.js Developer.pdf,First Last,45,No,,\"No experience in Machine Learning or Deep Learning projects mentioned., No experience in Medical Image Analysis or related skills., No experience in Software Engineering skills like Python or Networking Principles., No experience in Cloud Computing specifically related to Microsoft Azure beyond basic usage.\",,\"The candidate has a background in Node.js development but lacks direct experience in key areas required for the AI Engineer position, such as Machine Learning, Medical Image Analysis, and relevant software engineering skills. Additionally, while they have some experience with Azure, it does not align with the specific cloud computing requirements for this role. Overall, the candidate does not meet the core requirements for the position.\"\nResume_3y048j6b0vst.docx,Ivy Haddington,45,No,,\"No experience in Machine Learning or Deep Learning projects, No experience in Medical Image Analysis or related skills, No experience with Cloud Computing or Microsoft Azure, No experience in quantitative imaging biomarker development, No knowledge of regulatory considerations for medical AI, No background in computer architecture, No familiarity with cloud-based ML pipelines, No experience in high-growth tech companies or research labs\",,\"The candidate has a Bachelor's degree in Computer Science, which meets the educational requirement. However, there is no evidence of experience in deep learning projects or any of the core skills required for the AI Engineer position. The lack of relevant experience in machine learning, medical image analysis, and cloud computing indicates significant gaps in qualifications for this role.\"\nResume_93r9tgip56zc.docx,Ivy Haddington,45,No,,\"No experience in Machine Learning or Deep Learning projects, No experience in Medical Image Analysis or related skills, No experience with Cloud Computing or Microsoft Azure, No experience in quantitative imaging biomarker development, No knowledge of regulatory considerations for medical AI, No background in computer architecture, No familiarity with cloud-based ML pipelines, No experience in high-growth tech companies or research labs\",,\"The candidate has a Bachelor's degree in Computer Science, which meets the educational requirement. However, there is no evidence of experience in deep learning projects or any of the core skills required for the AI Engineer position. The lack of relevant experience in machine learning, medical image analysis, and cloud computing indicates significant gaps in qualifications for this role.\"\nResume_erpv8brzk5h4.docx,Ebony Moore,45,No,,\"No experience in Machine Learning or Deep Learning projects, No experience in Medical Image Analysis, No experience in Software Engineering related to Python or Networking Principles, No experience in Cloud Computing specifically with Microsoft Azure, No experience in quantitative imaging biomarker development, No knowledge of regulatory considerations for medical AI, No background in computer architecture, No familiarity with cloud-based ML pipelines, No experience in high-growth tech companies or research labs\",,\"The candidate has a bachelor's degree in computer science, which meets the educational requirement. However, there is no evidence of experience in deep learning projects or any of the core skills required for the AI Engineer position. The candidate's experience is primarily in DevOps and systems engineering, which does not align with the job requirements for an AI Engineer.\"\nResume_exsx77l6lmn8.docx,Sofia Flores,45,No,,\"No experience in Machine Learning or Deep Learning projects, No experience in Medical Image Analysis or related technologies, No experience with Cloud Computing or Microsoft Azure, No experience with quantitative imaging biomarker development, No knowledge of regulatory considerations for medical AI\",,\"Sofia Flores has a Bachelor's Degree in Computer Science, which meets the educational requirement. However, she lacks the necessary experience in deep learning projects and does not demonstrate any relevant skills in machine learning, medical image analysis, or cloud computing. Overall, her experience does not align with the core requirements for the AI Engineer position, resulting in a low fit score.\"\nResume_qmpqqwrcyl9k.docx,Cody Fredrickson,45,No,,\"No experience in Machine Learning or Deep Learning projects, No experience in Medical Image Analysis or related skills, No experience in Cloud Computing or Microsoft Azure, No experience with quantitative imaging biomarker development, No knowledge of regulatory considerations for medical AI, No background in computer architecture, No familiarity with cloud-based ML pipelines, No experience in high-growth tech companies or research labs\",,\"The candidate has a Bachelor's degree in software engineering, which meets the educational requirement. However, there is no evidence of experience in deep learning or machine learning projects, which is critical for the AI Engineer role. Additionally, the candidate lacks relevant experience in medical image analysis and cloud computing, resulting in a poor overall fit for the position.\"\nResume_r6e1p6jv7xzv.docx,Ebony Moore,45,No,,\"No experience in Machine Learning or Deep Learning projects, No experience in Medical Image Analysis or related skills, No experience with Cloud Computing or Microsoft Azure, No experience in quantitative imaging biomarker development, No knowledge of regulatory considerations for medical AI, No background in computer architecture, No familiarity with cloud-based ML pipelines, No experience in high-growth tech companies or research labs\",,\"The candidate has a background in software development but lacks any relevant experience in machine learning, deep learning, or medical image analysis, which are critical for the AI Engineer role. Additionally, there is no evidence of experience with cloud computing or the specific technologies mentioned in the job requirements. Overall, the candidate does not meet the core requirements for this position.\"\nResume_v4h79rr0egxr.docx,Sofia Flores,45,No,,\"No experience in Machine Learning or Deep Learning projects, No experience in Medical Image Analysis or related skills, No experience in Cloud Computing specifically with Microsoft Azure, No experience in Software Engineering beyond basic Python knowledge, No Bachelor's Degree listed in relevant fields\",,\"Sofia Flores has over three years of experience as a Senior Engineer, but her resume does not demonstrate any relevant experience in AI, Machine Learning, or Medical Image Analysis, which are critical for the AI Engineer position. Additionally, there is no mention of a Bachelor's Degree in a relevant field, which is a must-have requirement. Overall, her experience does not align with the core skills and requirements of the job.\"\nsenior-software-developer - Template 16.pdf,First Last,45,No,,\"Machine Learning experience, Deep Learning experience, Experience with ML Frameworks, Experience with PyTorch, Experience with Regression Models, Experience with Tree-based Algorithms, Experience with CNNs, Experience with RNNs, Experience with Transformers, Experience with Self-supervised Learning, Medical Image Analysis experience, Computer Vision experience, 3D Image Analysis experience, DICOM experience, NIfTI experience, Software Engineering experience, Python experience, Networking Principles experience, Cloud Computing experience, Microsoft Azure experience, Bachelor's Degree in Computer Science, Mathematics, Biomedical Engineering, Electrical Engineering, or related field, 3+ years of experience in deep learning projects\",,\"The candidate has a strong background in software development and project management but lacks specific experience in machine learning, deep learning, and medical image analysis, which are critical for the AI Engineer role. Additionally, there is no evidence of relevant educational qualifications or experience in cloud computing and related technologies. Overall, the candidate does not meet the core requirements for this position.\"\nsoftware-developer - Template 6.pdf,Cheyenne,45,No,,\"No experience in Machine Learning or Deep Learning projects mentioned., No experience with Medical Image Analysis or related technologies., No evidence of Software Engineering skills specifically in Python or Networking Principles., No experience with Cloud Computing or Microsoft Azure.\",,\"The candidate does not demonstrate any relevant experience in machine learning, deep learning, or medical image analysis, which are critical for the AI Engineer role. Additionally, there is no mention of the required programming skills in Python or experience with cloud computing. Overall, the candidate's background does not align with the core requirements of the position.\"\nentry-level-software-developer  - Template 17.pdf,First Last,40,No,,\"No experience in Machine Learning or Deep Learning projects, No experience in Medical Image Analysis, No experience in Cloud Computing or Microsoft Azure, No experience with quantitative imaging biomarker development, No knowledge of regulatory considerations for medical AI, No background in computer architecture, No familiarity with cloud-based ML pipelines, Less than 3 years of experience in deep learning projects\",,\"The candidate has a background in software development but lacks the core skills required for the AI Engineer position, particularly in Machine Learning, Medical Image Analysis, and Cloud Computing. Additionally, the candidate does not meet the experience requirement of 3+ years in deep learning projects, which is critical for this role. Overall, the candidate does not demonstrate the necessary qualifications for the position.\"\nnode-js-developer - Template 11.pdf,First LastNode,40,No,,\"No experience in Machine Learning or Deep Learning projects, No experience in Medical Image Analysis, No experience in Cloud Computing or Microsoft Azure, No experience with quantitative imaging biomarker development, No knowledge of regulatory considerations for medical AI, No background in computer architecture, No familiarity with cloud-based ML pipelines, No experience in high-growth tech companies or research labs, Does not meet the requirement of 3+ years of experience in deep learning projects\",,\"The candidate has a strong background in software development and back-end technologies but lacks any relevant experience in machine learning, deep learning, or medical image analysis, which are critical for the AI Engineer role. Additionally, the candidate does not meet the required experience in deep learning projects, which is a significant gap for this position.\"\nResume_35j7x2l8u5vm.docx,Ivy Haddington,40,No,,\"Machine Learning experience, Medical Image Analysis experience, Software Engineering skills related to Python, Cloud Computing experience, Bachelor's Degree in a relevant field, 3+ years of experience in deep learning projects\",,\"The candidate has a background in software engineering and experience as a Hadoop developer, but lacks specific experience in machine learning, medical image analysis, and deep learning projects. Additionally, the educational background does not align with the required fields, and there is no evidence of relevant cloud computing skills or experience. Overall, the candidate does not meet the core requirements for the AI Engineer position.\"\nResume_axp7igng0euy.docx,Cody Fredrickson,40,No,,\"No relevant experience in Machine Learning or Deep Learning projects, No experience in Medical Image Analysis or related fields, No demonstrated software engineering skills, particularly in Python, No experience with Cloud Computing or Microsoft Azure, No Bachelor's Degree listed in relevant fields, Less than 3 years of experience in deep learning projects\",,\"The candidate does not demonstrate any relevant experience or skills in the core areas required for the AI Engineer position, such as Machine Learning, Medical Image Analysis, or Software Engineering. Additionally, there is no evidence of a Bachelor's Degree in a related field or the required experience in deep learning projects, which are critical for this role.\"\nResume_hg1qiquj856n.docx,Cody Fredrickson,40,No,,\"Machine Learning experience, Medical Image Analysis experience, Software Engineering skills, Cloud Computing experience, Deep Learning projects experience\",,\"Cody has a Bachelor's Degree in Computer Science, which meets the educational requirement. However, there is no evidence of experience in machine learning, deep learning, or medical image analysis, which are critical for the AI Engineer role. Additionally, the resume does not mention any relevant software engineering skills or cloud computing experience, leading to significant gaps in the core requirements.\"\nResume_k33s9bfd17sf.docx,Ebony Moore,40,No,,\"No experience in Machine Learning or Deep Learning projects, No experience in Medical Image Analysis or related skills, No experience in Software Engineering with Python or Networking Principles, No experience in Cloud Computing or Microsoft Azure, No Bachelor's Degree in a relevant field as required\",,\"The candidate does not meet the core requirements for the AI Engineer position. There is no evidence of experience in machine learning, deep learning, or medical image analysis, which are critical for this role. Additionally, the educational background does not align with the specified requirements, and there is no relevant programming experience mentioned.\"\nangularjs-developer - Template 12.pdf,First Last,30,No,,\"No experience in Machine Learning or Deep Learning projects, No experience in Medical Image Analysis, No experience in Software Engineering relevant to AI, No experience with Cloud Computing or Microsoft Azure, No Bachelor's Degree in relevant fields such as Computer Science or Biomedical Engineering, Less than 3 years of experience in deep learning projects\",,\"The candidate has a strong background in software development and mobile application development but lacks any relevant experience in AI, machine learning, or medical image analysis, which are critical for the AI Engineer role. Additionally, the educational background does not meet the specified requirements, and there is no evidence of experience in deep learning projects. Overall, the candidate does not meet the core requirements for this position.\"\nnodejs-developer2 - Template 18.pdf,First Last,30,No,,\"No experience in Machine Learning or Deep Learning projects, No experience in Medical Image Analysis or related fields, No experience with Cloud Computing, specifically Microsoft Azure, No Bachelor's Degree in relevant fields as required, Less than 3 years of experience in deep learning projects\",,\"The candidate's resume does not demonstrate any relevant experience in machine learning, deep learning, or medical image analysis, which are critical for the AI Engineer role. Additionally, the candidate lacks the required educational background and experience in deep learning projects, resulting in a poor overall fit for the position.\"\nreact-developer - Template 16 .pdf,First Last,30,No,,\"No experience in Machine Learning or Deep Learning projects, No experience in Medical Image Analysis, No experience in Software Engineering relevant to AI, No experience with Cloud Computing or Microsoft Azure, No experience with quantitative imaging biomarker development, No knowledge of regulatory considerations for medical AI, No background in computer architecture, No familiarity with cloud-based ML pipelines, Less than 3 years of experience in deep learning projects\",,\"The candidate has a background in software development but lacks any relevant experience in AI, machine learning, or medical image analysis, which are critical for the AI Engineer role. Additionally, they do not meet the minimum requirement of 3 years of experience in deep learning projects. Overall, the candidate does not align with the core skills and must-have constraints outlined in the job description.\"\nResume_1kv7tm6pfh6p.docx,Sofia Flores,30,No,,\"Machine Learning experience, Deep Learning experience, Medical Image Analysis experience, Software Engineering experience in Python, Cloud Computing experience, 3+ years of experience in deep learning projects\",,\"Sofia has a Bachelor's degree in Computer Science, which meets the educational requirement. However, she has only three years of experience as a Java Developer, with no mention of machine learning, deep learning, or medical image analysis, which are critical for the AI Engineer role. Additionally, her experience is primarily in web development rather than the required AI and cloud computing domains, resulting in significant gaps.\"\nResume_1nqkcu5bghys.docx,Kendra Handle,30,No,,\"No experience in Machine Learning or Deep Learning projects, No experience in Medical Image Analysis or related fields, No experience in Software Engineering or relevant programming languages, No experience in Cloud Computing or Microsoft Azure, No Bachelor's Degree in a relevant field as required\",,\"The candidate has a background in engineering but lacks any relevant experience or skills in AI, Machine Learning, or Medical Image Analysis, which are critical for the AI Engineer position. Additionally, the educational background does not align with the specified requirements. Overall, the candidate does not meet the core requirements for this role.\"\nResume_5hlrwnr2nqie.docx,Ebony Moore,30,No,,\"No experience in Machine Learning or Deep Learning projects, No experience in Medical Image Analysis, No experience in Software Engineering with Python, No experience in Cloud Computing with Microsoft Azure, No Bachelor's Degree in a relevant field as required\",,\"The candidate does not meet the core requirements for the AI Engineer position. There is no evidence of experience in machine learning, deep learning, or medical image analysis, which are critical for this role. Additionally, the candidate's educational background does not align with the specified requirements, and there is no relevant experience in software engineering or cloud computing.\"\nResume_8s9xonu4opt6.docx,John Smith,30,No,,\"No experience in Machine Learning or Deep Learning projects, No experience in Medical Image Analysis, No experience in Software Engineering or relevant programming skills, No experience with Cloud Computing or Microsoft Azure, No Bachelor's Degree in a relevant field\",,\"The candidate has a background in operations and business management but lacks any relevant experience or education in AI, Machine Learning, or related fields. There are significant gaps in the core skills required for the AI Engineer position, including deep learning and medical image analysis. Overall, the candidate does not meet the essential qualifications for this role.\"\nResume_do38d5veb986.docx,Cody Fredrickson,30,No,,\"Machine Learning experience, Medical Image Analysis experience, Software Engineering skills, Cloud Computing experience, Bachelor's Degree in relevant field, 3+ years of experience in deep learning projects\",,\"The candidate has a background in cybersecurity and support roles, but lacks any relevant experience or education in AI, machine learning, or medical image analysis. There is no evidence of the required technical skills or experience in deep learning projects, which are critical for the AI Engineer position. Overall, the candidate does not meet the core requirements for this role.\"\nResume_e0k2qv3kbos3.docx,Ebony Moore,30,No,,\"No experience in Machine Learning or Deep Learning projects, No experience in Medical Image Analysis, No experience in Cloud Computing or Microsoft Azure, No experience in Software Engineering relevant to AI, No experience with quantitative imaging biomarker development, No knowledge of regulatory considerations for medical AI, No background in computer architecture, No familiarity with cloud-based ML pipelines, No experience in high-growth tech companies or research labs\",,\"The candidate has a strong background in front-end development but lacks any relevant experience in AI, machine learning, or medical image analysis, which are critical for the AI Engineer role. Additionally, there is no evidence of experience with cloud computing or software engineering principles related to AI. Overall, the candidate does not meet the core requirements for this position.\"\nResume_ga6lx0soy3dd.docx,Gloria Cardon,30,No,,\"Bachelor's Degree in Computer Science, Mathematics, Biomedical Engineering, Electrical Engineering, or related field (unknown), 3+ years of experience in deep learning projects (unknown), Machine Learning (unknown), Deep Learning (unknown), ML Frameworks (unknown), PyTorch (unknown), Regression Models (unknown), Tree-based Algorithms (unknown), CNNs (unknown), RNNs (unknown), Transformers (unknown), Self-supervised Learning (unknown), Medical Image Analysis (unknown), Computer Vision (unknown), 3D Image Analysis (unknown), DICOM (unknown), NIfTI (unknown), Software Engineering (unknown), Python (unknown), Networking Principles (unknown), Cloud Computing (unknown), Microsoft Azure (unknown)\",,\"The candidate does not demonstrate any relevant experience or skills related to AI engineering, machine learning, or medical image analysis. Their background is primarily in research and data analysis within financial and business contexts, which does not align with the core requirements of the AI Engineer position. There is no evidence of a relevant degree or experience in deep learning projects, leading to a low overall fit score.\"\nResume_h39w4msbujde.docx,Ivy Haddington,30,No,,\"No experience in Machine Learning or Deep Learning projects, No experience in Medical Image Analysis, No experience in Software Engineering or relevant programming languages, No experience in Cloud Computing or Microsoft Azure, No Bachelor's Degree in a relevant field such as Computer Science or Engineering, Less than 3 years of experience in deep learning projects\",,\"The candidate does not meet the core requirements for the AI Engineer position. There is no evidence of experience in machine learning, deep learning, or medical image analysis, which are critical for this role. Additionally, the educational background does not align with the required fields, and the candidate lacks the necessary years of experience in relevant projects.\"\nResume_iemj6oi15erf.docx,Malik Rabb,30,No,,\"No experience in Machine Learning or Deep Learning projects, No experience in Medical Image Analysis or related fields, No experience in Software Engineering or relevant programming languages like Python, No experience in Cloud Computing or Microsoft Azure, No Bachelor's Degree in a relevant field as required\",,\"The candidate does not meet the core requirements for the AI Engineer position. There is no evidence of experience in machine learning, deep learning, or medical image analysis, which are critical for this role. Additionally, the candidate's educational background does not align with the required fields, and there is no mention of relevant programming skills or cloud computing experience.\"\nResume_km2bi06tr4tg.docx,Malik Rabb,30,No,,\"No experience in Machine Learning or Deep Learning projects, No experience in Medical Image Analysis, No experience in Software Engineering with Python, No experience in Cloud Computing with Microsoft Azure, No relevant certifications or experience in AI or ML frameworks\",,\"The candidate has extensive experience in software development but lacks any relevant experience or skills in AI, Machine Learning, or Medical Image Analysis, which are critical for the AI Engineer position. Additionally, the candidate does not meet the educational or experience requirements related to deep learning projects. Overall, the candidate does not align with the core job requirements.\"\nResume_mjda4j9p88gr.docx,Ebony Moore,30,No,,\"No experience in Machine Learning or Deep Learning projects, No experience in Medical Image Analysis or related skills, No experience in Software Engineering or relevant programming languages, No experience in Cloud Computing or Microsoft Azure, No Bachelor's Degree in relevant fields\",,\"The candidate has extensive experience as a Linux System Administrator but lacks any relevant experience or skills in AI, Machine Learning, or Medical Image Analysis, which are critical for the AI Engineer position. Additionally, the educational background does not align with the required fields, and there is no evidence of experience in deep learning projects, which is a must-have for this role.\"\nResume_nfgqb08quk35.docx,Ebony Moore,30,No,,\"No experience in Machine Learning or Deep Learning projects, No experience in Medical Image Analysis, No experience in Software Engineering or relevant programming skills, No experience in Cloud Computing or Microsoft Azure\",\"Candidate has only project management experience, not technical expertise in AI or related fields\",\"The candidate has a background in Computer Science but lacks any direct experience or skills related to AI engineering, machine learning, or medical image analysis. Their experience is primarily in technical program management, which does not align with the core technical requirements of the AI Engineer position. Overall, the candidate does not meet the essential qualifications for this role.\"\nResume_njjxj8ippxqd.docx,Leo Lopez,30,No,,\"No experience in Machine Learning or Deep Learning projects, No experience in Medical Image Analysis or related fields, No experience in Software Engineering or relevant programming languages like Python, No experience in Cloud Computing or Microsoft Azure, No relevant certifications or experience in quantitative imaging biomarker development, No knowledge of regulatory considerations for medical AI\",,\"The candidate has a strong background in mechanical engineering but lacks any relevant experience or skills in AI, machine learning, or medical image analysis, which are critical for the AI Engineer position. Additionally, there is no evidence of programming skills or cloud computing experience, which are essential for this role. Overall, the candidate does not meet the core requirements for the position.\"\nResume_nrhh2q0ps0d0.docx,Cody Fredrickson,30,No,,\"No experience in Machine Learning or Deep Learning projects, No experience in Medical Image Analysis or related skills, No experience in Software Engineering or relevant programming languages, No experience in Cloud Computing or Microsoft Azure\",,\"Cody's resume indicates a background in cybersecurity and support roles, but lacks any relevant experience or skills in AI, machine learning, or medical image analysis, which are critical for the AI Engineer position. Additionally, the educational background in cybersecurity does not align with the required fields such as Computer Science or Biomedical Engineering. Overall, there is a significant mismatch with the job requirements.\"\nResume_ot7ix71pfa9g.docx,Cody Fredrickson,30,No,,\"Bachelor's Degree in Computer Science, Mathematics, Biomedical Engineering, Electrical Engineering, or related field (Candidate has a degree in business operations), 3+ years of experience in deep learning projects (Candidate has experience in operations analysis, not deep learning), Machine Learning (No evidence of experience or skills in machine learning), Medical Image Analysis (No evidence of experience or skills in medical image analysis), Software Engineering (No evidence of software engineering skills such as Python), Cloud Computing (No evidence of experience with Microsoft Azure)\",,\"The candidate does not meet the educational requirements as they hold a degree in business operations rather than a relevant technical field. Additionally, there is no evidence of experience in machine learning, deep learning projects, or any of the core skills required for the AI Engineer position. Overall, the candidate's background in operations analysis does not align with the technical demands of the role.\"\nResume_pmxofbx4unb0.docx,John Smith,30,No,,\"Bachelor's Degree in Computer Science, Mathematics, Biomedical Engineering, Electrical Engineering, or related field (unknown), 3+ years of experience in deep learning projects (unknown), Machine Learning (unknown), Medical Image Analysis (unknown), Software Engineering (unknown), Cloud Computing (unknown), Experience with quantitative imaging biomarker development (unknown), Knowledge of regulatory considerations for medical AI (unknown), Background in computer architecture (unknown), Familiarity with cloud-based ML pipelines (unknown), Experience in high-growth tech companies or research labs (unknown)\",,\"The candidate does not demonstrate any relevant experience or skills related to AI engineering, machine learning, or medical image analysis. Their background as a Program Analyst does not align with the core requirements of the position. Additionally, there is no evidence of a relevant degree or experience in deep learning projects, which are critical for this role.\"\nResume_rumkfzatnyoc.docx,John Smith,30,No,,\"No experience in Machine Learning or Deep Learning projects, No experience in Medical Image Analysis, No experience in Software Engineering with Python, No experience in Cloud Computing with Microsoft Azure, No relevant certifications or experience in AI or ML frameworks\",,\"The candidate has a background in IT support but lacks the necessary experience and skills in AI engineering, particularly in machine learning, deep learning, and medical image analysis. There is no evidence of relevant projects or technical expertise in the required areas, leading to a poor overall fit for the AI Engineer position.\"\nResume_xjfy28m8mou3.docx,Ivy Haddington,30,No,,\"Machine Learning experience, Medical Image Analysis experience, Software Engineering skills (Python, Networking Principles), Cloud Computing experience (Microsoft Azure), Deep Learning projects experience, Bachelor's Degree in Computer Science, Mathematics, Biomedical Engineering, Electrical Engineering, or related field\",,\"The candidate has a Bachelor's degree in Electrical Engineering, which is relevant but not a direct match for the preferred fields. They have 3 years of experience as an iOS Developer, but there is no evidence of experience in machine learning, medical image analysis, or deep learning projects, which are critical for the AI Engineer role. Overall, the candidate does not meet the core requirements for this position.\"\nResume_xvzx85nhz6gw.docx,John Smith,30,No,,\"No relevant experience in Machine Learning or Deep Learning projects, No experience in Medical Image Analysis or related technologies, No demonstrated software engineering skills, particularly in Python, No experience with Cloud Computing or Microsoft Azure, No Bachelor's Degree in relevant fields mentioned\",,\"The candidate has extensive experience in IT project management but lacks any relevant skills or experience in AI engineering, particularly in machine learning, medical image analysis, and software engineering. The educational background does not align with the required fields, and there is no evidence of experience in deep learning projects, which is a critical requirement for this role.\"\nResume_zosnlz1cmq74.docx,Ebony Moore,30,No,,\"No experience in Machine Learning or Deep Learning projects, No experience in Medical Image Analysis or related skills, No experience in Software Engineering or relevant programming languages, No experience in Cloud Computing or Microsoft Azure, No Bachelor's Degree in a relevant field as required\",,\"The candidate has a background in Mechanical Engineering with experience in project management and design, but lacks any relevant experience or skills in AI, Machine Learning, or Medical Image Analysis. The absence of a degree in a related field and the lack of required technical skills indicate a poor fit for the AI Engineer position.\"\nResume_h98eflns2jdq.docx,Cody Fredrickson,20,No,,\"No relevant experience in Machine Learning or Deep Learning projects, No experience in Medical Image Analysis or related fields, No software engineering skills mentioned, particularly in Python, No experience with Cloud Computing or Microsoft Azure, No Bachelor's Degree in relevant fields\",,\"The candidate has a background as a Service Technician with experience in electrical systems, but lacks any relevant experience or education in AI, Machine Learning, or related fields. There is no evidence of the required Bachelor's Degree or the 3+ years of experience in deep learning projects, which are critical for the AI Engineer position. Overall, the candidate does not meet the core requirements for this role.\"\nResume_l4oujxmbtjrm.docx,John Smith,20,No,,\"No experience in Machine Learning or Deep Learning projects, No experience in Medical Image Analysis, No experience in Software Engineering or relevant programming languages, No experience in Cloud Computing or Microsoft Azure, No Bachelor's Degree in a relevant field\",,\"The candidate has a strong background in help desk support but lacks any relevant experience or education in AI engineering, machine learning, or medical image analysis. There are no qualifications that align with the core skills or must-have constraints for the AI Engineer position. Overall, the candidate does not meet the requirements for this role.\"\nResume_qwo8wiytpu96.docx,Ebony Moore,20,No,,\"Bachelor's Degree in a relevant field (Computer Science, Mathematics, Biomedical Engineering, Electrical Engineering) is not met; candidate has a degree in writing., No experience in Machine Learning, Deep Learning, or related AI technologies., No experience in Medical Image Analysis or Computer Vision., No experience in Software Engineering or relevant programming languages like Python., No experience in Cloud Computing or Microsoft Azure.\",,\"The candidate does not meet the educational requirements as their degree is in writing, not a relevant technical field. Additionally, there is no evidence of experience in any of the core skills required for the AI Engineer position, such as Machine Learning, Medical Image Analysis, or Software Engineering. Overall, the candidate lacks the necessary qualifications and experience for this role.\"\nResume_uswk9kp0976x.docx,Cody Fredrickson,20,No,,\"No relevant experience in Machine Learning or Deep Learning projects, No experience in Medical Image Analysis or related fields, No software engineering skills mentioned, particularly in Python, No experience with Cloud Computing or Microsoft Azure, No Bachelor's Degree in relevant fields\",,\"The candidate has a background as a Service Technician with experience in electrical systems, but lacks any relevant experience or education in AI, Machine Learning, or related fields. There is no evidence of the required Bachelor's Degree or the 3+ years of experience in deep learning projects, which are critical for the AI Engineer position. Overall, the candidate does not meet the core requirements for this role.\"\n",
+  "stats": {
+    "evaluated": 49,
+    "failed": 0,
+    "top_score": 55,
+    "average_score": 35.6
+  }
+}
