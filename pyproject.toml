@@ -1,0 +1,10 @@
+[project]
+name = "talent-match"
+version = "1.0.0"
+description = "AI-powered resume screening with structured LLM output"
+requires-python = ">=3.11"
+license = { file = "LICENSE.md" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

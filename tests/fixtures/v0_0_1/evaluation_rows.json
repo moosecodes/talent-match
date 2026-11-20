@@ -1,0 +1,32 @@
+{
+  "alice_smith.pdf": {
+    "resume_file": "alice_smith.pdf",
+    "candidate_name": "Alice Smith",
+    "overall_fit_score": 91,
+    "recommendation": "Strong Yes",
+    "strong_matches": "Python, LangChain, FastAPI",
+    "gaps": "",
+    "red_flags": "",
+    "rationale": "Strong evidence across all core skills. Meets the work authorization constraint."
+  },
+  "bob_jones.docx": {
+    "resume_file": "bob_jones.docx",
+    "candidate_name": "Bob Jones",
+    "overall_fit_score": 68,
+    "recommendation": "Maybe",
+    "strong_matches": "Python, REST APIs",
+    "gaps": "LangChain, Work authorization not stated",
+    "red_flags": "",
+    "rationale": "Solid backend skills. Limited LLM experience."
+  },
+  "carol_lee.docx": {
+    "resume_file": "carol_lee.docx",
+    "candidate_name": null,
+    "overall_fit_score": 22,
+    "recommendation": "No",
+    "strong_matches": "",
+    "gaps": "Python, LLM Application Development",
+    "red_flags": "No software engineering experience",
+    "rationale": "Analytics background without the required engineering skills."
+  }
+}

@@ -1,0 +1,30 @@
+# Production stack for talent.moosecodes.net
+# Started by deploy/deploy.sh from /opt/talent-match/current on the droplet.
+name: talent-match
+
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    image: talent-match:${TALENT_VERSION:-latest}
+    restart: unless-stopped
+    env_file:
+      - ${TALENT_ENV_FILE:-/opt/talent-match/shared/talent.env}
+    # Only reachable from the droplet itself; Caddy proxies to it.
+    ports:
+      - "127.0.0.1:${TALENT_PORT:-8100}:8000"
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 768m
+    cpus: 1.0
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

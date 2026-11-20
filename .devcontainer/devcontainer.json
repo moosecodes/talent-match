@@ -6,7 +6,7 @@
     "codespaces": {
       "openFiles": [
         "README.md",
-        "src/candidate_screener.py"
+        "talent_match/core/screener.py"
       ]
     },
     "vscode": {
@@ -17,17 +17,20 @@
       ]
     }
   },
-  "updateContentCommand": "[ -f packages.txt ] && sudo apt update && sudo apt upgrade -y && sudo xargs apt install -y <packages.txt; [ -f requirements.txt ] && pip3 install --user -r requirements.txt; pip3 install --user streamlit; echo '✅ Packages installed and Requirements met'",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "22" }
+  },
+  "updateContentCommand": "pip3 install --user -r requirements-dev.txt && (cd frontend && npm ci --no-audit --no-fund) && echo '✅ Packages installed'",
   "postAttachCommand": {
-    "server": "streamlit run src/candidate_screener.py --server.enableCORS false --server.enableXsrfProtection false"
+    "server": "(cd frontend && npm run build) && python -m uvicorn talent_match.web.app:app_factory --factory --host 0.0.0.0 --port 8000"
   },
   "portsAttributes": {
-    "8501": {
+    "8000": {
       "label": "Application",
       "onAutoForward": "openPreview"
     }
   },
   "forwardPorts": [
-    8501
+    8000
   ]
 }

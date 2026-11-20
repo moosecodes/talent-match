@@ -14,7 +14,7 @@ Candidate_Resumes/
 
 .env
 
-candidate_rankings.csv
+/candidate_rankings.csv
 
 .DS_Store
 .AppleDouble
@@ -22,3 +22,8 @@ candidate_rankings.csv
 
 *.zip
 *.pdf
+# Front-end build output (built into the Docker image)
+frontend/node_modules/
+talent_match/web/static/
+.pytest_cache/
+frontend/*.tsbuildinfo

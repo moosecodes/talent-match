@@ -43,11 +43,18 @@ conda env create -f environment.yml
 conda activate talent-match
 
 # Create .env file
-echo "OPENAI_API_KEY=your_key_here" > .env
+cp .env.example .env   # then add your OPENAI_API_KEY
 
-# Run tests (when available)
-pytest tests/
+# Run the tests (no API key or network needed: they use a fake model)
+python -m pytest
+
+# Front end
+cd frontend && npm ci && npm run dev   # http://localhost:5173, proxies /api to :8000
 ```
+
+The graded v0.0.1 behavior is pinned by `tests/test_v001_compat.py`. Changes to
+`talent_match/core/` that alter prompts, extracted text, ranking, the summary or
+the CSV will fail those tests on purpose.
 
 ## Code Style
 

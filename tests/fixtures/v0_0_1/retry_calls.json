@@ -1,0 +1,12 @@
+[
+  {
+    "schema": "JobRequirements",
+    "system": "You extract job requirements from job descriptions. Be strict and evidence-based. Prefer fewer, higher-confidence items over speculation. Do not hallucinate requirements.",
+    "user": "\nJob Description:\nArtificial Intelligence Engineer We are hiring a senior AI engineer to build LLM applications. Requirements: Python, LangChain, prompt engineering, REST APIs.\n\nMust be authorized to work in the US. Nice to have: vector databases, Docker.\n\nReturn a JobRequirements object.\n\nRules:\n- Extract only essential, non-optional skills required for the role.\n- Normalize skill names (industry-standard wording). Deduplicate aggressively.\n- For each core skill, include tightly-related additional skills/tools when relevant.\n- If there are hard constraints (e.g., clearance, location, degree, years, work auth),\n  include them in must_have_constraints.\n- No prose. No markdown fences. Output must validate against the schema.\n"
+  },
+  {
+    "schema": "JobRequirements",
+    "system": "You extract job requirements from job descriptions. Be strict and evidence-based. Prefer fewer, higher-confidence items over speculation. Do not hallucinate requirements.",
+    "user": "\nJob Description:\nArtificial Intelligence Engineer We are hiring a senior AI engineer to build LLM applications. Requirements: Python, LangChain, prompt engineering, REST APIs.\n\nMust be authorized to work in the US. Nice to have: vector databases, Docker.\n\nReturn a JobRequirements object.\n\nRules:\n- Extract only essential, non-optional skills required for the role.\n- Normalize skill names (industry-standard wording). Deduplicate aggressively.\n- For each core skill, include tightly-related additional skills/tools when relevant.\n- If there are hard constraints (e.g., clearance, location, degree, years, work auth),\n  include them in must_have_constraints.\n- No prose. No markdown fences. Output must validate against the schema.\n\n\nIMPORTANT: Your previous output failed schema validation. Return ONLY valid JSON that matches the schema exactly. No markdown fences. No extra keys."
+  }
+]

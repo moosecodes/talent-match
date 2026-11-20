@@ -1,63 +1,28 @@
 # Talent Match – AI-Powered Resume Screening
 
-Talent Match is an AI-powered candidate screening system that automates resume evaluation against job requirements. It uses large language models with structured outputs to extract skills from job descriptions, evaluate candidates, and rank them by fit score with detailed reasoning.
+**Live:** [talent.moosecodes.net](https://talent.moosecodes.net)
 
-This project is designed as an Applied GenAI portfolio piece demonstrating LLM orchestration, document processing, schema-driven outputs, and production-grade Python development. Built as part of the Johns Hopkins University Applied Generative AI certification.
+Talent Match ranks resumes against a job description. It uses a large language model with schema-validated output to pull the real requirements out of a job posting, then scores each candidate 0–100 on evidence from their resume, with strong matches, gaps, red flags, a recommendation and a short rationale.
 
----
-
-## 🎯 What It Does
-
-1. **Extracts structured requirements** from job description PDFs
-   - Core skills with related technologies
-   - Nice-to-have qualifications
-   - Hard constraints (clearance, location, etc.)
-
-2. **Evaluates candidates** against requirements
-   - Loads PDF and DOCX resumes
-   - Generates fit scores (0-100)
-   - Identifies strong matches and gaps
-   - Flags potential concerns
-
-3. **Ranks and reports** results
-   - Sorted CSV export with all candidates
-   - Console summary of top 3 picks
-   - Detailed rationale for each evaluation
+It started as a graded project for the **Johns Hopkins University Applied Generative AI** certification: a single Python script. It's now a web app, and the original screening logic is unchanged inside it. The graded version is preserved at tag [`v0.0.1`](../../tree/v0.0.1).
 
 ---
 
-## 🛠️ Tech Stack
+## What it does
 
-- **Python 3.11**
-- **LangChain** – LLM orchestration and document loading
-- **OpenAI GPT-4o-mini** – Structured output generation
-- **Pydantic** – Schema validation and type safety
-- **Pandas** – Data manipulation and export
-- **PyPDF** – PDF document parsing
-- **python-docx** – DOCX document parsing
+1. **Extracts structured requirements** from a job description PDF: core skills with related tools, nice-to-haves, and hard constraints (clearance, location, work authorization, years).
+2. **Evaluates every resume** (PDF or DOCX) against those requirements and returns a validated `CandidateEvaluation`: fit score, recommendation (`Strong Yes` / `Yes` / `Maybe` / `No`), strong matches, gaps, red flags and rationale.
+3. **Ranks and reports**: sorted results, a top-3 summary, and CSV export.
 
----
+### In the web app
 
-## 📁 Project Structure
-
-```
-.
-├── README.md
-├── environment.yml              # Conda environment specification
-├── docs/
-│   └── images/                  # assets for README.md
-├── src/
-│   ├── candidate_screener.py    # Main application code
-│   └── job_descriptions/        # Sample job description PDFs
-└── candidates/
-    └── Candidate_Resumes.zip    # Sample resume batch
-```
-
-For detailed usage examples and advanced configurations, see [EXAMPLES.md](docs/EXAMPLES.md).
+- **Demo**: real results for the course's sample job descriptions and resumes, pre-computed so they load instantly and cost nothing.
+- **Live screening** (with an access code): upload a job description and up to 25 resumes, then watch requirements and scores stream in as each resume is evaluated.
+- Sortable, searchable results with per-candidate detail and CSV download.
 
 ---
 
-# Architecture
+## Architecture
 
 ```mermaid
 flowchart TD
@@ -65,20 +30,20 @@ flowchart TD
     B --> C[Text Normalization]
     C --> D[LLM + Structured Output<br/>JobRequirements Schema]
 
-    E[Resume Directory] --> F[Batch File Discovery<br/>PDF/DOCX]
-    F --> G[Document Loaders<br/>PyPDF/Docx2txt]
+    E[Resumes<br/>PDF/DOCX] --> G[Document Loaders<br/>PyPDF/Docx2txt]
     G --> H[Text Normalization]
 
     D --> I[Job Requirements<br/>Core Skills + Constraints]
     H --> J[Resume Text]
 
-    I --> K[LLM + Structured Output<br/>CandidateEvaluation Schema]
+    I --> K[LLM + Structured Output<br/>CandidateEvaluation Schema<br/>parallel, one call per resume]
     J --> K
 
     K --> L[Evaluation Results<br/>Score + Matches + Gaps]
-    L --> M[Pandas DataFrame<br/>Sorted by Fit Score]
-    M --> N[CSV Export<br/>candidate_rankings.csv]
-    M --> O[Console Summary<br/>Top 3 Candidates]
+    L --> M[Ranking<br/>Sorted by Fit Score]
+    M --> N[CSV Export]
+    M --> O[Top 3 Summary]
+    M --> P[Web UI<br/>live progress over SSE]
 
     style D fill:#e1f5ff
     style K fill:#e1f5ff
@@ -86,273 +51,169 @@ flowchart TD
     style L fill:#fff4e1
     style N fill:#e8f5e9
     style O fill:#e8f5e9
+    style P fill:#e8f5e9
 ```
+
+```
+talent_match/
+├── core/              # The graded screening logic (unchanged behavior)
+│   ├── schemas.py     #   Pydantic models: SkillGroup, JobRequirements, CandidateEvaluation
+│   ├── prompts.py     #   System and user prompts, scoring guidance
+│   ├── loaders.py     #   PDF/DOCX loading and text normalization
+│   ├── screener.py    #   CandidateScreener: extract → evaluate → rank
+│   └── summary.py     #   Ranking, top-candidates summary, CSV
+├── cli.py             # `python -m talent_match`
+├── config.py          # Settings from environment variables
+└── web/               # FastAPI app
+    ├── app.py         #   API routes, security headers, serves the React build
+    ├── pipeline.py    #   One screening run (shared by live runs and the demo build)
+    ├── jobs.py        #   Background jobs with progress events
+    ├── uploads.py     #   File validation and text extraction
+    ├── limits.py      #   Access codes and rate limits
+    └── demo_data/     #   Pre-computed demo results
+frontend/              # React + TypeScript (Vite)
+src/candidate_screener.py   # Original entry point, still works
+tests/                 # pytest suite, including v0.0.1 compatibility tests
+deploy/                # Docker Compose, Caddy config, deploy scripts
+```
+
+### Design decisions
+
+- **Structured outputs**: Pydantic schemas with LangChain's `with_structured_output()`, so every response is valid and typed.
+- **Targeted retries**: only bad or missing structured output is retried, with a stricter prompt and a short backoff. API errors such as a bad key fail fast.
+- **Evidence-based prompts**: the model may only claim matches the resume supports; anything uncertain is a gap.
+- **Deterministic settings**: temperature 0, stable ranking for ties, files processed in name order.
+- **Graded logic is pinned**: `tests/test_v001_compat.py` runs against fixtures captured from the original v0.0.1 script and checks every prompt, the extracted text, rankings, summary, CSV and console output.
 
 ---
 
-## 🚀 Quickstart
+## Quickstart
 
-### 1. Create Environment
+### 1. Install
 
-Using Conda:
 ```bash
-conda env create -f environment.yml
-conda activate talent-match
+conda env create -f environment.yml && conda activate talent-match
+# or: python -m venv .venv && source .venv/bin/activate && pip install -r requirements-dev.txt
 ```
 
-Using pip:
+### 2. Configure
+
 ```bash
-pip install langchain langchain-openai langchain-community pydantic pandas python-dotenv pypdf docx2txt
+cp .env.example .env   # then set OPENAI_API_KEY
 ```
 
-### 2. Configure API Key
+To use Hugging Face instead, set `LLM_PROVIDER=hf`, `HF_TOKEN` and `HF_MODEL`. It uses the Hugging Face router's OpenAI-compatible API.
 
-Create a `.env` file in the project root:
-```bash
-OPENAI_API_KEY=your_api_key_here
-```
+### 3a. Run from the command line
 
-Or export directly:
-```bash
-export OPENAI_API_KEY=your_api_key_here
-```
-
-### 3. Run the Screener
+The original assignment command still works:
 
 ```bash
 cd src
 python candidate_screener.py
 ```
 
-The script will:
-- Extract requirements from the job description
-- Process all resumes in the candidates directory
-- Generate rankings and export to CSV
+Or with options from the repo root:
 
-### 4. View Results
-
-**Console Output:**
-```
-================================================================================
-AI-POWERED CANDIDATE SCREENING SYSTEM
-================================================================================
-
-[1/3] Extracting job requirements from: job_descriptions/Job_Description_AI_Engineer.pdf
-✓ Extracted 5 core skill groups
-  Role: Artificial Intelligence Engineer
-  Seniority: Senior
-
-[2/3] Loading resumes from: ../Candidate_Resumes
-✓ Found 15 resume files
-
-[3/3] Evaluating candidates...
-  [1/15] Processing: john_doe_resume.pdf
-  [2/15] Processing: jane_smith_resume.pdf
-  ...
-
-✓ Evaluation complete!
-  Top score: 87/100
-  Average score: 64.3/100
-  Candidates evaluated: 15
-
-================================================================================
-TOP CANDIDATES
-================================================================================
-
-### Top Pick: Jane Smith (jane_smith_resume.pdf)
-- **Fit score:** 87 / 100
-- **Recommendation:** Strong Yes
-- **Strong matches:** Machine Learning, Python, TensorFlow, Cloud Deployment
-- **Gaps:** Limited NLP experience
-- **Red flags:** —
-- **Rationale:** Strong ML engineering background with 5+ years experience.
-  Demonstrated proficiency in model deployment and cloud infrastructure.
-  All core technical requirements met with concrete project examples.
-
-### Runner-up #1: Michael Chen (michael_chen_resume.pdf)
-- **Fit score:** 82 / 100
-...
+```bash
+python -m talent_match --job path/to/job.pdf --resumes path/to/resumes/ --output rankings.csv --workers 4
 ```
 
-**CSV Export:** `candidate_rankings.csv`
-```csv
-resume_file,candidate_name,overall_fit_score,recommendation,strong_matches,gaps,red_flags,rationale
-jane_smith_resume.pdf,Jane Smith,87,Strong Yes,"Machine Learning, Python, TensorFlow","Limited NLP experience",—,"Strong ML engineering background..."
+The sample job descriptions and resumes from the course aren't included in the repository. Put them in `src/job_descriptions/` and `Candidate_Resumes/` (or `candidates/Candidate_Resumes.zip`), or point `--job` and `--resumes` at your own files.
+
+### 3b. Run the web app
+
+```bash
+cd frontend && npm ci && npm run build && cd ..
+echo "ACCESS_CODES=local-dev" >> .env
+uvicorn talent_match.web.app:app_factory --factory --reload
+# open http://127.0.0.1:8000
 ```
 
-### Visual Examples
+For front-end development, run `npm run dev` in `frontend/` (http://localhost:5173, proxies `/api` to port 8000).
 
-**Terminal Output**
+### Tests
+
+```bash
+python -m pytest
+```
+
+The tests use a fake model, so they need no API key or network.
+
+---
+
+## Sample output
+
+**Console**
+
 ![Terminal Output](docs/images/terminal_output.png)
-*The system provides real-time progress updates and summary statistics*
 
 ![Terminal Output](docs/images/terminal_output_2.png)
-*The system provides real-time progress updates and summary statistics*
 
-**CSV Results**
+**CSV**
+
 ![CSV Output](docs/images/csv_output.png)
-*Exported rankings include detailed evaluation metrics for each candidate*
 
 ---
 
-## 🔧 Configuration
+## API
 
-### Change Job Description
+| Method | Path | Purpose |
+|---|---|---|
+| `GET` | `/api/health` | Health check |
+| `GET` | `/api/config` | Limits, model, whether live screening is on |
+| `GET` | `/api/demo`, `/api/demo/{id}`, `/api/demo/{id}/csv` | Pre-computed demo results |
+| `POST` | `/api/access` | Check an access code |
+| `POST` | `/api/screenings` | Start a screening (multipart: `job_description`, `resumes[]`; header `X-Access-Code`) |
+| `GET` | `/api/screenings/{id}` | Status and results |
+| `GET` | `/api/screenings/{id}/events` | Live progress (Server-Sent Events) |
+| `GET` | `/api/screenings/{id}/csv` | Results as CSV |
 
-Edit the `JOB_DESCRIPTION` path in `candidate_screener.py`:
-```python
-JOB_DESCRIPTION = str(source_dir / "job_descriptions" / "your_job_description.pdf")
-```
-
-### Change LLM Model
-
-Modify the model parameter:
-```python
-screener = CandidateScreener(model="gpt-4o", temperature=0)
-```
-
-Supported models:
-- `gpt-4o-mini` (default, cost-effective)
-- `gpt-4o` (more accurate, higher cost)
-- `gpt-4-turbo`
-
-### Adjust Scoring Criteria
-
-Modify the scoring guidance in the `evaluate_candidate` method's prompt:
-```python
-Scoring guidance:
-- 90-100: meets core requirements strongly with clear evidence
-- 70-89: meets most core requirements with minor gaps
-- 50-69: partial match with significant gaps
-- <50: poor match
-```
+Interactive docs: `/api/docs`.
 
 ---
 
-## 📊 Sample Output
+## Security, privacy and cost
 
-### Job Requirements Extraction
-```python
-JobRequirements(
-    title="Artificial Intelligence Engineer",
-    seniority="Senior",
-    core_skills=[
-        SkillGroup(
-            core_skill="Machine Learning",
-            additional_skills=["TensorFlow", "PyTorch", "scikit-learn"]
-        ),
-        SkillGroup(
-            core_skill="Python Programming",
-            additional_skills=["NumPy", "Pandas", "REST APIs"]
-        ),
-        ...
-    ],
-    must_have_constraints=["US Work Authorization", "5+ years experience"]
-)
-```
+- Live screening needs an access code, because each run calls a paid model API.
+- Limits per run: 25 resumes, 5 MB per file, long resumes truncated. Limits per IP: 5 screenings an hour and 10 wrong codes per 15 minutes. The server also has a daily budget. All of these are configurable.
+- Files are checked by content, not just extension. They're written to a private temp folder only long enough to extract text, then deleted. Results are held in memory for an hour and never written to disk or logs.
+- The container runs as a non-root user on a read-only filesystem, with all capabilities dropped. It's reachable only through Caddy.
+- Strict security headers, including a Content-Security-Policy.
 
-### Candidate Evaluation
-```python
-CandidateEvaluation(
-    candidate_name="Jane Smith",
-    overall_fit_score=87,
-    strong_matches=["Machine Learning", "Python", "TensorFlow", "Cloud Deployment"],
-    gaps=["Limited NLP experience"],
-    red_flags=[],
-    rationale="Strong ML engineering background with 5+ years experience...",
-    recommendation="Strong Yes"
-)
-```
+## Limitations and responsible use
+
+- **Scores support a human reviewer. They are not hiring decisions.** LLM judgments can be wrong, inconsistent or biased.
+- The model sees the full resume text, including names. Don't use this for real hiring without a bias review, and never ask it to infer protected characteristics.
+- **Prompt injection**: a resume could contain text aimed at the model. Outputs are schema-validated, but scores could still be influenced.
+- English-language resumes only. Scanned (image-only) PDFs have no extractable text and are rejected.
+- Screening state lives in memory, so it resets when the server restarts.
 
 ---
 
-## 🏗️ Architecture
+## Roadmap
 
-The system uses a three-stage pipeline:
-
-1. **Requirements Extraction** – LLM extracts structured skills and constraints from job descriptions
-2. **Candidate Evaluation** – Each resume is evaluated against requirements with schema-validated outputs
-3. **Ranking & Export** – Results are aggregated, sorted by fit score, and exported
-
-See [docs/architecture.md](docs/architecture.md) for detailed flow diagram.
-
-### Key Design Decisions
-
-**Structured Outputs**: Uses Pydantic schemas with LangChain's `with_structured_output()` to ensure valid, parseable responses every time.
-
-**Retry Logic**: Failed schema validations trigger automatic retries with enhanced prompts.
-
-**Text Normalization**: Removes extra whitespace and formatting inconsistencies before LLM processing.
-
-**Deterministic Scoring**: Zero temperature setting for consistent evaluations across runs.
+- [x] Parallel processing
+- [x] CLI options
+- [x] Unit tests
+- [x] Web interface
+- [ ] Cost tracking per screening run
+- [ ] Optional name redaction before evaluation
+- [ ] Highlight the resume passages that support each match
+- [ ] Vector search for matching across large candidate pools
 
 ---
 
-## ⚠️ Limitations
+## Docs
 
-- **Sequential Processing**: Evaluates candidates one-by-one (no batch parallelization)
-- **API Costs**: Each resume requires 1-2 LLM calls (~$0.01-0.05 per candidate with gpt-4o-mini)
-- **Language Support**: English-language resumes only
-- **Score Variability**: LLM-generated scores may have slight variations despite low temperature
-- **File Size**: Large PDFs (>50 pages) may hit token limits
-- **No Caching**: Re-runs reprocess all documents (no incremental updates)
+- [Usage examples](docs/EXAMPLES.md)
+- [Deployment](docs/DEPLOYMENT.md)
+- [Contributing](docs/CONTRIBUTING.md)
 
----
+## License
 
-## 🔮 Future Enhancements
+MIT. See [LICENSE.md](LICENSE.md).
 
-- [ ] **Parallel Processing**: Use `asyncio` or `concurrent.futures` for batch evaluations
-- [ ] **Vector Search**: Add ChromaDB/Pinecone for semantic candidate matching
-- [ ] **CLI Interface**: Add argparse for custom job descriptions and output paths
-- [ ] **Unit Tests**: Test suite for core functions and schema validation
-- [ ] **Cost Tracking**: Monitor and report OpenAI API costs per screening run
-- [ ] **Resume Parsing**: Extract structured data (education, work history) before evaluation
-- [ ] **Bias Detection**: Flag potentially discriminatory evaluation criteria
-- [ ] **Multi-language**: Support for non-English resumes
-- [ ] **Web Interface**: Gradio/Streamlit UI for non-technical users
-- [ ] **Explainability**: Highlight specific resume sections that support/contradict requirements
-
----
-
-## 🧪 Testing Locally
-
-### Using Provided Sample Data
-
-The repository includes sample data:
-- Job description: `src/job_descriptions/Job_Description_Artificial Intelligence Engineer.pdf`
-- Resumes: `candidates/Candidate_Resumes.zip`
-
-Simply run the script as-is to see results with sample data.
-
-### Using Your Own Data
-
-1. Add your job description PDF to `src/job_descriptions/`
-2. Place resumes (PDF or DOCX) in a directory
-3. Update paths in `candidate_screener.py`:
-   ```python
-   JOB_DESCRIPTION = "path/to/your/job_description.pdf"
-   RESUMES_DIR = "path/to/your/resumes"
-   ```
-
----
-
-## 📄 License
-
-MIT License - feel free to use this code for your own projects.
-
----
-
-## 🤝 Contributing
-
-This is a portfolio project, but suggestions are welcome! See [CONTRIBUTING.md](docs/CONTRIBUTING.md) for guidelines.
-
-Feel free to:
-- Open issues for bugs or enhancement ideas
-- Submit PRs for improvements
-- Share your own use cases
-
----
-
-## 👤 Author
+## Author
 
 **Moosecodes**

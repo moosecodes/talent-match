@@ -1,0 +1,4 @@
+resume_file,candidate_name,overall_fit_score,recommendation,strong_matches,gaps,red_flags,rationale
+alice_smith.pdf,Alice Smith,91,Strong Yes,"Python, LangChain, FastAPI",,,Strong evidence across all core skills. Meets the work authorization constraint.
+bob_jones.docx,Bob Jones,68,Maybe,"Python, REST APIs","LangChain, Work authorization not stated",,Solid backend skills. Limited LLM experience.
+carol_lee.docx,,22,No,,"Python, LLM Application Development",No software engineering experience,Analytics background without the required engineering skills.

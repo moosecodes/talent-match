@@ -1,0 +1,58 @@
+================================================================================
+AI-POWERED CANDIDATE SCREENING SYSTEM
+================================================================================
+
+[1/3] Extracting job requirements from: job_description.pdf
+✓ Extracted 3 core skill groups
+  Role: Artificial Intelligence Engineer
+  Seniority: Senior
+
+  Core Skills:
+    1. Python
+       └─ Related: FastAPI, REST APIs
+    2. LLM Application Development
+       └─ Related: LangChain, Prompt Engineering
+    3. Software Engineering
+
+[2/3] Loading resumes from: resumes
+✓ Found 3 resume files
+
+[3/3] Evaluating candidates...
+  [1/3] Processing: bob_jones.docx
+  [2/3] Processing: carol_lee.docx
+  [3/3] Processing: alice_smith.pdf
+
+✓ Evaluation complete!
+  Top score: 91/100
+  Average score: 60.3/100
+  Candidates evaluated: 3
+
+================================================================================
+TOP CANDIDATES
+================================================================================
+### Top Pick: Alice Smith (alice_smith.pdf)
+- **Fit score:** 91 / 100
+- **Recommendation:** Strong Yes
+- **Strong matches:** Python, LangChain, FastAPI
+- **Gaps:** —
+- **Red flags:** —
+- **Rationale:** Strong evidence across all core skills. Meets the work authorization constraint.
+
+### Runner-up #1: Bob Jones (bob_jones.docx)
+- **Fit score:** 68 / 100
+- **Recommendation:** Maybe
+- **Strong matches:** Python, REST APIs
+- **Gaps:** LangChain, Work authorization not stated
+- **Red flags:** —
+- **Rationale:** Solid backend skills. Limited LLM experience.
+
+### Runner-up #2: nan (carol_lee.docx)
+- **Fit score:** 22 / 100
+- **Recommendation:** No
+- **Strong matches:** —
+- **Gaps:** Python, LLM Application Development
+- **Red flags:** No software engineering experience
+- **Rationale:** Analytics background without the required engineering skills.
+
+
+✓ Results exported to: candidate_rankings.csv

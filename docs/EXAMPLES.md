@@ -2,6 +2,13 @@
 
 This document provides practical examples for common use cases with Talent Match.
 
+> These examples use the command line and Python API. The web app at
+> talent.moosecodes.net runs the same code; see the [README](../README.md).
+> Prompts and scoring live in `talent_match/core/prompts.py`. The test suite checks
+> them against the original v0.0.1 assignment, so if you change them on purpose,
+> re-capture the fixtures with `python scripts/capture_v001_fixtures.py` from a
+> branch where you also update that script's expectations.
+
 ---
 
 ## Table of Contents
@@ -26,9 +33,13 @@ conda activate talent-match
 # 2. Set API key (if not in .env)
 export OPENAI_API_KEY=your_key_here
 
-# 3. Run the screener
+# 3. Run the screener (the original assignment command still works)
 cd src
 python candidate_screener.py
+
+# ...or with options, from the repo root
+python -m talent_match --job "src/job_descriptions/Job_Description_AI_ML Engineer.pdf" \
+    --resumes Candidate_Resumes --output rankings.csv --workers 4
 ```
 
 **Expected Output:**
@@ -43,7 +54,7 @@ python candidate_screener.py
 
 ### Example 1: Screening for Junior Roles
 
-Edit `candidate_screener.py` to adjust the scoring prompt for junior-level expectations:
+Edit `talent_match/core/prompts.py` to adjust the scoring prompt for junior-level expectations:
 
 ```python
 evaluation_prompt = f"""
@@ -167,15 +178,15 @@ Create a batch processing script `batch_screen.py`:
 
 ```python
 from pathlib import Path
-from candidate_screener import CandidateScreener, export_results
+from talent_match.core import CandidateScreener, export_results
 
 def batch_process_jobs():
-    screener = CandidateScreener(model="gpt-4o-mini", temperature=0)
+    screener = CandidateScreener()  # model from OPENAI_MODEL / HF_MODEL
 
     job_descriptions = [
-        "job_descriptions/Job_Description_Artificial Intelligence Engineer.pdf",
-        "job_descriptions/Job_Description_AI_ML Engineer.pdf",
-        "job_descriptions/Job_Desription_Senior_Lead AI Developer.pdf"
+        "src/job_descriptions/Job_Description_Artificial Intelligence Engineer.pdf",
+        "src/job_descriptions/Job_Description_AI_ML Engineer.pdf",
+        "src/job_descriptions/Job_Desription_Senior_Lead AI Developer.pdf"
     ]
 
     for job_path in job_descriptions:
@@ -185,7 +196,8 @@ def batch_process_jobs():
 
         results_df, job_req = screener.screen_candidates(
             job_description_path=job_path,
-            resumes_directory="../Candidate_Resumes"
+            resumes_directory="Candidate_Resumes",
+            workers=4,
         )
 
         # Export with job-specific filename
@@ -201,6 +213,11 @@ if __name__ == "__main__":
 ## Handling Edge Cases
 
 ### Example 8: Dealing with Parse Failures
+
+Built in since v1.0: a resume that can't be read, or whose evaluation fails
+schema validation three times, is skipped with an `Error loading ...` /
+`Error evaluating ...` message and the rest of the run continues. If you'd
+rather keep a placeholder row in the CSV, override `evaluate_candidate`:
 
 ```python
 def evaluate_candidate_with_fallback(
@@ -241,6 +258,10 @@ print(f"\n📊 Filtered to {len(screening_results)} candidates with score ≥ 50
 ```
 
 ### Example 10: Handling Very Large Resume Batches
+
+The OpenAI client already retries rate-limit errors with backoff. To go faster,
+pass `--workers 4` (CLI) or `workers=4` (`screen_candidates`). To go slower,
+add a delay:
 
 ```python
 import time
@@ -319,23 +340,10 @@ With `gpt-4o`:
 
 ## Advanced: Custom Evaluation Criteria
 
-### Example: Diversity-Focused Screening
+You can add your own schema and call it with `screener.call_structured(...)`,
+for example to pull out years of experience per skill or certifications.
 
-```python
-class DiversityMetrics(BaseModel):
-    """Additional evaluation for diversity signals."""
-    underrepresented_groups: List[str] = Field(default_factory=list)
-    diversity_programs: List[str] = Field(default_factory=list)
-    inclusive_experience: bool = False
-
-# Add to evaluation logic
-diversity_assessment = self.call_structured(
-    schema=DiversityMetrics,
-    system_prompt="Extract diversity indicators ethically and objectively.",
-    user_prompt=f"Resume: {resume_text}\n\nIdentify: diversity programs, "
-                f"inclusive leadership experience, underrepresented group affiliations "
-                f"that candidate has explicitly mentioned."
-)
-```
-
-**Note**: Be extremely careful with diversity-focused evaluation to ensure compliance with employment law and ethical AI practices.
+Don't ask the model to infer protected characteristics (race, gender, age,
+disability, religion, national origin and so on), or proxies for them, from
+resumes. Using them in hiring decisions is illegal in many jurisdictions,
+including under US Title VII, and model guesses about them are unreliable.

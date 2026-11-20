@@ -1,0 +1,31 @@
+{
+  "title": "Artificial Intelligence Engineer",
+  "seniority": "Senior",
+  "core_skills": [
+    {
+      "core_skill": "Python",
+      "additional_skills": [
+        "FastAPI",
+        "REST APIs"
+      ]
+    },
+    {
+      "core_skill": "LLM Application Development",
+      "additional_skills": [
+        "LangChain",
+        "Prompt Engineering"
+      ]
+    },
+    {
+      "core_skill": "Software Engineering",
+      "additional_skills": []
+    }
+  ],
+  "nice_to_have": [
+    "Vector Databases",
+    "Docker"
+  ],
+  "must_have_constraints": [
+    "US Work Authorization"
+  ]
+}

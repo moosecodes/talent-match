@@ -1,0 +1,46 @@
+name: Deploy
+
+# Deploys a version tag (v1.2.3) to talent.moosecodes.net.
+# Needs repository secrets:
+#   DEPLOY_SSH_KEY      private key for the droplet's deploy user
+#   DEPLOY_HOST         e.g. deploy@107.170.64.16
+#   DEPLOY_KNOWN_HOSTS  output of `ssh-keyscan 107.170.64.16`
+on:
+  push:
+    tags: ["v*.*.*"]
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Tag or commit to deploy
+        required: true
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ inputs.ref || github.ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements-dev.txt && python -m pytest
+      - name: Configure SSH
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          echo "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+          echo "${{ secrets.DEPLOY_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+          printf 'Host droplet\n  HostName %s\n  User %s\n  IdentityFile ~/.ssh/deploy_key\n  IdentitiesOnly yes\n' \
+            "$(echo '${{ secrets.DEPLOY_HOST }}' | cut -d@ -f2)" "$(echo '${{ secrets.DEPLOY_HOST }}' | cut -d@ -f1)" > ~/.ssh/config
+      - name: Deploy
+        run: DEPLOY_HOST=droplet deploy/deploy.sh HEAD
+      - name: Check the public site
+        run: |
+          for i in $(seq 1 10); do curl -fsS https://talent.moosecodes.net/api/health && exit 0; sleep 3; done
+          exit 1
