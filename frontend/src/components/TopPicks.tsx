@@ -23,7 +23,18 @@ export default function TopPicks({
           <div className="pick-head">
             <div style={{ minWidth: 0 }}>
               <div className="pick-name">{displayName(c.candidate_name)}</div>
-              <div className="file">{c.resume_file}</div>
+              {onViewResume ? (
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm pick-action"
+                  title={c.resume_file}
+                  onClick={() => onViewResume(c)}
+                >
+                  View resume
+                </button>
+              ) : (
+                <div className="file">{c.resume_file}</div>
+              )}
             </div>
             <RecommendationBadge value={c.recommendation} />
           </div>
@@ -32,11 +43,6 @@ export default function TopPicks({
           <p className="small muted" style={{ margin: 0 }}>
             {c.rationale}
           </p>
-          {onViewResume && (
-            <button type="button" className="btn btn-secondary btn-sm pick-action" onClick={() => onViewResume(c)}>
-              View resume
-            </button>
-          )}
         </article>
       ))}
     </div>

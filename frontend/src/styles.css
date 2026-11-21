@@ -287,7 +287,7 @@ textarea { resize: vertical; min-height: 96px; line-height: 1.5; }
 .btn-sm { padding: 5px 12px; font-size: 0.85rem; }
 .row-actions { white-space: nowrap; text-align: right; }
 .row-actions .btn { margin-right: 6px; }
-.pick-action { align-self: flex-start; margin-top: auto; }
+.pick-action { margin-top: 6px; }
 .req-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; flex-wrap: wrap; }
 .dialog {
   width: min(760px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); padding: 0;
