@@ -75,6 +75,9 @@ export interface AppConfig {
   max_file_mb: number;
   result_ttl_minutes: number;
   screenings_left_today: number;
+  builder_model: string;
+  max_build_documents: number;
+  max_notes_chars: number;
 }
 
 export interface Screening extends Partial<ScreeningResult> {
@@ -84,6 +87,69 @@ export interface Screening extends Partial<ScreeningResult> {
   resume_files: string[];
   error: string | null;
 }
+
+// --- Build Resume (mirrors talent_match/builder/schemas.py) ---
+export interface Evaluation {
+  candidate_name: string | null;
+  overall_fit_score: number;
+  strong_matches: string[];
+  gaps: string[];
+  red_flags: string[];
+  rationale: string;
+  recommendation: Recommendation;
+}
+
+export interface ResumeContent {
+  headline: string;
+  summary: string;
+  experience: { title: string; company: string; location?: string | null; start?: string | null; end?: string | null; bullets: string[] }[];
+  projects: { name: string; description: string }[];
+  education: { degree: string; school: string; year?: string | null; details?: string | null }[];
+  skills: { category: string; items: string[] }[];
+  certifications: string[];
+  work_authorization?: string | null;
+}
+
+export interface Contact {
+  email?: string | null;
+  phone?: string | null;
+  location?: string | null;
+  links: string[];
+}
+
+export interface BuildResult {
+  requirements: JobRequirements;
+  name: string;
+  contact: Contact;
+  resume: ResumeContent;
+  resume_text: string;
+  changes: string[];
+  gaps: { requirement: string; suggestion: string }[];
+  warnings: string[];
+  before: Evaluation | null;
+  after: Evaluation | null;
+  original_resume: string | null;
+  sources: string[];
+  writer_model: string;
+}
+
+export interface Build extends Partial<BuildResult> {
+  id: string;
+  status: "queued" | "running" | "done" | "failed";
+  job_source: string;
+  error: string | null;
+}
+
+export interface BuildInput {
+  jobUrl?: string;
+  jobText?: string;
+  jobFile?: File | null;
+  resume?: File | null;
+  documents: File[];
+  notes?: string;
+}
+
+export type PdfStyle = "modern" | "classic" | "compact";
 
 export class ApiError extends Error {
   constructor(public status: number, message: string) {
@@ -112,6 +178,12 @@ export const api = {
   demos: () => request<DemoSummary[]>("/api/demo"),
   demo: (id: string) => request<Demo>(`/api/demo/${encodeURIComponent(id)}`),
   demoCsvUrl: (id: string) => `/api/demo/${encodeURIComponent(id)}/csv`,
+  demoJob: (id: string) =>
+    request<{ id: string; title: string; job_file: string; text: string }>(`/api/demo/${encodeURIComponent(id)}/job`),
+  demoResume: (id: string, resumeFile: string) =>
+    request<{ resume_file: string; text: string }>(
+      `/api/demo/${encodeURIComponent(id)}/resumes/${encodeURIComponent(resumeFile)}`,
+    ),
   checkCode: (code: string) =>
     request<{ ok: boolean }>("/api/access", {
       method: "POST",
@@ -131,6 +203,20 @@ export const api = {
   screening: (id: string) => request<Screening>(`/api/screenings/${encodeURIComponent(id)}`),
   screeningEventsUrl: (id: string) => `/api/screenings/${encodeURIComponent(id)}/events`,
   screeningCsvUrl: (id: string) => `/api/screenings/${encodeURIComponent(id)}/csv`,
+  startBuild: (code: string, input: BuildInput) => {
+    const form = new FormData();
+    if (input.jobUrl) form.append("job_url", input.jobUrl);
+    if (input.jobText) form.append("job_text", input.jobText);
+    if (input.jobFile) form.append("job_file", input.jobFile);
+    if (input.resume) form.append("resume", input.resume);
+    input.documents.forEach((d) => form.append("documents", d));
+    if (input.notes) form.append("notes", input.notes);
+    return request<{ id: string }>("/api/builds", { method: "POST", headers: { "X-Access-Code": code }, body: form });
+  },
+  build: (id: string) => request<Build>(`/api/builds/${encodeURIComponent(id)}`),
+  buildEventsUrl: (id: string) => `/api/builds/${encodeURIComponent(id)}/events`,
+  buildPdfUrl: (id: string, style: PdfStyle) => `/api/builds/${encodeURIComponent(id)}/resume.pdf?style=${style}`,
+  buildDocxUrl: (id: string) => `/api/builds/${encodeURIComponent(id)}/resume.docx`,
 };
 
 // Per-tab convenience only: the code is re-checked by the server on every request

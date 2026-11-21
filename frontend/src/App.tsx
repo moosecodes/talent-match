@@ -3,6 +3,8 @@ import Home from "./pages/Home";
 import DemoPage from "./pages/DemoPage";
 import ScreenPage from "./pages/ScreenPage";
 import ScreeningPage from "./pages/ScreeningPage";
+import BuildPage from "./pages/BuildPage";
+import BuildResultPage from "./pages/BuildResultPage";
 import NotFound from "./pages/NotFound";
 
 export default function App() {
@@ -20,6 +22,7 @@ export default function App() {
             </NavLink>
             <NavLink to="/demo">Demo</NavLink>
             <NavLink to="/screen">Screen resumes</NavLink>
+            <NavLink to="/build">Build Resume</NavLink>
           </nav>
         </div>
       </header>
@@ -32,6 +35,8 @@ export default function App() {
             <Route path="/demo/:demoId" element={<DemoPage />} />
             <Route path="/screen" element={<ScreenPage />} />
             <Route path="/screenings/:jobId" element={<ScreeningPage />} />
+            <Route path="/build" element={<BuildPage />} />
+            <Route path="/builds/:buildId" element={<BuildResultPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </div>

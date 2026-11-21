@@ -21,3 +21,4 @@ tests
 scripts
 *.csv
 **/.DS_Store
+sample_data

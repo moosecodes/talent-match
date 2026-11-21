@@ -1,12 +1,22 @@
 import type { CandidateResult } from "../api";
 import { Chips, RecommendationBadge, Score, displayName } from "./Score";
 
-// Mirrors generate_selection_summary(): the top pick plus up to two runners-up
-export default function TopPicks({ results }: { results: CandidateResult[] }) {
-  const picks = results.slice(0, 3);
+// How many candidates the web page highlights. The graded text summary
+// (generate_selection_summary in talent_match/core) still lists the top three.
+export const TOP_PICKS = 3;
+
+// The top pick plus up to two runners-up
+export default function TopPicks({
+  results,
+  onViewResume,
+}: {
+  results: CandidateResult[];
+  onViewResume?: (candidate: CandidateResult) => void;
+}) {
+  const picks = results.slice(0, TOP_PICKS);
   if (!picks.length) return null;
   return (
-    <div className="grid-3">
+    <div className="picks-grid">
       {picks.map((c, i) => (
         <article key={c.resume_file} className={`card pick${i === 0 ? " top" : ""}`}>
           <div className="pick-label">{i === 0 ? "Top pick" : `Runner-up #${i}`}</div>
@@ -22,6 +32,11 @@ export default function TopPicks({ results }: { results: CandidateResult[] }) {
           <p className="small muted" style={{ margin: 0 }}>
             {c.rationale}
           </p>
+          {onViewResume && (
+            <button type="button" className="btn btn-secondary btn-sm pick-action" onClick={() => onViewResume(c)}>
+              View resume
+            </button>
+          )}
         </article>
       ))}
     </div>

@@ -4,7 +4,12 @@ import { Chips, RecommendationBadge, Score, displayName } from "./Score";
 
 const FILTERS: ("All" | Recommendation)[] = ["All", "Strong Yes", "Yes", "Maybe", "No"];
 
-export default function CandidateTable({ results }: { results: CandidateResult[] }) {
+interface Props {
+  results: CandidateResult[];
+  onViewResume?: (candidate: CandidateResult) => void;
+}
+
+export default function CandidateTable({ results, onViewResume }: Props) {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>("All");
   const [open, setOpen] = useState<string | null>(null);
@@ -87,7 +92,21 @@ export default function CandidateTable({ results }: { results: CandidateResult[]
                       <RecommendationBadge value={c.recommendation} />
                     </td>
                     <td className="hide-sm small muted">{c.gaps.length ? `${c.gaps.length} gap${c.gaps.length > 1 ? "s" : ""}` : "None"}</td>
-                    <td>
+                    <td className="row-actions">
+                      {onViewResume && (
+                        <button
+                          type="button"
+                          className="btn btn-ghost btn-sm hide-sm"
+                          onClick={(e) => {
+                            e.stopPropagation(); // don't also expand the row
+                            onViewResume(c);
+                          }}
+                          onKeyDown={(e) => e.stopPropagation()}
+                          aria-label={`View resume: ${displayName(c.candidate_name)}`}
+                        >
+                          Resume
+                        </button>
+                      )}
                       <span className="chev" aria-hidden="true">
                         ›
                       </span>
@@ -112,6 +131,16 @@ export default function CandidateTable({ results }: { results: CandidateResult[]
                         </div>
                         <h4>Rationale</h4>
                         <p style={{ margin: 0 }}>{c.rationale}</p>
+                        {onViewResume && (
+                          <button
+                            type="button"
+                            className="btn btn-secondary btn-sm"
+                            style={{ marginTop: 12 }}
+                            onClick={() => onViewResume(c)}
+                          >
+                            View resume
+                          </button>
+                        )}
                         {c.truncated && (
                           <p className="small muted" style={{ marginTop: 8 }}>
                             This resume was long, so only the first part was evaluated.

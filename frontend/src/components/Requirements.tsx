@@ -1,10 +1,23 @@
 import type { JobRequirements } from "../api";
 import { Chips } from "./Score";
 
-export default function Requirements({ req, jobFile }: { req: JobRequirements; jobFile?: string }) {
+interface Props {
+  req: JobRequirements;
+  jobFile?: string;
+  onViewJob?: () => void;
+}
+
+export default function Requirements({ req, jobFile, onViewJob }: Props) {
   return (
     <section className="card" aria-labelledby="req-title">
-      <div className="eyebrow">Stage 1 · Extracted job requirements</div>
+      <div className="req-head">
+        <div className="eyebrow">Stage 1 · Extracted job requirements</div>
+        {onViewJob && (
+          <button type="button" className="btn btn-secondary btn-sm" onClick={onViewJob}>
+            View job description
+          </button>
+        )}
+      </div>
       <h3 id="req-title" style={{ marginBottom: 4 }}>
         {req.title || "Role not specified"}
       </h3>

@@ -1,4 +1,4 @@
-import type { ScreeningResult } from "../api";
+import type { CandidateResult, ScreeningResult } from "../api";
 import CandidateTable from "./CandidateTable";
 import Requirements from "./Requirements";
 import TopPicks from "./TopPicks";
@@ -8,9 +8,11 @@ interface Props {
   jobFile?: string;
   csvUrl?: string;
   meta?: React.ReactNode;
+  onViewJob?: () => void;
+  onViewResume?: (candidate: CandidateResult) => void;
 }
 
-export default function Results({ result, jobFile, csvUrl, meta }: Props) {
+export default function Results({ result, jobFile, csvUrl, meta, onViewJob, onViewResume }: Props) {
   const { stats } = result;
   return (
     <div className="stack" style={{ gap: 32 }}>
@@ -21,8 +23,6 @@ export default function Results({ result, jobFile, csvUrl, meta }: Props) {
         <Stat label="Recommended (Yes+)" value={result.results.filter((r) => r.recommendation === "Strong Yes" || r.recommendation === "Yes").length} />
       </div>
 
-      <Requirements req={result.requirements} jobFile={jobFile} />
-
       {result.results.length > 0 && (
         <section>
           <div className="section-head">
@@ -31,9 +31,11 @@ export default function Results({ result, jobFile, csvUrl, meta }: Props) {
               <h2>Top candidates</h2>
             </div>
           </div>
-          <TopPicks results={result.results} />
+          <TopPicks results={result.results} onViewResume={onViewResume} />
         </section>
       )}
+
+      <Requirements req={result.requirements} jobFile={jobFile} onViewJob={onViewJob} />
 
       <section>
         <div className="section-head">
@@ -50,7 +52,7 @@ export default function Results({ result, jobFile, csvUrl, meta }: Props) {
             )}
           </div>
         </div>
-        <CandidateTable results={result.results} />
+        <CandidateTable results={result.results} onViewResume={onViewResume} />
       </section>
 
       {result.errors.length > 0 && (

@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
-import { api, type Demo, type DemoSummary } from "../api";
+import { api, type CandidateResult, type Demo, type DemoSummary } from "../api";
+import JobListingsDialog from "../components/JobListingsDialog";
+import ResumeDialog from "../components/ResumeDialog";
 import Results from "../components/Results";
 
 export default function DemoPage() {
@@ -9,6 +11,9 @@ export default function DemoPage() {
   const [demos, setDemos] = useState<DemoSummary[] | null>(null);
   const [demo, setDemo] = useState<Demo | null>(null);
   const [error, setError] = useState<string | null>(null);
+  // null: closed; "": the list of listings; an id: that job's description
+  const [jobView, setJobView] = useState<string | null>(null);
+  const [resume, setResume] = useState<CandidateResult | null>(null);
 
   useEffect(() => {
     api.demos().then(setDemos).catch((e) => setError(e.message));
@@ -29,13 +34,19 @@ export default function DemoPage() {
           <div className="eyebrow">Demo</div>
           <h1 style={{ marginBottom: 8 }}>Sample screening results</h1>
           <p className="muted" style={{ margin: 0, maxWidth: "48em" }}>
-            Real model output for the sample job descriptions and resumes supplied with the course assignment. These
-            were computed ahead of time so the demo is instant and free. The resumes are fictional.
+            Real model output for the job descriptions supplied with the course assignment, screened against 200
+            fictional junior, mid-level and senior candidates generated for this demo. Results were computed ahead of
+            time so the demo is instant and free.
           </p>
         </div>
-        <Link to="/screen" className="btn btn-primary">
-          Screen your own
-        </Link>
+        <div className="row">
+          <button type="button" className="btn btn-secondary" onClick={() => setJobView("")} disabled={!demos?.length}>
+            Job listings
+          </button>
+          <Link to="/screen" className="btn btn-primary">
+            Screen your own
+          </Link>
+        </div>
       </div>
 
       {error && <div className="alert alert-error">{error}</div>}
@@ -66,8 +77,26 @@ export default function DemoPage() {
           jobFile={demo.job_file}
           csvUrl={api.demoCsvUrl(demo.id)}
           meta={<span className="small muted">Model: {demo.model}</span>}
+          onViewJob={() => setJobView(demo.id)}
+          onViewResume={setResume}
         />
       )}
+
+      {jobView !== null && demos && (
+        <JobListingsDialog
+          key={jobView}
+          demos={demos}
+          initialId={jobView || null}
+          onClose={() => setJobView(null)}
+          onShowResults={(id) => {
+            setJobView(null);
+            navigate(`/demo/${id}`);
+            window.scrollTo({ top: 0 });
+          }}
+        />
+      )}
+
+      {resume && demo && <ResumeDialog demoId={demo.id} candidate={resume} onClose={() => setResume(null)} />}
     </>
   );
 }

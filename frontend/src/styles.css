@@ -117,11 +117,11 @@ main { padding: 32px 0 64px; min-height: calc(100vh - 60px - 120px); }
 .btn-ghost:hover { background: var(--surface-2); color: var(--text); }
 .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
-input[type="text"], input[type="password"], input[type="search"], select {
+input[type="text"], input[type="password"], input[type="search"], input[type="url"], select, textarea {
   font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border);
   border-radius: var(--radius-sm); padding: 9px 12px; min-width: 0;
 }
-input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
 label { font-weight: 600; font-size: 0.95rem; }
 
 .alert { border-radius: var(--radius-sm); padding: 12px 14px; font-size: 0.95rem; border: 1px solid transparent; }
@@ -181,6 +181,9 @@ label { font-weight: 600; font-size: 0.95rem; }
 .list-plain { margin: 0; padding-left: 1.1em; }
 .list-plain li { margin-bottom: 4px; }
 
+/* 12-column grid: each pick spans the full width (12 columns) */
+.picks-grid { display: grid; gap: 16px; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.picks-grid > .pick { grid-column: span 12; }
 .pick { display: flex; flex-direction: column; gap: 10px; }
 .pick-label { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-3); }
 .pick.top { border-color: color-mix(in srgb, var(--good) 45%, var(--border)); }
@@ -232,6 +235,61 @@ label { font-weight: 600; font-size: 0.95rem; }
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .active .dot { animation: none; border-top-color: var(--accent); } }
 
+/* Build Resume */
+textarea { resize: vertical; min-height: 96px; line-height: 1.5; }
+.segmented { display: inline-flex; gap: 2px; padding: 3px; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); align-self: flex-start; }
+.segmented button { border: 0; background: transparent; color: var(--text-2); font: inherit; font-weight: 600; font-size: 0.9rem; padding: 6px 14px; border-radius: 6px; cursor: pointer; }
+.segmented button[aria-selected="true"] { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+.build-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; }
+.score-compare { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 16px; align-items: center; }
+.score-card { display: flex; flex-direction: column; gap: 10px; }
+.score-card.top { border-color: color-mix(in srgb, var(--good) 45%, var(--border)); }
+.score-delta { font-size: 1.5rem; font-weight: 800; color: var(--good); font-variant-numeric: tabular-nums; text-align: center; }
+.gap-list li { margin-bottom: 10px; }
+.resume-doc { background: #fff; color: #222; border: 1px solid var(--border); border-radius: var(--radius-sm); box-shadow: var(--shadow); padding: 40px 44px; font-size: 0.92rem; line-height: 1.5; }
+.resume-doc header { margin-bottom: 8px; }
+.resume-name { color: #1f5f8b; font-size: 1.9rem; margin: 0; }
+.resume-headline { color: #555; font-size: 1.05rem; }
+.resume-contact { color: #666; font-size: 0.85rem; margin-top: 2px; }
+.resume-doc h3 { color: #1f5f8b; font-size: 1rem; margin: 18px 0 6px; }
+.resume-doc p { margin: 0 0 6px; }
+.resume-doc ul { margin: 4px 0 8px; padding-left: 18px; }
+.resume-doc li { margin-bottom: 3px; }
+.resume-role { margin-bottom: 10px; }
+.resume-role-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.resume-role-head span { color: #666; font-size: 0.85rem; }
+.resume-note { color: #666; font-size: 0.85rem; margin-top: 12px; }
+
+/* Dialogs (job descriptions, resumes) */
+.btn-sm { padding: 5px 12px; font-size: 0.85rem; }
+.row-actions { white-space: nowrap; text-align: right; }
+.row-actions .btn { margin-right: 6px; }
+.pick-action { align-self: flex-start; margin-top: auto; }
+.req-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; flex-wrap: wrap; }
+.dialog {
+  width: min(760px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); padding: 0;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text);
+  box-shadow: 0 20px 60px rgb(0 0 0 / 0.3);
+}
+.dialog[open] { display: flex; flex-direction: column; }
+.dialog::backdrop { background: rgb(0 0 0 / 0.45); }
+.dialog-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; padding: 18px 20px 12px; border-bottom: 1px solid var(--border); }
+.dialog-head h2 { margin: 0 0 2px; font-size: 1.25rem; }
+.dialog-close { font-size: 1rem; line-height: 1; }
+.dialog-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 20px; border-bottom: 1px solid var(--border); background: var(--surface-2); }
+.dialog-actions .btn-primary { margin-left: auto; }
+.dialog-body { padding: 16px 20px 20px; overflow-y: auto; }
+.doc-text { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.92rem; line-height: 1.55; }
+.listings { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.listing {
+  width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: center; text-align: left;
+  padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface);
+  color: var(--text); font: inherit; cursor: pointer;
+}
+.listing:hover { background: var(--surface-2); border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); }
+.listing-title { font-weight: 600; }
+.listing .chev { grid-row: 1 / span 2; grid-column: 2; font-size: 1.2rem; }
+
 .skeleton { background: var(--surface-2); border-radius: var(--radius-sm); height: 1em; }
 
 /* ---------------------------------------------------------------- responsive */
@@ -239,6 +297,7 @@ label { font-weight: 600; font-size: 0.95rem; }
   .hero { grid-template-columns: 1fr; gap: 24px; }
   .req-grid { grid-template-columns: 1fr; }
   .detail-grid { grid-template-columns: 1fr; }
+  .build-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
   .nav a { padding: 6px 8px; font-size: 0.9rem; }
@@ -247,4 +306,7 @@ label { font-weight: 600; font-size: 0.95rem; }
   .score { min-width: 0; }
   .score-bar { display: none; }
   main { padding-top: 20px; }
+  .score-compare { grid-template-columns: 1fr; }
+  .score-delta { text-align: left; }
+  .resume-doc { padding: 24px 18px; }
 }

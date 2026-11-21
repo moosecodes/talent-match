@@ -10,11 +10,14 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Callable
 
-from fastapi import FastAPI, File, Header, HTTPException, Request, UploadFile
+from fastapi import FastAPI, File, Form, Header, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, JSONResponse, Response, StreamingResponse
 from pydantic import BaseModel
 
 from talent_match import __version__
+from talent_match.builder import fetch as fetcher
+from talent_match.builder.builder import ResumeBuilder, SourceDoc, run_build
+from talent_match.builder.render import STYLES, docx_bytes, pdf_bytes, resume_filename
 from talent_match.config import Settings, build_llm, get_settings
 from talent_match.core.screener import CandidateScreener
 from talent_match.web import uploads
@@ -47,6 +50,7 @@ def create_app(
     settings: Settings | None = None,
     screener_factory: Callable[[], CandidateScreener] | None = None,
     static_dir: Path | None = None,
+    builder_factory: Callable[[], ResumeBuilder] | None = None,
 ) -> FastAPI:
     settings = settings or get_settings()
     static_dir = Path(os.environ.get("TALENT_STATIC_DIR", static_dir or DEFAULT_STATIC))
@@ -54,6 +58,12 @@ def create_app(
     if screener_factory is None:
         def screener_factory() -> CandidateScreener:
             return CandidateScreener(llm=build_llm(settings))
+
+    if builder_factory is None:
+        def builder_factory() -> ResumeBuilder:
+            writer = build_llm(settings, model=settings.builder_model_name, temperature=settings.builder_temperature)
+            return ResumeBuilder(screener=screener_factory(), writer=CandidateScreener(llm=writer),
+                                 writer_model=settings.builder_model_name)
 
     live_enabled = bool(settings.access_code_list)
     max_bytes = int(settings.max_file_mb * 1024 * 1024)
@@ -122,6 +132,9 @@ def create_app(
             "max_file_mb": settings.max_file_mb,
             "result_ttl_minutes": settings.result_ttl_minutes,
             "screenings_left_today": daily.remaining(),
+            "builder_model": settings.builder_model_name,
+            "max_build_documents": settings.max_build_documents,
+            "max_notes_chars": settings.max_notes_chars,
         }
 
     @app.post("/api/access")
@@ -142,7 +155,22 @@ def create_app(
 
     @app.get("/api/demo/{demo_id}")
     def demo(demo_id: str):
-        return {k: v for k, v in get_demo(demo_id).items() if k != "csv"}
+        # The CSV and the source documents have their own endpoints
+        return {k: v for k, v in get_demo(demo_id).items() if k not in ("csv", "job_text", "resume_texts")}
+
+    @app.get("/api/demo/{demo_id}/job")
+    def demo_job(demo_id: str):
+        demo = get_demo(demo_id)
+        if "job_text" not in demo:
+            raise HTTPException(404, "This demo has no job description text.")
+        return {"id": demo["id"], "title": demo["title"], "job_file": demo["job_file"], "text": demo["job_text"]}
+
+    @app.get("/api/demo/{demo_id}/resumes/{resume_file}")
+    def demo_resume(demo_id: str, resume_file: str):
+        text = get_demo(demo_id).get("resume_texts", {}).get(resume_file)
+        if text is None:
+            raise HTTPException(404, "Resume not found.")
+        return {"resume_file": resume_file, "text": text}
 
     @app.get("/api/demo/{demo_id}/csv")
     def demo_csv(demo_id: str):
@@ -196,7 +224,7 @@ def create_app(
         return {"id": job.id, "status": job.status}
 
     def get_job(request: Request, job_id: str):
-        job = request.app.state.jobs.get(job_id)
+        job = request.app.state.jobs.get(job_id, "screening")
         if not job:
             raise HTTPException(404, "This screening doesn't exist or has expired.")
         return job
@@ -214,32 +242,128 @@ def create_app(
 
     @app.get("/api/screenings/{job_id}/events")
     async def screening_events(job_id: str, request: Request):
-        job = get_job(request, job_id)
+        return event_stream(get_job(request, job_id), request)
+
+    # ---------------------------------------------------------------- builds
+    @app.post("/api/builds", status_code=202)
+    async def create_build(
+        request: Request,
+        job_url: str | None = Form(None),
+        job_text: str | None = Form(None),
+        job_file: UploadFile | None = File(None),
+        resume: UploadFile | None = File(None),
+        documents: list[UploadFile] | None = File(None),
+        notes: str | None = Form(None),
+        x_access_code: str | None = Header(None),
+    ):
+        require_code(request, x_access_code)
+        ip = client_ip(request)
+        if not per_ip.allowed(ip):
+            raise HTTPException(429, "You've hit the hourly limit. Try again later.",
+                                headers={"Retry-After": str(per_ip.retry_after(ip))})
+
+        job_url, job_text = (job_url or "").strip(), (job_text or "").strip()
+        has_file = bool(job_file and job_file.filename)
+        if sum([bool(job_url), bool(job_text), has_file]) != 1:
+            raise HTTPException(422, "Give the job description one way: a link, a file or pasted text.")
+        resume = resume if resume and resume.filename else None
+        documents = [d for d in documents or [] if d.filename]
+        if not resume and not documents:
+            raise HTTPException(422, "Add your resume or at least one document about your experience.")
+        if len(documents) > settings.max_build_documents:
+            raise HTTPException(422, f"Add at most {settings.max_build_documents} extra documents.")
+        notes = (notes or "").strip() or None
+        if notes and len(notes) > settings.max_notes_chars:
+            raise HTTPException(422, f"Keep the notes under {settings.max_notes_chars} characters.")
+        if request.app.state.jobs.active_count() >= settings.max_concurrent_screenings * 3:
+            raise HTTPException(503, "The server is busy. Try again in a few minutes.")
+
         try:
-            start = int(request.headers.get("last-event-id", -1)) + 1
-        except ValueError:
-            start = 0
+            # ---- the job description
+            if job_url:
+                per_ip.hit(ip)  # fetching costs something even if the build never starts
+                fetched = await asyncio.to_thread(fetcher.fetch_job, job_url, settings.fetch_timeout_seconds)
+                job_name = fetched["name"]
+                text = fetched.get("text") or await asyncio.to_thread(
+                    uploads.extract_text, fetched["pdf"], "pdf", job_name)
+            elif has_file:
+                job_name = uploads.display_name(job_file)
+                data = await uploads.read_limited(job_file, max_bytes)
+                kind = uploads.detect_kind(data, job_name, allow_text=True)
+                text = await asyncio.to_thread(uploads.extract_text, data, kind, job_name)
+            else:
+                job_name, text = "Pasted job description", job_text
+            text, _ = truncate(text, settings.max_job_chars)
 
-        async def stream():
-            sent = start
-            while True:
-                while sent < len(job.events):
-                    event = job.events[sent]
-                    yield f"id: {event['id']}\nevent: {event['type']}\ndata: {json.dumps(event['data'])}\n\n"
-                    sent += 1
-                if job.finished and sent >= len(job.events):
-                    yield "event: end\ndata: {}\n\n"
-                    return
-                if await request.is_disconnected():
-                    return
-                job.changed.clear()
-                try:
-                    await asyncio.wait_for(job.changed.wait(), timeout=15)
-                except asyncio.TimeoutError:
-                    yield ": keep-alive\n\n"
+            # ---- the candidate's documents
+            files = ([resume] if resume else []) + documents
+            names = uploads.unique_names([uploads.display_name(f) for f in files])
+            sources: list[SourceDoc] = []
+            for i, (upload, name) in enumerate(zip(files, names)):
+                data = await uploads.read_limited(upload, max_bytes)
+                kind = uploads.detect_kind(data, name, allow_text=True)
+                doc_text = await asyncio.to_thread(uploads.extract_text, data, kind, name)
+                doc_text, _ = truncate(doc_text, settings.max_resume_chars)
+                sources.append(SourceDoc(name=name, text=doc_text, is_resume=bool(resume) and i == 0))
+        except (uploads.UploadError, fetcher.FetchError) as e:
+            raise HTTPException(422, str(e)) from e
 
-        return StreamingResponse(stream(), media_type="text/event-stream",
-                                 headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+        if sum(len(s.text) for s in sources) + len(notes or "") > settings.max_build_chars:
+            raise HTTPException(422, "Your documents are too long together. Remove one or trim them.")
+        if not daily.take():
+            raise HTTPException(429, "Today's budget is used up. Come back tomorrow.")
+        if not job_url:
+            per_ip.hit(ip)
+
+        def work(emit):
+            return run_build(builder_factory(), text, sources, notes, emit)
+
+        job = request.app.state.jobs.start_job(
+            "build",
+            {"job_source": job_name, "sources": [s.name for s in sources]},
+            work,
+            start_event={"status": "running"},
+            structured_error="Couldn't read the job description or your documents well enough. Try again, "
+                             "or paste the job text.",
+            provider_error="The build failed because of a model provider error. Try again later.",
+        )
+        log.info("build %s started: %d documents", job.id, len(sources))
+        return {"id": job.id, "status": job.status}
+
+    def get_build(request: Request, build_id: str):
+        job = request.app.state.jobs.get(build_id, "build")
+        if not job:
+            raise HTTPException(404, "This resume build doesn't exist or has expired.")
+        return job
+
+    def finished_build(request: Request, build_id: str) -> dict:
+        job = get_build(request, build_id)
+        if not job.result:
+            raise HTTPException(409, "The resume isn't ready yet.")
+        return job.result
+
+    @app.get("/api/builds/{build_id}")
+    def build(build_id: str, request: Request):
+        return get_build(request, build_id).public()
+
+    @app.get("/api/builds/{build_id}/events")
+    async def build_events(build_id: str, request: Request):
+        return event_stream(get_build(request, build_id), request)
+
+    @app.get("/api/builds/{build_id}/resume.pdf")
+    async def build_pdf(build_id: str, request: Request, style: str = "modern"):
+        if style not in STYLES:
+            raise HTTPException(422, f"Style must be one of: {', '.join(STYLES)}.")
+        r = finished_build(request, build_id)
+        data = await asyncio.to_thread(pdf_bytes, r["name"], r["resume"], r["contact"], style)
+        return download(data, "application/pdf", resume_filename(r["name"], ".pdf"))
+
+    @app.get("/api/builds/{build_id}/resume.docx")
+    async def build_docx(build_id: str, request: Request):
+        r = finished_build(request, build_id)
+        data = docx_bytes(r["name"], r["resume"], r["contact"])
+        return download(data, "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                        resume_filename(r["name"], ".docx"))
 
     # --------------------------------------------------------------- front end
     @app.api_route("/api/{rest:path}", methods=["GET", "POST", "PUT", "DELETE", "PATCH"])
@@ -258,6 +382,40 @@ def create_app(
         return FileResponse(index, headers={"Cache-Control": "no-cache"})
 
     return app
+
+
+def event_stream(job, request: Request) -> StreamingResponse:
+    """Server-Sent Events for a job's progress; resumes from Last-Event-ID."""
+    try:
+        start = int(request.headers.get("last-event-id", -1)) + 1
+    except ValueError:
+        start = 0
+
+    async def stream():
+        sent = start
+        while True:
+            while sent < len(job.events):
+                event = job.events[sent]
+                yield f"id: {event['id']}\nevent: {event['type']}\ndata: {json.dumps(event['data'])}\n\n"
+                sent += 1
+            if job.finished and sent >= len(job.events):
+                yield "event: end\ndata: {}\n\n"
+                return
+            if await request.is_disconnected():
+                return
+            job.changed.clear()
+            try:
+                await asyncio.wait_for(job.changed.wait(), timeout=15)
+            except asyncio.TimeoutError:
+                yield ": keep-alive\n\n"
+
+    return StreamingResponse(stream(), media_type="text/event-stream",
+                             headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+
+def download(data: bytes, media_type: str, filename: str) -> Response:
+    return Response(data, media_type=media_type,
+                    headers={"Content-Disposition": f'attachment; filename="{filename}"', "Cache-Control": "no-store"})
 
 
 def csv_response(text: str, filename: str) -> Response:

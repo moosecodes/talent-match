@@ -34,8 +34,19 @@ def display_name(upload: UploadFile) -> str:
     return name[:120] or "file"
 
 
-def detect_kind(data: bytes, name: str) -> str:
+TEXT_SUFFIXES = {".txt", ".md"}
+
+
+def detect_kind(data: bytes, name: str, allow_text: bool = False) -> str:
     suffix = Path(name).suffix.lower()
+    if allow_text and suffix in TEXT_SUFFIXES:
+        try:
+            data.decode("utf-8")
+        except UnicodeDecodeError:
+            raise UploadError(f"{name} isn't a UTF-8 text file.") from None
+        if b"\x00" in data:
+            raise UploadError(f"{name} isn't a text file.")
+        return "text"
     if suffix == ".pdf" and data.startswith(b"%PDF-"):
         return "pdf"
     if suffix == ".docx" and data.startswith(b"PK"):
@@ -47,11 +58,17 @@ def detect_kind(data: bytes, name: str) -> str:
             pass
     if suffix == ".doc":
         raise UploadError(f"{name}: old .doc files aren't supported. Save it as .docx or PDF.")
-    raise UploadError(f"{name} isn't a valid PDF or DOCX file.")
+    allowed = "PDF, DOCX or TXT" if allow_text else "PDF or DOCX"
+    raise UploadError(f"{name} isn't a valid {allowed} file.")
 
 
 def extract_text(data: bytes, kind: str, name: str) -> str:
     """Write to a private temp file only long enough for the loader to read it."""
+    if kind == "text":
+        text = data.decode("utf-8")
+        if not text.strip():
+            raise UploadError(f"{name} is empty.")
+        return text
     with tempfile.TemporaryDirectory(prefix="tm-") as tmp:
         path = Path(tmp) / f"upload.{kind}"
         path.write_bytes(data)

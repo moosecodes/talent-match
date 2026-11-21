@@ -310,6 +310,7 @@ def test_demo_endpoints(tmp_path, monkeypatch):
         "id": "x", "title": "X", "job_file": "x.pdf", "model": "m", "generated_at": "2026-01-01",
         "stats": {"evaluated": 1, "failed": 0, "top_score": 90, "average_score": 90.0},
         "requirements": {}, "results": [], "errors": [], "summary_markdown": "", "csv": "a,b\n",
+        "job_text": "Build things.", "resume_texts": {"Ann Lee (1).pdf": "Ann Lee\nEngineer"},
     }))
     monkeypatch.setattr(demo, "DEMO_DIR", demo_dir)
     demo.load_demos.cache_clear()
@@ -319,5 +320,14 @@ def test_demo_endpoints(tmp_path, monkeypatch):
             assert "csv" not in c.get("/api/demo/x").json()
             assert c.get("/api/demo/x/csv").text == "a,b\n"
             assert c.get("/api/demo/missing").status_code == 404
+
+            body = c.get("/api/demo/x").json()
+            assert "job_text" not in body and "resume_texts" not in body
+            assert c.get("/api/demo/x/job").json() == {
+                "id": "x", "title": "X", "job_file": "x.pdf", "text": "Build things.",
+            }
+            assert c.get("/api/demo/x/resumes/Ann%20Lee%20(1).pdf").json()["text"] == "Ann Lee\nEngineer"
+            assert c.get("/api/demo/x/resumes/other.pdf").status_code == 404
+            assert c.get("/api/demo/missing/job").status_code == 404
     finally:
         demo.load_demos.cache_clear()

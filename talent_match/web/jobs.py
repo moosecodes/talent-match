@@ -1,4 +1,4 @@
-"""Background screening jobs, kept in memory and deleted after a TTL."""
+"""Background jobs (screenings and resume builds), kept in memory and deleted after a TTL."""
 
 from __future__ import annotations
 
@@ -14,12 +14,16 @@ from talent_match.web.pipeline import ResumeInput, run_screening
 
 log = logging.getLogger("talent_match.jobs")
 
+Emit = Callable[[str, dict], None]
+Work = Callable[[Emit], dict]
+
+
 
 @dataclass
 class Job:
     id: str
-    job_file: str
-    resume_files: list[str]
+    kind: str  # "screening" | "build"
+    meta: dict
     status: str = "queued"  # queued | running | done | failed
     events: list[dict] = field(default_factory=list)
     result: dict | None = None
@@ -28,6 +32,15 @@ class Job:
     finished: float | None = None
     changed: asyncio.Event = field(default_factory=asyncio.Event)
 
+    # Kept for screenings' existing API shape
+    @property
+    def job_file(self) -> str:
+        return self.meta.get("job_file", "")
+
+    @property
+    def resume_files(self) -> list[str]:
+        return self.meta.get("resume_files", [])
+
     def add_event(self, kind: str, data: dict) -> None:
         self.events.append({"id": len(self.events), "type": kind, "data": data})
         self.changed.set()
@@ -35,9 +48,9 @@ class Job:
     def public(self) -> dict:
         out = {
             "id": self.id,
+            "kind": self.kind,
             "status": self.status,
-            "job_file": self.job_file,
-            "resume_files": self.resume_files,
+            **self.meta,
             "error": self.error,
             "created": self.created,
             "finished": self.finished,
@@ -57,9 +70,10 @@ class JobStore:
         self._slots = asyncio.Semaphore(max_concurrent)
         self._tasks: set[asyncio.Task] = set()
 
-    def get(self, job_id: str) -> Job | None:
+    def get(self, job_id: str, kind: str | None = None) -> Job | None:
         self.expire()
-        return self.jobs.get(job_id)
+        job = self.jobs.get(job_id)
+        return job if job and (kind is None or job.kind == kind) else None
 
     def expire(self) -> None:
         cutoff = time.time() - self.ttl
@@ -69,16 +83,33 @@ class JobStore:
     def active_count(self) -> int:
         return sum(1 for j in self.jobs.values() if j.status in ("queued", "running"))
 
+    # ------------------------------------------------------------ starting
     def start(self, job_file: str, job_text: str, resumes: list[ResumeInput]) -> Job:
+        """Start a screening."""
+        def work(emit: Emit) -> dict:
+            return run_screening(self.screener_factory(), job_text, resumes, self.workers, emit)
+
+        return self.start_job(
+            "screening",
+            {"job_file": job_file, "resume_files": [r.name for r in resumes]},
+            work,
+            start_event={"status": "running", "total": len(resumes)},
+            structured_error="Couldn't extract requirements from the job description.",
+            provider_error="The screening failed because of a model provider error. Try again later.",
+        )
+
+    def start_job(self, kind: str, meta: dict, work: Work, start_event: dict,
+                  structured_error: str, provider_error: str) -> Job:
         self.expire()
-        job = Job(id=secrets.token_urlsafe(16), job_file=job_file, resume_files=[r.name for r in resumes])
+        job = Job(id=secrets.token_urlsafe(16), kind=kind, meta=meta)
         self.jobs[job.id] = job
-        task = asyncio.create_task(self._run(job, job_text, resumes))
+        task = asyncio.create_task(self._run(job, work, start_event, structured_error, provider_error))
         self._tasks.add(task)
         task.add_done_callback(self._tasks.discard)
         return job
 
-    async def _run(self, job: Job, job_text: str, resumes: list[ResumeInput]) -> None:
+    async def _run(self, job: Job, work: Work, start_event: dict, structured_error: str,
+                   provider_error: str) -> None:
         loop = asyncio.get_running_loop()
 
         def on_event(kind: str, data: dict) -> None:
@@ -86,19 +117,16 @@ class JobStore:
 
         async with self._slots:
             job.status = "running"
-            job.add_event("status", {"status": "running", "total": len(resumes)})
+            job.add_event("status", start_event)
             try:
-                screener = self.screener_factory()
-                job.result = await asyncio.to_thread(
-                    run_screening, screener, job_text, resumes, self.workers, on_event
-                )
+                job.result = await asyncio.to_thread(work, on_event)
                 await asyncio.sleep(0)  # let queued events land before "done" status
                 job.status = "done"
             except StructuredOutputError:
-                job.status, job.error = "failed", "Couldn't extract requirements from the job description."
+                job.status, job.error = "failed", structured_error
             except Exception:
-                log.exception("screening %s failed", job.id)
-                job.status, job.error = "failed", "The screening failed because of a model provider error. Try again later."
+                log.exception("%s %s failed", job.kind, job.id)
+                job.status, job.error = "failed", provider_error
             finally:
                 job.finished = time.time()
                 if job.error:

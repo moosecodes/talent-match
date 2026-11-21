@@ -40,9 +40,22 @@ class Settings(BaseSettings):
     access_attempts_per_ip: int = Field(10, ge=1)  # per 15 minutes
     result_ttl_minutes: int = Field(60, ge=5)
 
+    # --- Build Resume -----------------------------------------------------------
+    # Writes the tailored resume; requirements and scoring use openai_model.
+    builder_model: str = "gpt-5.4-mini"
+    builder_temperature: float = 0.2
+    max_build_documents: int = Field(5, ge=0)
+    max_build_chars: int = Field(100_000, ge=5_000)  # all candidate text combined
+    max_notes_chars: int = Field(4_000, ge=0)
+    fetch_timeout_seconds: float = Field(10, gt=0)
+
     @property
     def model_name(self) -> str:
         return self.hf_model if self.llm_provider == "hf" else self.openai_model
+
+    @property
+    def builder_model_name(self) -> str:
+        return self.hf_model if self.llm_provider == "hf" else self.builder_model
 
     @property
     def access_code_list(self) -> list[str]:
