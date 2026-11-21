@@ -26,6 +26,9 @@ export interface CandidateResult {
   red_flags: string[];
   rationale: string;
   recommendation: Recommendation;
+  // From the resume itself; only the demo has these
+  education?: string[];
+  years_experience?: number | null;
 }
 
 export interface ResumeError {

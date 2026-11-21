@@ -1,4 +1,5 @@
 import type { CandidateResult } from "../api";
+import CandidateFacts from "./CandidateFacts";
 import { Chips, RecommendationBadge, Score, displayName } from "./Score";
 
 // How many candidates the web page highlights. The graded text summary
@@ -39,6 +40,7 @@ export default function TopPicks({
             <RecommendationBadge value={c.recommendation} />
           </div>
           <Score value={c.overall_fit_score} />
+          <CandidateFacts candidate={c} />
           <Chips items={c.strong_matches.slice(0, 6)} tone="good" />
           <p className="small muted" style={{ margin: 0 }}>
             {c.rationale}

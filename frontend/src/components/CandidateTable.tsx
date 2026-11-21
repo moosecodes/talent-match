@@ -1,5 +1,6 @@
 import { Fragment, useMemo, useState } from "react";
 import type { CandidateResult, Recommendation } from "../api";
+import CandidateFacts from "./CandidateFacts";
 import { Chips, RecommendationBadge, Score, displayName } from "./Score";
 
 const FILTERS: ("All" | Recommendation)[] = ["All", "Strong Yes", "Yes", "Maybe", "No"];
@@ -128,6 +129,9 @@ export default function CandidateTable({ results, onViewResume }: Props) {
                             <h4>Red flags</h4>
                             <Chips items={c.red_flags} tone="bad" />
                           </div>
+                        </div>
+                        <div style={{ marginTop: 12 }}>
+                          <CandidateFacts candidate={c} />
                         </div>
                         <h4>Rationale</h4>
                         <p style={{ margin: 0 }}>{c.rationale}</p>
