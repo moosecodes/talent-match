@@ -205,7 +205,8 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
       if (typeof body.detail === "string") message = body.detail;
       else if (Array.isArray(body.detail)) message = "Some fields are missing or invalid.";
     } catch {
-      /* not JSON */
+      // Not JSON: the API itself didn't answer (a proxy did, e.g. Vite or Caddy)
+      if (res.status >= 500) message = "The server isn't responding. Try again in a moment.";
     }
     throw new ApiError(res.status, message);
   }
