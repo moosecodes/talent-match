@@ -151,6 +151,23 @@ export interface BuildInput {
 
 export type PdfStyle = "modern" | "classic" | "compact";
 
+export interface ExampleSummary {
+  id: string;
+  name: string;
+  job_title: string;
+  blurb: string;
+  before: number | null;
+  after: number | null;
+}
+
+export interface Example extends BuildResult {
+  id: string;
+  blurb: string;
+  job_id: string;
+  job_title: string;
+  notes: string | null;
+}
+
 export class ApiError extends Error {
   constructor(public status: number, message: string) {
     super(message);
@@ -217,6 +234,10 @@ export const api = {
   buildEventsUrl: (id: string) => `/api/builds/${encodeURIComponent(id)}/events`,
   buildPdfUrl: (id: string, style: PdfStyle) => `/api/builds/${encodeURIComponent(id)}/resume.pdf?style=${style}`,
   buildDocxUrl: (id: string) => `/api/builds/${encodeURIComponent(id)}/resume.docx`,
+  examples: () => request<ExampleSummary[]>("/api/examples"),
+  example: (id: string) => request<Example>(`/api/examples/${encodeURIComponent(id)}`),
+  examplePdfUrl: (id: string, style: PdfStyle) => `/api/examples/${encodeURIComponent(id)}/resume.pdf?style=${style}`,
+  exampleDocxUrl: (id: string) => `/api/examples/${encodeURIComponent(id)}/resume.docx`,
 };
 
 // Per-tab convenience only: the code is re-checked by the server on every request

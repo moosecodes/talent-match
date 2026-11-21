@@ -241,7 +241,8 @@ textarea { resize: vertical; min-height: 96px; line-height: 1.5; }
 .segmented button { border: 0; background: transparent; color: var(--text-2); font: inherit; font-weight: 600; font-size: 0.9rem; padding: 6px 14px; border-radius: 6px; cursor: pointer; }
 .segmented button[aria-selected="true"] { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
 .build-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; }
-.score-compare { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 16px; align-items: center; }
+.score-compare { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 16px; align-items: stretch; }
+.score-compare .score-delta { align-self: center; }
 .score-card { display: flex; flex-direction: column; gap: 10px; }
 .score-card.top { border-color: color-mix(in srgb, var(--good) 45%, var(--border)); }
 .score-delta { font-size: 1.5rem; font-weight: 800; color: var(--good); font-variant-numeric: tabular-nums; text-align: center; }
@@ -259,6 +260,12 @@ textarea { resize: vertical; min-height: 96px; line-height: 1.5; }
 .resume-role-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .resume-role-head span { color: #666; font-size: 0.85rem; }
 .resume-note { color: #666; font-size: 0.85rem; margin-top: 12px; }
+
+.example-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.example-card { display: flex; flex-direction: column; gap: 8px; color: var(--text); transition: border-color 0.15s; }
+.example-card:hover { text-decoration: none; border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+.example-scores { display: flex; align-items: baseline; gap: 8px; font-size: 1.3rem; font-variant-numeric: tabular-nums; color: var(--text-3); }
+.example-scores strong { color: var(--good); }
 
 /* Dialogs (job descriptions, resumes) */
 .btn-sm { padding: 5px 12px; font-size: 0.85rem; }

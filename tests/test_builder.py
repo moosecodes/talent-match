@@ -288,3 +288,29 @@ def test_builds_and_screenings_are_separate(tmp_path):
         assert c.get(f"/api/screenings/{build_id}").status_code == 404
         assert c.get("/api/builds/nope").status_code == 404
         assert c.get("/api/builds/nope/resume.pdf").status_code == 404
+
+
+def test_example_endpoints(tmp_path, monkeypatch):
+    import json as _json
+
+    import talent_match.web.demo as demo
+
+    examples = tmp_path / "builds"
+    examples.mkdir()
+    (examples / "x.json").write_text(_json.dumps({
+        "id": "x", "name": "Dana Reyes", "job_title": "AI Engineer", "blurb": "b", "contact": PROFILE["contact"],
+        "resume": TAILORED["resume"], "before": None, "after": {"overall_fit_score": 80},
+    }))
+    monkeypatch.setattr(demo, "EXAMPLES_DIR", examples)
+    demo.load_examples.cache_clear()
+    try:
+        client, _ = make_client(tmp_path)
+        with client as c:
+            assert c.get("/api/examples").json() == [
+                {"id": "x", "name": "Dana Reyes", "job_title": "AI Engineer", "blurb": "b", "before": None, "after": 80}]
+            assert c.get("/api/examples/x").json()["name"] == "Dana Reyes"
+            assert c.get("/api/examples/x/resume.pdf?style=classic").content.startswith(b"%PDF-")
+            assert c.get("/api/examples/x/resume.docx").content.startswith(b"PK")
+            assert c.get("/api/examples/nope").status_code == 404
+    finally:
+        demo.load_examples.cache_clear()

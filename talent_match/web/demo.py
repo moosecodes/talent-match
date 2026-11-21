@@ -7,6 +7,7 @@ from functools import lru_cache
 from pathlib import Path
 
 DEMO_DIR = Path(__file__).parent / "demo_data"
+EXAMPLES_DIR = DEMO_DIR / "builds"  # Build Resume examples (scripts/build_examples.py)
 
 
 @lru_cache
@@ -30,4 +31,30 @@ def demo_index() -> list[dict]:
             "generated_at": d["generated_at"],
         }
         for d in load_demos().values()
+    ]
+
+
+@lru_cache
+def load_examples() -> dict[str, dict]:
+    examples = {}
+    for path in sorted(EXAMPLES_DIR.glob("*.json")):
+        data = json.loads(path.read_text())
+        examples[data["id"]] = data
+    return examples
+
+
+def example_index() -> list[dict]:
+    def score(evaluation):
+        return evaluation["overall_fit_score"] if evaluation else None
+
+    return [
+        {
+            "id": e["id"],
+            "name": e["name"],
+            "job_title": e["job_title"],
+            "blurb": e["blurb"],
+            "before": score(e["before"]),
+            "after": score(e["after"]),
+        }
+        for e in load_examples().values()
     ]

@@ -1,0 +1,244 @@
+{
+  "id": "liam-doherty-ai-engineer",
+  "blurb": "A full-stack engineer who has shipped LLM features, reframed for a senior AI engineering role.",
+  "job_id": "ai-engineer",
+  "job_title": "Senior/Staff AI Engineer",
+  "notes": null,
+  "generated_at": "2026-11-21T04:21:40+00:00",
+  "requirements": {
+    "title": "Senior/Staff AI Engineer",
+    "seniority": "Senior",
+    "core_skills": [
+      {
+        "core_skill": "AI/ML System Development",
+        "additional_skills": [
+          "Large Language Models (LLMs)",
+          "Retrieval Augmented Generation (RAG)",
+          "MLOps",
+          "Model Deployment",
+          "Vector Databases"
+        ]
+      },
+      {
+        "core_skill": "Software Engineering",
+        "additional_skills": [
+          "Python",
+          "AI Frameworks (PyTorch, TensorFlow)"
+        ]
+      },
+      {
+        "core_skill": "Data Pipeline Development",
+        "additional_skills": [
+          "Large-scale System Integration"
+        ]
+      },
+      {
+        "core_skill": "Backend Systems Development",
+        "additional_skills": [
+          "Distributed Systems"
+        ]
+      }
+    ],
+    "nice_to_have": [
+      "Master's or PhD in Computer Science, Machine Learning, or related field",
+      "Research experience or publications in ML/AI",
+      "Experience with financial technology or financial document processing",
+      "Familiarity with AI agents and planning systems",
+      "Track record of open-source contributions to ML/AI projects",
+      "Experience with cloud platforms (AWS, GCP, Azure)",
+      "Containerization knowledge",
+      "Knowledge of financial operations workflows and challenges"
+    ],
+    "must_have_constraints": [
+      "4+ years of software engineering experience",
+      "At least 2 years focused on building production AI systems",
+      "Commute to this job’s location"
+    ]
+  },
+  "name": "Liam Doherty",
+  "contact": {
+    "email": "liam.doherty@example.com",
+    "phone": "(303) 555-0123",
+    "location": "Denver, CO",
+    "links": []
+  },
+  "resume": {
+    "headline": "AI-Enabled Software Engineer",
+    "summary": "Software engineer with 4+ years of experience building production web applications and AI-powered features. Experience includes GPT-based LLM search, predictive analytics, API development, and performance optimization across full-stack systems. Holds a B.S. in Computer Science and an AWS Certified Solutions Architect – Associate certification.",
+    "experience": [
+      {
+        "title": "Full-Stack Engineer",
+        "company": "Nebula Ventures",
+        "location": "Denver, CO",
+        "start": "Feb 2024",
+        "end": "Present",
+        "bullets": [
+          "Implemented machine learning-powered search features using GPT-based LLMs, reducing query response time by 40%.",
+          "Developed and maintained a SaaS platform, improving user engagement by 30% through enhanced UI/UX using Next.js and TypeScript.",
+          "Led a team of 4 engineers in refactoring legacy systems to a modern stack, resulting in a 25% increase in application performance.",
+          "Optimized database queries in Postgres, reducing data retrieval times by 20%."
+        ]
+      },
+      {
+        "title": "Software Engineer",
+        "company": "Bitstream Innovations",
+        "location": "Boulder, CO",
+        "start": "Jun 2021",
+        "end": "Jan 2024",
+        "bullets": [
+          "Engineered a new module for real-time data analytics, leveraging LLMs to provide predictive insights, increasing data accuracy by 15%.",
+          "Designed and developed RESTful APIs with Node.js, supporting seamless integration with frontend services.",
+          "Reduced application load time by 35% by implementing server-side rendering with Next.js."
+        ]
+      },
+      {
+        "title": "Junior Developer",
+        "company": "TechSprout Solutions",
+        "location": "Fort Collins, CO",
+        "start": "Jan 2021",
+        "end": "May 2021",
+        "bullets": [
+          "Assisted in the development of an internal tool using TypeScript and Node.js, improving workflow efficiency for the support team.",
+          "Collaborated on database schema design in Postgres, enhancing data integrity and scalability."
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "name": "AI-Powered Recommendation System",
+        "description": "Developed a recommendation engine using GPT-3 to provide personalized content suggestions, boosting user retention by 20%."
+      },
+      {
+        "name": "E-Commerce Platform",
+        "description": "Built a full-stack e-commerce platform with a focus on scalability and performance, using Next.js and Node.js."
+      }
+    ],
+    "education": [
+      {
+        "degree": "Bachelor of Science in Computer Science",
+        "school": "University of Colorado Boulder",
+        "year": "2020",
+        "details": null
+      }
+    ],
+    "skills": [
+      {
+        "category": "AI / ML",
+        "items": [
+          "GPT-based LLMs"
+        ]
+      },
+      {
+        "category": "Programming & Frameworks",
+        "items": [
+          "TypeScript",
+          "JavaScript",
+          "Next.js",
+          "Node.js"
+        ]
+      },
+      {
+        "category": "Data & Databases",
+        "items": [
+          "Postgres"
+        ]
+      },
+      {
+        "category": "Tools & DevOps",
+        "items": [
+          "Git",
+          "Docker"
+        ]
+      }
+    ],
+    "certifications": [
+      "AWS Certified Solutions Architect – Associate"
+    ],
+    "work_authorization": null
+  },
+  "resume_text": "Liam Doherty\nAI-Enabled Software Engineer\nDenver, CO | (303) 555-0123 | liam.doherty@example.com\n\nSUMMARY\nSoftware engineer with 4+ years of experience building production web applications and AI-powered features. Experience includes GPT-based LLM search, predictive analytics, API development, and performance optimization across full-stack systems. Holds a B.S. in Computer Science and an AWS Certified Solutions Architect – Associate certification.\n\nEXPERIENCE\nFull-Stack Engineer, Nebula Ventures (Denver, CO | Feb 2024 – Present)\n- Implemented machine learning-powered search features using GPT-based LLMs, reducing query response time by 40%.\n- Developed and maintained a SaaS platform, improving user engagement by 30% through enhanced UI/UX using Next.js and TypeScript.\n- Led a team of 4 engineers in refactoring legacy systems to a modern stack, resulting in a 25% increase in application performance.\n- Optimized database queries in Postgres, reducing data retrieval times by 20%.\nSoftware Engineer, Bitstream Innovations (Boulder, CO | Jun 2021 – Jan 2024)\n- Engineered a new module for real-time data analytics, leveraging LLMs to provide predictive insights, increasing data accuracy by 15%.\n- Designed and developed RESTful APIs with Node.js, supporting seamless integration with frontend services.\n- Reduced application load time by 35% by implementing server-side rendering with Next.js.\nJunior Developer, TechSprout Solutions (Fort Collins, CO | Jan 2021 – May 2021)\n- Assisted in the development of an internal tool using TypeScript and Node.js, improving workflow efficiency for the support team.\n- Collaborated on database schema design in Postgres, enhancing data integrity and scalability.\n\nPROJECTS\nAI-Powered Recommendation System: Developed a recommendation engine using GPT-3 to provide personalized content suggestions, boosting user retention by 20%.\nE-Commerce Platform: Built a full-stack e-commerce platform with a focus on scalability and performance, using Next.js and Node.js.\n\nEDUCATION\nBachelor of Science in Computer Science, University of Colorado Boulder, 2020\n\nSKILLS\nAI / ML: GPT-based LLMs\nProgramming & Frameworks: TypeScript, JavaScript, Next.js, Node.js\nData & Databases: Postgres\nTools & DevOps: Git, Docker\n\nCERTIFICATIONS\n- AWS Certified Solutions Architect – Associate",
+  "changes": [
+    "Led with AI-enabled software engineering experience to match the role’s focus on production AI systems and backend development.",
+    "Reordered experience bullets to surface GPT/LLM work, analytics, and system performance improvements first.",
+    "Kept only verified AI-related terminology from the profile; did not add RAG, MLOps, vector databases, or cloud deployment claims not shown.",
+    "Grouped skills into categories that align with the job while using only skills explicitly present in the profile.",
+    "Kept education and certification unchanged and included the AWS certification because it is relevant to the stack."
+  ],
+  "gaps": [
+    {
+      "requirement": "At least 2 years focused on building production AI systems",
+      "suggestion": "If true, add a bullet under Nebula Ventures or Bitstream Innovations describing production AI systems you owned, including deployment, monitoring, or serving details."
+    },
+    {
+      "requirement": "RAG pipelines, fine-tuning workflows, or MLOps infrastructure",
+      "suggestion": "If true, add these to the most relevant role bullets or a projects section with the exact systems you built and the outcomes."
+    },
+    {
+      "requirement": "Vector databases and efficient retrieval systems",
+      "suggestion": "If true, add the specific vector database or retrieval stack in the skills section and the role/project where you used it."
+    },
+    {
+      "requirement": "Experience with cloud platforms beyond the AWS certification",
+      "suggestion": "If true, add the cloud services used in the relevant experience bullet or skills section."
+    },
+    {
+      "requirement": "Commute to NYC or SF",
+      "suggestion": "If true, add a location/relocation note in the header or summary to show ability to commute to the job location."
+    },
+    {
+      "requirement": "Financial technology or financial document processing experience",
+      "suggestion": "If true, add a project or role bullet describing invoice matching, reconciliation, or other financial workflow work."
+    }
+  ],
+  "warnings": [
+    "Check these numbers; they don't appear in your documents: 4."
+  ],
+  "before": {
+    "candidate_name": "Liam Doherty",
+    "overall_fit_score": 70,
+    "strong_matches": [
+      "5 years of software engineering experience",
+      "Experience with LLMs in product features",
+      "Experience in building scalable web applications",
+      "Experience with RESTful APIs and database integration"
+    ],
+    "gaps": [
+      "No direct experience in AI/ML system development",
+      "No mention of MLOps or model deployment",
+      "No experience with vector databases",
+      "No experience with distributed systems",
+      "No experience with cloud platforms (AWS, GCP, Azure) beyond certification"
+    ],
+    "red_flags": [],
+    "rationale": "Liam has a solid background in software engineering with 5 years of experience and has worked with LLMs, which aligns with some core requirements. However, he lacks direct experience in AI/ML system development and other critical areas such as MLOps, model deployment, and distributed systems. This results in a moderate fit for the Senior/Staff AI Engineer position, with several gaps in essential skills and experiences.",
+    "recommendation": "Maybe"
+  },
+  "after": {
+    "candidate_name": "Liam Doherty",
+    "overall_fit_score": 75,
+    "strong_matches": [
+      "4+ years of software engineering experience",
+      "Experience building production AI systems",
+      "Experience with GPT-based LLMs",
+      "Experience with RESTful APIs",
+      "AWS Certified Solutions Architect – Associate certification"
+    ],
+    "gaps": [
+      "At least 2 years focused on building production AI systems (exact duration not specified)",
+      "Experience with MLOps",
+      "Experience with Vector Databases",
+      "Experience with cloud platforms (AWS, GCP, Azure) beyond certification",
+      "Experience with financial technology or financial document processing",
+      "Experience with containerization knowledge",
+      "Knowledge of financial operations workflows and challenges"
+    ],
+    "red_flags": [],
+    "rationale": "Liam has over 4 years of software engineering experience and has worked on production AI systems, particularly with GPT-based LLMs. However, there are gaps in specific areas such as MLOps, Vector Databases, and financial technology experience. His AWS certification indicates familiarity with cloud platforms, but practical experience is not detailed. Overall, he meets many core requirements but has notable gaps in experience and skills relevant to the role.",
+    "recommendation": "Maybe"
+  },
+  "original_resume": "Liam_Doherty_Resume.docx",
+  "sources": [
+    "Liam_Doherty_Resume.docx"
+  ],
+  "writer_model": "gpt-5.4-mini"
+}

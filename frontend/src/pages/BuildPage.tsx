@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router";
 import { api, type AppConfig } from "../api";
 import AccessGate from "../components/AccessGate";
+import ExampleList from "../components/ExampleList";
 import FileDrop from "../components/FileDrop";
 import { ext, formatSize } from "../files";
 
@@ -10,7 +11,16 @@ const DOC_ACCEPT = ".pdf,.docx,.txt,.md,application/pdf,text/plain,application/v
 type JobMode = "link" | "upload" | "paste";
 
 export default function BuildPage() {
-  return <AccessGate feature="Build Resume">{(config, code) => <BuildForm config={config} code={code} />}</AccessGate>;
+  return (
+    <AccessGate feature="Build Resume" locked={<ExampleList title="No code? See what it makes" />}>
+      {(config, code) => (
+        <div className="stack" style={{ gap: 48 }}>
+          <BuildForm config={config} code={code} />
+          <ExampleList />
+        </div>
+      )}
+    </AccessGate>
+  );
 }
 
 function BuildForm({ config, code }: { config: AppConfig; code: string }) {

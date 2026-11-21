@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { api, type CandidateResult, type Demo, type DemoSummary } from "../api";
+import ExampleList from "../components/ExampleList";
 import JobListingsDialog from "../components/JobListingsDialog";
 import ResumeDialog from "../components/ResumeDialog";
 import Results from "../components/Results";
@@ -97,6 +98,10 @@ export default function DemoPage() {
       )}
 
       {resume && demo && <ResumeDialog demoId={demo.id} candidate={resume} onClose={() => setResume(null)} />}
+
+      <div style={{ marginTop: 48 }}>
+        <ExampleList title="Build Resume examples: tailoring a candidate's resume to these jobs" />
+      </div>
     </>
   );
 }

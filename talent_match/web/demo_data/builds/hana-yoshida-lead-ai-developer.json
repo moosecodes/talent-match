@@ -1,0 +1,251 @@
+{
+  "id": "hana-yoshida-lead-ai-developer",
+  "blurb": "A close fit: commercial real estate AI experience, plus a note added in the form.",
+  "job_id": "senior-lead-ai-developer",
+  "job_title": "Senior/Lead AI Developer",
+  "notes": "I also set up OpenAI usage dashboards to track token spend per customer in 2025.",
+  "generated_at": "2026-11-21T04:21:55+00:00",
+  "requirements": {
+    "title": "Senior/Lead AI Developer",
+    "seniority": "Senior",
+    "core_skills": [
+      {
+        "core_skill": "AI System Architecture",
+        "additional_skills": [
+          "RAG pipelines",
+          "model routing",
+          "vector databases",
+          "evaluation infrastructure"
+        ]
+      },
+      {
+        "core_skill": "Production AI Development",
+        "additional_skills": [
+          "LLM systems",
+          "data optimization",
+          "RAG pipelines"
+        ]
+      },
+      {
+        "core_skill": "Data Pipeline Development",
+        "additional_skills": [
+          "structured data processing",
+          "unstructured data processing"
+        ]
+      },
+      {
+        "core_skill": "Cloud Deployment",
+        "additional_skills": [
+          "Azure"
+        ]
+      },
+      {
+        "core_skill": "Evaluation Methodologies",
+        "additional_skills": [
+          "hallucination mitigation",
+          "drift detection",
+          "quality control"
+        ]
+      },
+      {
+        "core_skill": "Agentic Systems Development",
+        "additional_skills": [
+          "multi-agent systems",
+          "agent patterns",
+          "function calling",
+          "orchestration"
+        ]
+      },
+      {
+        "core_skill": "AI FinOps",
+        "additional_skills": [
+          "cost management",
+          "latency management",
+          "throughput management"
+        ]
+      }
+    ],
+    "nice_to_have": [],
+    "must_have_constraints": [
+      "Full-time, US-based role",
+      "Ability to work PST ± 4 hours",
+      "Professional references required"
+    ]
+  },
+  "name": "Hana Yoshida",
+  "contact": {
+    "email": "hana.yoshida@example.com",
+    "phone": "(213) 555-0130",
+    "location": "Los Angeles, CA",
+    "links": []
+  },
+  "resume": {
+    "headline": "AI Engineer | LLM, NLP, and PropTech Automation",
+    "summary": "AI Engineer with 3 years of experience developing machine learning and LLM-based solutions for commercial real estate and proptech workflows. Experience includes lease document extraction, agent workflow automation, OpenAI usage tracking, and AWS deployment optimization. Background also includes NLP research and a peer-reviewed publication in construction project management.",
+    "experience": [
+      {
+        "title": "AI Engineer",
+        "company": "LeaseLogic AI",
+        "location": "Los Angeles, CA",
+        "start": "Feb 2024",
+        "end": "Present",
+        "bullets": [
+          "Developed and implemented LLM extraction models that increased lease document processing efficiency by 45%, reducing manual data entry time.",
+          "Enhanced agent workflows by integrating AI-driven tools, resulting in a 30% improvement in task management and communication within teams.",
+          "Collaborated with product teams to design and deploy custom AI solutions tailored to client needs, leading to a 20% increase in customer satisfaction.",
+          "Streamlined deployment processes on AWS, reducing infrastructure costs by 15% through resource optimization and automation techniques.",
+          "Set up OpenAI usage dashboards to track token spend per customer in 2025."
+        ]
+      },
+      {
+        "title": "Machine Learning Developer",
+        "company": "PropTech Innovations",
+        "location": "Los Angeles, CA",
+        "start": "Jun 2023",
+        "end": "Jan 2024",
+        "bullets": [
+          "Assisted in the development of predictive analytics tools for real estate market trends, contributing to a 10% improvement in market forecasting accuracy.",
+          "Worked with a team to optimize machine learning algorithms, enhancing data processing speed by 25%."
+        ]
+      },
+      {
+        "title": "AI Research Intern",
+        "company": "SmartBuild Systems",
+        "location": "Los Angeles, CA",
+        "start": "Jul 2022",
+        "end": "May 2023",
+        "bullets": [
+          "Conducted research on NLP applications in construction project management, resulting in a paper published in a peer-reviewed journal.",
+          "Developed a prototype NLP model that automated report generation, reducing processing time by 30%."
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "name": "AI Lease Analyzer",
+        "description": "Designed and implemented a machine learning model to extract key terms and clauses from commercial real estate leases, increasing accuracy by 50%."
+      }
+    ],
+    "education": [
+      {
+        "degree": "Bachelor of Science in Computer Science",
+        "school": "University of California, Los Angeles",
+        "year": "2022",
+        "details": "Specialized in Artificial Intelligence and Machine Learning"
+      }
+    ],
+    "skills": [
+      {
+        "category": "AI / LLM Development",
+        "items": [
+          "OpenAI",
+          "NLP",
+          "Machine Learning",
+          "TensorFlow",
+          "PyTorch"
+        ]
+      },
+      {
+        "category": "Programming",
+        "items": [
+          "Python",
+          "Java"
+        ]
+      },
+      {
+        "category": "Cloud / Deployment",
+        "items": [
+          "AWS"
+        ]
+      }
+    ],
+    "certifications": [
+      "AWS Certified Machine Learning – Specialty"
+    ],
+    "work_authorization": null
+  },
+  "resume_text": "Hana Yoshida\nAI Engineer | LLM, NLP, and PropTech Automation\nLos Angeles, CA | (213) 555-0130 | hana.yoshida@example.com\n\nSUMMARY\nAI Engineer with 3 years of experience developing machine learning and LLM-based solutions for commercial real estate and proptech workflows. Experience includes lease document extraction, agent workflow automation, OpenAI usage tracking, and AWS deployment optimization. Background also includes NLP research and a peer-reviewed publication in construction project management.\n\nEXPERIENCE\nAI Engineer, LeaseLogic AI (Los Angeles, CA | Feb 2024 – Present)\n- Developed and implemented LLM extraction models that increased lease document processing efficiency by 45%, reducing manual data entry time.\n- Enhanced agent workflows by integrating AI-driven tools, resulting in a 30% improvement in task management and communication within teams.\n- Collaborated with product teams to design and deploy custom AI solutions tailored to client needs, leading to a 20% increase in customer satisfaction.\n- Streamlined deployment processes on AWS, reducing infrastructure costs by 15% through resource optimization and automation techniques.\n- Set up OpenAI usage dashboards to track token spend per customer in 2025.\nMachine Learning Developer, PropTech Innovations (Los Angeles, CA | Jun 2023 – Jan 2024)\n- Assisted in the development of predictive analytics tools for real estate market trends, contributing to a 10% improvement in market forecasting accuracy.\n- Worked with a team to optimize machine learning algorithms, enhancing data processing speed by 25%.\nAI Research Intern, SmartBuild Systems (Los Angeles, CA | Jul 2022 – May 2023)\n- Conducted research on NLP applications in construction project management, resulting in a paper published in a peer-reviewed journal.\n- Developed a prototype NLP model that automated report generation, reducing processing time by 30%.\n\nPROJECTS\nAI Lease Analyzer: Designed and implemented a machine learning model to extract key terms and clauses from commercial real estate leases, increasing accuracy by 50%.\n\nEDUCATION\nBachelor of Science in Computer Science, University of California, Los Angeles, 2022 — Specialized in Artificial Intelligence and Machine Learning\n\nSKILLS\nAI / LLM Development: OpenAI, NLP, Machine Learning, TensorFlow, PyTorch\nProgramming: Python, Java\nCloud / Deployment: AWS\n\nCERTIFICATIONS\n- AWS Certified Machine Learning – Specialty",
+  "changes": [
+    "Reframed the headline and summary around LLM, NLP, and production AI work without claiming seniority beyond the profile.",
+    "Prioritized the LeaseLogic AI role and moved the most relevant bullets first: LLM extraction, agent workflows, deployment optimization, and OpenAI spend tracking.",
+    "Kept all employers, titles, dates, and metrics unchanged while tightening bullet language into action-result format.",
+    "Grouped skills into job-relevant categories and kept only tools and technologies explicitly shown in the profile.",
+    "Included the AI Lease Analyzer project because it directly supports document extraction and commercial real estate relevance."
+  ],
+  "gaps": [
+    {
+      "requirement": "RAG pipelines, vector databases, model routing, and evaluation infrastructure",
+      "suggestion": "If true, add these to the LeaseLogic AI bullets or a separate projects section with specific systems you built and what they improved."
+    },
+    {
+      "requirement": "Production-grade agentic and multi-agent systems with function calling and orchestration",
+      "suggestion": "If true, expand the agent workflows bullet under LeaseLogic AI to name the agent patterns, orchestration approach, or function-calling work you used."
+    },
+    {
+      "requirement": "Structured and unstructured data pipeline ownership",
+      "suggestion": "If true, add a bullet under LeaseLogic AI or PropTech Innovations describing ingestion, parsing, or processing pipelines for SQL/CSV/PDF/docs/emails."
+    },
+    {
+      "requirement": "Azure cloud deployment",
+      "suggestion": "If true, add Azure to the skills section and mention any Azure deployments in the LeaseLogic AI experience."
+    },
+    {
+      "requirement": "Evaluation methodologies, hallucination mitigation, drift detection, and quality control",
+      "suggestion": "If true, add a bullet under LeaseLogic AI describing evaluation workflows, quality checks, or mitigation steps you implemented."
+    },
+    {
+      "requirement": "Full-time, US-based role; ability to work PST ± 4 hours; professional references required",
+      "suggestion": "These are application constraints rather than resume content. Confirm them in the application or cover note if true, and provide references separately."
+    }
+  ],
+  "warnings": [],
+  "before": {
+    "candidate_name": "Hana Yoshida",
+    "overall_fit_score": 65,
+    "strong_matches": [
+      "Experience in developing machine learning models",
+      "Hands-on experience with AWS cloud services",
+      "Expertise in large language model (LLM) extraction"
+    ],
+    "gaps": [
+      "No experience mentioned in AI System Architecture",
+      "No mention of RAG pipelines or model routing",
+      "No experience with vector databases or evaluation infrastructure",
+      "No experience in Data Pipeline Development",
+      "No experience in Cloud Deployment specifically with Azure",
+      "No mention of Evaluation Methodologies like hallucination mitigation or drift detection",
+      "No experience in Agentic Systems Development",
+      "No experience in AI FinOps"
+    ],
+    "red_flags": [],
+    "rationale": "Hana has relevant experience in AI and machine learning, particularly with LLMs and AWS, but lacks specific experience in several core skills required for the role, such as AI System Architecture and Data Pipeline Development. The absence of experience with Azure and evaluation methodologies further indicates significant gaps in the qualifications needed for a Senior/Lead AI Developer position.",
+    "recommendation": "Maybe"
+  },
+  "after": {
+    "candidate_name": "Hana Yoshida",
+    "overall_fit_score": 65,
+    "strong_matches": [
+      "Experience in LLM systems development",
+      "Experience in data optimization",
+      "Experience in cloud deployment (AWS)"
+    ],
+    "gaps": [
+      "No experience mentioned in AI System Architecture",
+      "No experience with vector databases or evaluation infrastructure",
+      "No experience with RAG pipelines in production AI development",
+      "No experience with structured or unstructured data processing",
+      "No experience with Azure for cloud deployment",
+      "No experience with evaluation methodologies such as hallucination mitigation or drift detection",
+      "No experience with agentic systems development or multi-agent systems",
+      "No experience with AI FinOps, including cost, latency, or throughput management"
+    ],
+    "red_flags": [],
+    "rationale": "Hana has relevant experience in LLM systems and cloud deployment using AWS, which aligns with some of the job requirements. However, there are significant gaps in core skills such as AI System Architecture, evaluation methodologies, and agentic systems development. The lack of experience with Azure and specific AI FinOps skills further limits her fit for this senior role.",
+    "recommendation": "Maybe"
+  },
+  "original_resume": "Hana_Yoshida_Resume.pdf",
+  "sources": [
+    "Hana_Yoshida_Resume.pdf"
+  ],
+  "writer_model": "gpt-5.4-mini"
+}

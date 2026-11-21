@@ -21,7 +21,7 @@ from talent_match.builder.render import STYLES, docx_bytes, pdf_bytes, resume_fi
 from talent_match.config import Settings, build_llm, get_settings
 from talent_match.core.screener import CandidateScreener
 from talent_match.web import uploads
-from talent_match.web.demo import demo_index, load_demos
+from talent_match.web.demo import demo_index, example_index, load_demos, load_examples
 from talent_match.web.jobs import JobStore
 from talent_match.web.limits import DailyCounter, SlidingWindow, code_is_valid
 from talent_match.web.pipeline import ResumeInput, truncate
@@ -175,6 +175,36 @@ def create_app(
     @app.get("/api/demo/{demo_id}/csv")
     def demo_csv(demo_id: str):
         return csv_response(get_demo(demo_id)["csv"], f"talent-match-demo-{demo_id}.csv")
+
+    # ------------------------------------------------- Build Resume examples
+    @app.get("/api/examples")
+    def examples():
+        return example_index()
+
+    def get_example(example_id: str) -> dict:
+        example = load_examples().get(example_id)
+        if not example:
+            raise HTTPException(404, "Example not found.")
+        return example
+
+    @app.get("/api/examples/{example_id}")
+    def example(example_id: str):
+        return get_example(example_id)
+
+    @app.get("/api/examples/{example_id}/resume.pdf")
+    async def example_pdf(example_id: str, style: str = "modern"):
+        if style not in STYLES:
+            raise HTTPException(422, f"Style must be one of: {', '.join(STYLES)}.")
+        r = get_example(example_id)
+        data = await asyncio.to_thread(pdf_bytes, r["name"], r["resume"], r["contact"], style)
+        return download(data, "application/pdf", resume_filename(r["name"], ".pdf"))
+
+    @app.get("/api/examples/{example_id}/resume.docx")
+    def example_docx(example_id: str):
+        r = get_example(example_id)
+        return download(docx_bytes(r["name"], r["resume"], r["contact"]),
+                        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                        resume_filename(r["name"], ".docx"))
 
     # ------------------------------------------------------------ screenings
     @app.post("/api/screenings", status_code=202)

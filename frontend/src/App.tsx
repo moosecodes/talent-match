@@ -5,6 +5,7 @@ import ScreenPage from "./pages/ScreenPage";
 import ScreeningPage from "./pages/ScreeningPage";
 import BuildPage from "./pages/BuildPage";
 import BuildResultPage from "./pages/BuildResultPage";
+import ExamplePage from "./pages/ExamplePage";
 import NotFound from "./pages/NotFound";
 
 export default function App() {
@@ -37,6 +38,7 @@ export default function App() {
             <Route path="/screenings/:jobId" element={<ScreeningPage />} />
             <Route path="/build" element={<BuildPage />} />
             <Route path="/builds/:buildId" element={<BuildResultPage />} />
+            <Route path="/build/examples/:exampleId" element={<ExamplePage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </div>
