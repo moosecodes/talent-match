@@ -184,9 +184,9 @@ label { font-weight: 600; font-size: 0.95rem; }
 .list-plain { margin: 0; padding-left: 1.1em; }
 .list-plain li { margin-bottom: 4px; }
 
-/* 12-column grid: each pick spans the full width (12 columns) */
+/* 12-column grid: each pick spans 4 columns (desktop), 6 (tablet) or 12 (phone) */
 .picks-grid { display: grid; gap: 16px; grid-template-columns: repeat(12, minmax(0, 1fr)); }
-.picks-grid > .pick { grid-column: span 12; }
+.picks-grid > .pick { grid-column: span 4; }
 .pick { display: flex; flex-direction: column; gap: 10px; }
 .pick-label { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-3); }
 .pick.top { border-color: color-mix(in srgb, var(--good) 45%, var(--border)); }
@@ -320,6 +320,7 @@ textarea { resize: vertical; min-height: 96px; line-height: 1.5; }
   .hero { grid-template-columns: 1fr; gap: 24px; }
   .req-grid { grid-template-columns: 1fr; }
   .detail-grid { grid-template-columns: 1fr; }
+  .picks-grid > .pick { grid-column: span 6; }
   .create-grid, .admin-detail { grid-template-columns: 1fr; }
   .build-grid { grid-template-columns: 1fr; }
 }
@@ -331,6 +332,7 @@ textarea { resize: vertical; min-height: 96px; line-height: 1.5; }
   .score { min-width: 0; }
   .score-bar { display: none; }
   main { padding-top: 20px; }
+  .picks-grid > .pick { grid-column: span 12; }
   .score-compare { grid-template-columns: 1fr; }
   .score-delta { text-align: left; }
   .resume-doc { padding: 24px 18px; }
