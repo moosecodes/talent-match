@@ -6,6 +6,23 @@ Talent Match ranks resumes against a job description. It uses a large language m
 
 It started as a graded project for the **Johns Hopkins University Applied Generative AI** certification: a single Python script. It's now a web app, and the original screening logic is unchanged inside it. The graded version is preserved at tag [`v0.0.1`](../../tree/v0.0.1).
 
+| Screening demo: 200 candidates ranked against a real job description | Build Resume: an honest, tailored resume with before/after scores |
+|---|---|
+| ![Demo screening results](docs/images/web_demo.png) | ![Build Resume example](docs/images/web_build_resume.png) |
+
+### How well does the scoring work?
+
+Measured, not assumed: [`scripts/evaluate_scoring.py`](scripts/evaluate_scoring.py) scores the same resumes against the same requirements with several models. Results for the production model, `gpt-4o-mini` ([full report and model comparison](docs/EVALUATION.md)):
+
+| Check | Result |
+|---|---|
+| Same resume scored 3 times: identical score | 87% of pairs (recommendation changed in 7%) |
+| Juniors (≤ 2 years) recommended for a "3+ years" role | 0 of 19 |
+| Candidates outside the US recommended for a US-based role | 0 of 14 |
+| Agrees with hand labels on clear-cut fits and non-fits | 20 of 21 |
+
+The comparison also kept the production model where it is: `gpt-5.4-mini` separates fits from non-fits more sharply but rejected two clear fits, and `gpt-4.1-mini` recommended a junior for the 3+ years role.
+
 ---
 
 ## What it does
@@ -140,6 +157,8 @@ The sample job descriptions and resumes from the course aren't included in the r
 |---|---|
 | `scripts/generate_resumes.py` | Writes the 200 resumes in `sample_data/` from the specs in it and `scripts/resume_specs.py` (`--render` re-lays them out without API calls) |
 | `scripts/build_demo.py` | Screens all 200 resumes against each job and saves the results the demo shows |
+| `scripts/build_examples.py` | Runs Build Resume on three sample candidates for the public examples |
+| `scripts/evaluate_scoring.py` | Measures scoring consistency, hard requirements and label agreement across models |
 | `scripts/replace_placeholder_names.py` | Gives the course's template resumes dummy names in place of "First Last" (not used by the demo) |
 
 ### 3b. Run the web app
@@ -163,15 +182,13 @@ The tests use a fake model, so they need no API key or network.
 
 ---
 
-## Sample output
+## Command-line output
 
-**Console**
+The original assignment's console output and CSV, still produced by `python candidate_screener.py`:
 
 ![Terminal Output](docs/images/terminal_output.png)
 
 ![Terminal Output](docs/images/terminal_output_2.png)
-
-**CSV**
 
 ![CSV Output](docs/images/csv_output.png)
 
@@ -213,6 +230,8 @@ Interactive docs: `/api/docs`.
 - **Prompt injection**: a resume could contain text aimed at the model. Outputs are schema-validated, but scores could still be influenced.
 - English-language resumes only. Scanned (image-only) PDFs have no extractable text and are rejected.
 - Screening and build results live in memory, so they reset when the server restarts.
+- **About the demo data**: the 200 demo resumes are synthetic. An LLM wrote them from the specs in `scripts/generate_resumes.py` (some deliberately strong or weak fits for the demo jobs), and another LLM scored them. That shows the system working end to end, but it doesn't prove accuracy on real candidates; the evaluation's labels are also the author's own.
+- **Hiring law**: automated resume screening is regulated in places. New York City's Local Law 144 requires bias audits and candidate notice for automated employment decision tools, and the EU AI Act treats AI used in hiring as high-risk. This project is a demonstration, not a compliant hiring tool.
 - Build Resume's PDFs use the standard PDF fonts, which cover English and Western European characters; other scripts (for example Chinese) don't render. The Word download doesn't have this limit.
 
 ---
@@ -223,6 +242,8 @@ Interactive docs: `/api/docs`.
 - [x] CLI options
 - [x] Unit tests
 - [x] Web interface
+- [x] Build Resume: honest resume tailoring with fact checks
+- [x] Scoring evaluation and model comparison
 - [ ] Cost tracking per screening run
 - [ ] Optional name redaction before evaluation
 - [ ] Highlight the resume passages that support each match
@@ -232,6 +253,7 @@ Interactive docs: `/api/docs`.
 
 ## Docs
 
+- [Scoring evaluation](docs/EVALUATION.md)
 - [Usage examples](docs/EXAMPLES.md)
 - [Deployment](docs/DEPLOYMENT.md)
 - [Contributing](docs/CONTRIBUTING.md)
