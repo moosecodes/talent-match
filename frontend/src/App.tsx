@@ -1,4 +1,5 @@
-import { NavLink, Link, Route, Routes } from "react-router";
+import { NavLink, Link, Route, Routes, useLocation, useNavigate } from "react-router";
+import { useAuth } from "./auth";
 import Home from "./pages/Home";
 import DemoPage from "./pages/DemoPage";
 import ScreenPage from "./pages/ScreenPage";
@@ -7,9 +8,18 @@ import BuildPage from "./pages/BuildPage";
 import BuildResultPage from "./pages/BuildResultPage";
 import ExamplePage from "./pages/ExamplePage";
 import AdminPage from "./pages/AdminPage";
+import LoginPage from "./pages/LoginPage";
 import NotFound from "./pages/NotFound";
 
 export default function App() {
+  const auth = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const logOut = () => {
+    auth.logout();
+    if (location.pathname === "/admin") navigate("/");
+  };
+
   return (
     <>
       <header className="site-header">
@@ -25,6 +35,16 @@ export default function App() {
             <NavLink to="/demo">Demo</NavLink>
             <NavLink to="/screen">Screen resumes</NavLink>
             <NavLink to="/build">Build Resume</NavLink>
+            {auth.admin && <NavLink to="/admin">Admin</NavLink>}
+            {auth.status === "in" ? (
+              <button type="button" className="nav-button" onClick={logOut}>
+                Log out
+              </button>
+            ) : (
+              <NavLink to={location.pathname === "/" || location.pathname === "/login" ? "/login" : `/login?next=${encodeURIComponent(location.pathname)}`}>
+                Log in
+              </NavLink>
+            )}
           </nav>
         </div>
       </header>
@@ -41,6 +61,7 @@ export default function App() {
             <Route path="/builds/:buildId" element={<BuildResultPage />} />
             <Route path="/build/examples/:exampleId" element={<ExamplePage />} />
             <Route path="/admin" element={<AdminPage />} />
+            <Route path="/login" element={<LoginPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </div>

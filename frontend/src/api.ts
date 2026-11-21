@@ -287,26 +287,31 @@ export const api = {
   exampleDocxUrl: (id: string) => `/api/examples/${encodeURIComponent(id)}/resume.docx`,
 };
 
-// Per-tab convenience only: the code is re-checked by the server on every request
+// The logged-in access code, kept in this browser until "Log out". The
+// server re-checks it on every request; storing it only saves retyping.
 const CODE_KEY = "talent-match:access-code";
 export const savedCode = {
   get: (): string => {
     try {
-      return sessionStorage.getItem(CODE_KEY) ?? "";
+      // sessionStorage: codes remembered by versions before log in/log out
+      return localStorage.getItem(CODE_KEY) ?? sessionStorage.getItem(CODE_KEY) ?? "";
     } catch {
       return "";
     }
   },
   set: (code: string) => {
     try {
-      sessionStorage.setItem(CODE_KEY, code);
+      localStorage.setItem(CODE_KEY, code);
+      sessionStorage.removeItem(CODE_KEY);
     } catch {
       /* storage unavailable */
     }
   },
   clear: () => {
     try {
+      localStorage.removeItem(CODE_KEY);
       sessionStorage.removeItem(CODE_KEY);
+      sessionStorage.removeItem("talent-match:admin-code"); // older admin page
     } catch {
       /* storage unavailable */
     }

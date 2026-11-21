@@ -1,93 +1,38 @@
 import { Fragment, useCallback, useEffect, useState } from "react";
-import { api, savedCode, type RecruiterCode, type RecruiterCodeDetail } from "../api";
-
-const ADMIN_KEY = "talent-match:admin-code";
-const store = {
-  get: () => {
-    try {
-      return sessionStorage.getItem(ADMIN_KEY) ?? "";
-    } catch {
-      return "";
-    }
-  },
-  set: (v: string) => {
-    try {
-      sessionStorage.setItem(ADMIN_KEY, v);
-    } catch {
-      /* storage unavailable */
-    }
-  },
-  clear: () => {
-    try {
-      sessionStorage.removeItem(ADMIN_KEY);
-    } catch {
-      /* storage unavailable */
-    }
-  },
-};
+import { Link } from "react-router";
+import { api, type RecruiterCode, type RecruiterCodeDetail } from "../api";
+import { useAuth } from "../auth";
+import LoginForm from "../components/LoginForm";
 
 export default function AdminPage() {
-  const [code, setCode] = useState(store.get());
-  const [admin, setAdmin] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [checking, setChecking] = useState(false);
+  const auth = useAuth();
 
-  // silent: an automatic attempt with a remembered code; don't show its error
-  const unlock = useCallback(async (candidate: string, silent = false) => {
-    setChecking(true);
-    setError(null);
-    try {
-      await api.admin.check(candidate.trim());
-      store.set(candidate.trim());
-      setAdmin(candidate.trim());
-    } catch (e) {
-      store.clear();
-      if (!silent) setError((e as Error).message);
-    } finally {
-      setChecking(false);
-    }
-  }, []);
-
-  // Try a remembered admin code, or the access code entered elsewhere on the
-  // site in this tab (it may be the admin's)
-  useEffect(() => {
-    const remembered = store.get() || savedCode.get();
-    if (remembered) unlock(remembered, true);
-  }, [unlock]);
-
-  if (admin) return <CodeManager admin={admin} onSignOut={() => (store.clear(), setAdmin(null), setCode(""))} />;
-
-  return (
-    <form
-      className="card stack"
-      style={{ maxWidth: 520 }}
-      onSubmit={(e) => {
-        e.preventDefault();
-        unlock(code);
-      }}
-    >
-      <div>
+  if (auth.status === "checking") return null;
+  if (auth.status !== "in") {
+    return (
+      <LoginForm
+        eyebrow="Admin"
+        title="Recruiter codes"
+        intro="Log in with the admin access code to create and track recruiter codes."
+      />
+    );
+  }
+  if (!auth.admin) {
+    return (
+      <div className="card" style={{ maxWidth: 560 }}>
         <div className="eyebrow">Admin</div>
-        <h1 style={{ fontSize: "1.6rem" }}>Recruiter codes</h1>
-        <p className="muted" style={{ margin: 0 }}>
-          Enter the admin access code to create and track recruiter codes.
-        </p>
+        <h1 style={{ fontSize: "1.6rem" }}>Admin only</h1>
+        <p className="muted">You're logged in with a code that can use the app but not manage codes.</p>
+        <Link to="/" className="btn btn-primary">
+          Back to the app
+        </Link>
       </div>
-      <div className="stack" style={{ gap: 6 }}>
-        <label htmlFor="admin-code">Admin code</label>
-        <input id="admin-code" type="password" autoComplete="off" value={code} onChange={(e) => setCode(e.target.value)} required />
-      </div>
-      {error && <div className="alert alert-error">{error}</div>}
-      <div>
-        <button className="btn btn-primary" disabled={checking || !code.trim()}>
-          {checking ? "Checking…" : "Open"}
-        </button>
-      </div>
-    </form>
-  );
+    );
+  }
+  return <CodeManager admin={auth.code} />;
 }
 
-function CodeManager({ admin, onSignOut }: { admin: string; onSignOut: () => void }) {
+function CodeManager({ admin }: { admin: string }) {
   const [codes, setCodes] = useState<RecruiterCode[] | null>(null);
   const [persistent, setPersistent] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -141,9 +86,6 @@ function CodeManager({ admin, onSignOut }: { admin: string; onSignOut: () => voi
         <div className="row">
           <button type="button" className="btn btn-secondary" onClick={refresh}>
             Refresh
-          </button>
-          <button type="button" className="btn btn-ghost" onClick={onSignOut}>
-            Sign out
           </button>
         </div>
       </div>
