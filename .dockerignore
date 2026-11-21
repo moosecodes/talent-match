@@ -21,4 +21,6 @@ tests
 scripts
 *.csv
 **/.DS_Store
-sample_data
+# Only the demo's PDF copies go into the image (for Download PDF)
+sample_data/resumes
+sample_data/generated_resumes.json

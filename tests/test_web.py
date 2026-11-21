@@ -5,6 +5,7 @@ from __future__ import annotations
 import io
 import json
 import time
+from urllib.parse import unquote
 from pathlib import Path
 
 import pytest
@@ -328,6 +329,18 @@ def test_demo_endpoints(tmp_path, monkeypatch):
             }
             assert c.get("/api/demo/x/resumes/Ann%20Lee%20(1).pdf").json()["text"] == "Ann Lee\nEngineer"
             assert c.get("/api/demo/x/resumes/other.pdf").status_code == 404
+
+            pdfs = tmp_path / "pdf"
+            pdfs.mkdir()
+            (pdfs / "Ann Lee (1).pdf").write_bytes(b"%PDF-1.4 test")
+            monkeypatch.setattr(demo, "DEMO_PDF_DIR", pdfs)
+            r = c.get("/api/demo/x/resumes/Ann%20Lee%20(1).pdf/pdf")
+            assert r.status_code == 200 and r.content == b"%PDF-1.4 test"
+            assert r.headers["content-type"] == "application/pdf"
+            disposition = unquote(r.headers["content-disposition"])
+            assert disposition.startswith("attachment;") and "Ann Lee (1).pdf" in disposition
+            assert c.get("/api/demo/x/resumes/other.pdf/pdf").status_code == 404
+            assert c.get("/api/demo/x/resumes/..%2F..%2Fapp.py/pdf").status_code == 404
             assert c.get("/api/demo/missing/job").status_code == 404
     finally:
         demo.load_demos.cache_clear()

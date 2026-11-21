@@ -10,9 +10,10 @@ interface Props {
   meta?: React.ReactNode;
   onViewJob?: () => void;
   onViewResume?: (candidate: CandidateResult) => void;
+  resumePdfUrl?: (candidate: CandidateResult) => string;
 }
 
-export default function Results({ result, jobFile, csvUrl, meta, onViewJob, onViewResume }: Props) {
+export default function Results({ result, jobFile, csvUrl, meta, onViewJob, onViewResume, resumePdfUrl }: Props) {
   const { stats } = result;
   return (
     <div className="stack" style={{ gap: 32 }}>
@@ -31,7 +32,7 @@ export default function Results({ result, jobFile, csvUrl, meta, onViewJob, onVi
               <h2>Top candidates</h2>
             </div>
           </div>
-          <TopPicks results={result.results} onViewResume={onViewResume} />
+          <TopPicks results={result.results} onViewResume={onViewResume} resumePdfUrl={resumePdfUrl} />
         </section>
       )}
 
@@ -52,7 +53,7 @@ export default function Results({ result, jobFile, csvUrl, meta, onViewJob, onVi
             )}
           </div>
         </div>
-        <CandidateTable results={result.results} onViewResume={onViewResume} />
+        <CandidateTable results={result.results} onViewResume={onViewResume} resumePdfUrl={resumePdfUrl} />
       </section>
 
       {result.errors.length > 0 && (

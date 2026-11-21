@@ -24,6 +24,7 @@ Candidate_Resumes/
 *.pdf
 # ...except the fictional resumes we generated (course files stay out)
 !sample_data/resumes/*.pdf
+!sample_data/pdf/*.pdf
 # Front-end build output (built into the Docker image)
 frontend/node_modules/
 talent_match/web/static/

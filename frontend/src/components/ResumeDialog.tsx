@@ -28,6 +28,9 @@ export default function ResumeDialog({
             Fit score <strong>{candidate.overall_fit_score}</strong>
           </span>
           <RecommendationBadge value={candidate.recommendation} />
+          <a className="btn btn-primary btn-sm" href={api.demoResumePdfUrl(demoId, candidate.resume_file)} download>
+            Download PDF
+          </a>
         </>
       }
     >

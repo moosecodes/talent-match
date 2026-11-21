@@ -7,7 +7,9 @@ from functools import lru_cache
 from pathlib import Path
 
 DEMO_DIR = Path(__file__).parent / "demo_data"
-EXAMPLES_DIR = DEMO_DIR / "builds"  # Build Resume examples (scripts/build_examples.py)
+EXAMPLES_DIR = DEMO_DIR / "builds"
+# A PDF of every demo resume (scripts/generate_resumes.py --pdf-copies)
+DEMO_PDF_DIR = Path(__file__).resolve().parents[2] / "sample_data" / "pdf"  # Build Resume examples (scripts/build_examples.py)
 
 
 @lru_cache

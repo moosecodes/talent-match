@@ -9,6 +9,7 @@ Contact details are added here, not by the model: example.com emails and
     python scripts/generate_resumes.py           # generate missing content, then render
     python scripts/generate_resumes.py --render  # re-render from saved content (no API calls)
     python scripts/generate_resumes.py --force   # regenerate all content
+    python scripts/generate_resumes.py --pdf-copies  # only sample_data/pdf/ (no API calls)
 
 Content is saved to sample_data/generated_resumes.json and the files to
 sample_data/resumes/. Needs OPENAI_API_KEY (or HF settings) in .env.
@@ -41,6 +42,7 @@ from resume_specs import more_people  # noqa: E402
 DATA_DIR = ROOT / "sample_data"
 CONTENT_FILE = DATA_DIR / "generated_resumes.json"
 OUT_DIR = DATA_DIR / "resumes"
+PDF_DIR = DATA_DIR / "pdf"  # a PDF of every resume, for "Download PDF" in the demo
 GENERATION_MODEL = "gpt-4o"
 
 # (name, level, role, years of experience, location, traits for the writer)
@@ -376,11 +378,31 @@ def render(contents: dict) -> None:
         else:
             (OUT_DIR / resume_filename(name, ".pdf")).write_bytes(pdf_bytes(name, c, info, styles[i % 3]))
     print(f"Rendered {len(PEOPLE)} resumes to {OUT_DIR.relative_to(ROOT)}/")
+    write_pdf_copies(contents)
+
+
+def write_pdf_copies(contents: dict) -> None:
+    """sample_data/pdf/<name>.pdf for every resume: the original PDF, or the
+    Word resume's content in the same PDF layouts."""
+    PDF_DIR.mkdir(parents=True, exist_ok=True)
+    for old in PDF_DIR.glob("*.pdf"):
+        old.unlink()
+    styles = list(STYLES)
+    for i, (name, _level, _role, _years, location, _traits) in enumerate(PEOPLE):
+        target = PDF_DIR / resume_filename(name, ".pdf")
+        original = OUT_DIR / resume_filename(name, ".pdf")
+        if original.exists():
+            target.write_bytes(original.read_bytes())
+        else:
+            target.write_bytes(pdf_bytes(name, contents[name], contact(i, name, location), styles[i % 3]))
+    print(f"Wrote {len(PEOPLE)} PDFs to {PDF_DIR.relative_to(ROOT)}/")
 
 
 if __name__ == "__main__":
     args = set(sys.argv[1:])
-    if "--render" in args:
+    if "--pdf-copies" in args:
+        write_pdf_copies(json.loads(CONTENT_FILE.read_text()))
+    elif "--render" in args:
         render(json.loads(CONTENT_FILE.read_text()))
     else:
         render(generate(force="--force" in args))

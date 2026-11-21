@@ -23,6 +23,7 @@ from talent_match.config import Settings, build_llm, get_settings
 from talent_match.core.screener import CandidateScreener
 from talent_match.web import uploads
 from talent_match.web.codes import CodeError, CodeStore
+from talent_match.web import demo as demo_files
 from talent_match.web.demo import demo_index, example_index, load_demos, load_examples
 from talent_match.web.jobs import JobStore
 from talent_match.web.limits import DailyCounter, SlidingWindow, code_is_valid
@@ -259,6 +260,18 @@ def create_app(
         if text is None:
             raise HTTPException(404, "Resume not found.")
         return {"resume_file": resume_file, "text": text}
+
+    @app.get("/api/demo/{demo_id}/resumes/{resume_file}/pdf")
+    def demo_resume_pdf(demo_id: str, resume_file: str):
+        # Only resumes that belong to this demo, looked up by name: no paths
+        if resume_file not in get_demo(demo_id).get("resume_texts", {}):
+            raise HTTPException(404, "Resume not found.")
+        pdf_name = Path(resume_file).stem + ".pdf"
+        path = demo_files.DEMO_PDF_DIR / pdf_name
+        if not path.is_file():
+            raise HTTPException(404, "No PDF for this resume.")
+        return FileResponse(path, media_type="application/pdf", filename=pdf_name,
+                            headers={"Cache-Control": "public, max-age=86400"})
 
     @app.get("/api/demo/{demo_id}/csv")
     def demo_csv(demo_id: str):

@@ -21,6 +21,7 @@ COPY requirements.txt .
 RUN pip install -r requirements.txt
 
 COPY talent_match/ talent_match/
+COPY sample_data/pdf/ sample_data/pdf/
 COPY --from=web /build/talent_match/web/static talent_match/web/static
 
 USER app

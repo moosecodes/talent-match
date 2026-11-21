@@ -223,6 +223,8 @@ export const api = {
   demoCsvUrl: (id: string) => `/api/demo/${encodeURIComponent(id)}/csv`,
   demoJob: (id: string) =>
     request<{ id: string; title: string; job_file: string; text: string }>(`/api/demo/${encodeURIComponent(id)}/job`),
+  demoResumePdfUrl: (id: string, resumeFile: string) =>
+    `/api/demo/${encodeURIComponent(id)}/resumes/${encodeURIComponent(resumeFile)}/pdf`,
   demoResume: (id: string, resumeFile: string) =>
     request<{ resume_file: string; text: string }>(
       `/api/demo/${encodeURIComponent(id)}/resumes/${encodeURIComponent(resumeFile)}`,

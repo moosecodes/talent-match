@@ -10,9 +10,11 @@ export const TOP_PICKS = 3;
 export default function TopPicks({
   results,
   onViewResume,
+  resumePdfUrl,
 }: {
   results: CandidateResult[];
   onViewResume?: (candidate: CandidateResult) => void;
+  resumePdfUrl?: (candidate: CandidateResult) => string;
 }) {
   const picks = results.slice(0, TOP_PICKS);
   if (!picks.length) return null;
@@ -25,14 +27,16 @@ export default function TopPicks({
             <div style={{ minWidth: 0 }}>
               <div className="pick-name">{displayName(c.candidate_name)}</div>
               {onViewResume ? (
-                <button
-                  type="button"
-                  className="btn btn-secondary btn-sm pick-action"
-                  title={c.resume_file}
-                  onClick={() => onViewResume(c)}
-                >
-                  View resume
-                </button>
+                <div className="row pick-action" style={{ gap: 8 }}>
+                  <button type="button" className="btn btn-secondary btn-sm" title={c.resume_file} onClick={() => onViewResume(c)}>
+                    View Resume
+                  </button>
+                  {resumePdfUrl && (
+                    <a className="btn btn-secondary btn-sm" href={resumePdfUrl(c)} download>
+                      Download PDF
+                    </a>
+                  )}
+                </div>
               ) : (
                 <div className="file">{c.resume_file}</div>
               )}

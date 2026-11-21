@@ -80,6 +80,7 @@ export default function DemoPage() {
           meta={<span className="small muted">Model: {demo.model}</span>}
           onViewJob={() => setJobView(demo.id)}
           onViewResume={setResume}
+          resumePdfUrl={(c) => api.demoResumePdfUrl(demo.id, c.resume_file)}
         />
       )}
 
