@@ -29,3 +29,5 @@ frontend/node_modules/
 talent_match/web/static/
 .pytest_cache/
 frontend/*.tsbuildinfo
+# Local recruiter-code database (DATA_DIR)
+/data/

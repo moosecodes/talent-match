@@ -81,6 +81,9 @@ export default function AccessGate({ feature, children, locked }: Props) {
               you don't have one, the <Link to="/demo">demo</Link> shows real
               results for sample data.
             </p>
+            <p className="small muted" style={{ margin: "8px 0 0" }}>
+              Codes are personal. Each use is recorded with the time and IP address.
+            </p>
           </div>
           <div className="stack" style={{ gap: 6 }}>
             <label htmlFor="code">Access code</label>

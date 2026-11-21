@@ -38,6 +38,10 @@ The comparison also kept the production model where it is: `gpt-5.4-mini` separa
 - Sortable, searchable results with per-candidate detail and CSV download.
 - **Build Resume** (with an access code): give it a job description (link, file or pasted text) plus your resume and any other documents about your experience, and it writes the strongest honest resume for that job. You get a before/after fit score from the same evaluator, PDF (three styles) and Word downloads, what changed, and the job's requirements your documents don't show.
 
+### Recruiter access codes
+
+The admin (the code in `ACCESS_CODES`) creates personal codes at `/admin`, each with a note such as "Jane Doe, Acme". A code unlocks live screening and Build Resume but not the admin page, and can be disabled or deleted at any time. Each code has an invite link (`/?code=…`) that records the visit even if the recruiter only looks at the free demo. The admin page shows visits, screenings, builds, last use and IP addresses per code; repeat visits from the same IP within 30 minutes count once. Codes and their log are stored in SQLite under `DATA_DIR`, and the site tells visitors that code use is recorded.
+
 ### Build Resume only uses your facts
 
 The writer may choose, order and reword what's in your documents, but not add to it. Code then checks its output against the sources: roles at employers, schools and certifications that aren't in your documents are removed, and numbers that don't appear in them are flagged for you to check. Requirements you don't meet are listed as gaps to fill in only if they're true.
@@ -97,7 +101,8 @@ talent_match/
     ├── pipeline.py    #   One screening run (shared by live runs and the demo build)
     ├── jobs.py        #   Background jobs with progress events
     ├── uploads.py     #   File validation and text extraction
-    ├── limits.py      #   Access codes and rate limits
+    ├── limits.py      #   Admin code check and rate limits
+    ├── codes.py       #   Recruiter codes and their usage log (SQLite)
     └── demo_data/     #   Pre-computed demo results
 frontend/              # React + TypeScript (Vite)
 src/candidate_screener.py   # Original entry point, still works
@@ -201,7 +206,10 @@ The original assignment's console output and CSV, still produced by `python cand
 | `GET` | `/api/health` | Health check |
 | `GET` | `/api/config` | Limits, model, whether live screening is on |
 | `GET` | `/api/demo`, `/api/demo/{id}`, `/api/demo/{id}/csv` | Pre-computed demo results |
-| `POST` | `/api/access` | Check an access code |
+| `POST` | `/api/access` | Check an access code (records a visit for recruiter codes) |
+| `POST` | `/api/admin/check` | Check an admin code |
+| `GET`, `POST` | `/api/admin/codes` | List or create recruiter codes (admin code in `X-Access-Code`) |
+| `GET`, `PATCH`, `DELETE` | `/api/admin/codes/{id}` | Usage detail; rename or disable; delete |
 | `POST` | `/api/screenings` | Start a screening (multipart: `job_description`, `resumes[]`; header `X-Access-Code`) |
 | `GET` | `/api/screenings/{id}` | Status and results |
 | `GET` | `/api/screenings/{id}/events` | Live progress (Server-Sent Events) |
@@ -216,6 +224,7 @@ Interactive docs: `/api/docs`.
 
 ## Security, privacy and cost
 
+- Recruiter codes log the time, event, IP address and browser of each use, and the site says so wherever codes are entered. Delete a code to delete its history.
 - Live screening and Build Resume need an access code, because each run calls a paid model API. They share the hourly and daily limits.
 - Job links are fetched by the server, so only public http(s) addresses on standard ports are allowed, checked again on every redirect, with time and size limits. Pages that need a login or JavaScript (LinkedIn, Indeed) won't load; paste the text instead.
 - Limits per run: 25 resumes, 5 MB per file, long resumes truncated. Limits per IP: 5 screenings an hour and 10 wrong codes per 15 minutes. The server also has a daily budget. All of these are configurable.

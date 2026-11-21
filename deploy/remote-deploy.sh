@@ -29,6 +29,8 @@ log() { printf '\n==> %s\n' "$*"; }
 log "Preparing $BASE"
 install -d -o "$OWNER" -g "$OWNER" "$BASE" "$BASE/releases"
 install -d -m 700 -o root -g root "$BASE/shared"
+# Recruiter-code database, written by the container's user (uid 10001)
+install -d -m 700 -o 10001 -g 10001 "$BASE/shared/data"
 ENV_FILE="$BASE/shared/talent.env"
 if [ -f "$UPLOADS/talent.env" ]; then
   install -m 600 -o root -g root "$UPLOADS/talent.env" "$ENV_FILE"

@@ -6,6 +6,7 @@ import ScreeningPage from "./pages/ScreeningPage";
 import BuildPage from "./pages/BuildPage";
 import BuildResultPage from "./pages/BuildResultPage";
 import ExamplePage from "./pages/ExamplePage";
+import AdminPage from "./pages/AdminPage";
 import NotFound from "./pages/NotFound";
 
 export default function App() {
@@ -39,6 +40,7 @@ export default function App() {
             <Route path="/build" element={<BuildPage />} />
             <Route path="/builds/:buildId" element={<BuildResultPage />} />
             <Route path="/build/examples/:exampleId" element={<ExamplePage />} />
+            <Route path="/admin" element={<AdminPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </div>
@@ -50,6 +52,7 @@ export default function App() {
             Built by Moosecodes · Started as a Johns Hopkins University Applied Generative AI project
           </span>
           <span>AI scores support human review. They are not hiring decisions.</span>
+          <span>Access codes are personal: each use is recorded with the time and IP address.</span>
         </div>
       </footer>
     </>

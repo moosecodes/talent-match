@@ -7,6 +7,7 @@ import json
 import logging
 import os
 from contextlib import asynccontextmanager
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
 
@@ -21,6 +22,7 @@ from talent_match.builder.render import STYLES, docx_bytes, pdf_bytes, resume_fi
 from talent_match.config import Settings, build_llm, get_settings
 from talent_match.core.screener import CandidateScreener
 from talent_match.web import uploads
+from talent_match.web.codes import CodeError, CodeStore
 from talent_match.web.demo import demo_index, example_index, load_demos, load_examples
 from talent_match.web.jobs import JobStore
 from talent_match.web.limits import DailyCounter, SlidingWindow, code_is_valid
@@ -46,11 +48,28 @@ class AccessRequest(BaseModel):
     code: str
 
 
+class NewCode(BaseModel):
+    note: str
+    code: str | None = None
+
+
+class CodeUpdate(BaseModel):
+    note: str | None = None
+    active: bool | None = None
+
+
+@dataclass
+class Access:
+    admin: bool
+    code_id: int | None = None  # recruiter code id; None for admin codes
+
+
 def create_app(
     settings: Settings | None = None,
     screener_factory: Callable[[], CandidateScreener] | None = None,
     static_dir: Path | None = None,
     builder_factory: Callable[[], ResumeBuilder] | None = None,
+    code_store: CodeStore | None = None,
 ) -> FastAPI:
     settings = settings or get_settings()
     static_dir = Path(os.environ.get("TALENT_STATIC_DIR", static_dir or DEFAULT_STATIC))
@@ -65,7 +84,14 @@ def create_app(
             return ResumeBuilder(screener=screener_factory(), writer=CandidateScreener(llm=writer),
                                  writer_model=settings.builder_model_name)
 
+    # Admin codes come from ACCESS_CODES; recruiter codes from the database.
     live_enabled = bool(settings.access_code_list)
+    if code_store is None:
+        db = Path(settings.data_dir) / "talent-match.db" if settings.data_dir else None
+        code_store = CodeStore(db)
+        if not db:
+            log.warning("DATA_DIR isn't set: recruiter codes are kept in memory and lost on restart.")
+    codes = code_store
     max_bytes = int(settings.max_file_mb * 1024 * 1024)
 
     @asynccontextmanager
@@ -105,16 +131,28 @@ def create_app(
     def client_ip(request: Request) -> str:
         return request.client.host if request.client else "unknown"
 
-    def require_code(request: Request, code: str | None) -> None:
+    def require_code(request: Request, code: str | None) -> Access:
         ip = client_ip(request)
         if not live_enabled:
             raise HTTPException(503, "Live screening is turned off. Try the demo instead.")
         if not bad_codes.allowed(ip):
             raise HTTPException(429, "Too many wrong access codes. Try again in 15 minutes.",
                                 headers={"Retry-After": str(bad_codes.retry_after(ip))})
-        if not code_is_valid(code, settings.access_code_list):
+        if code_is_valid(code, settings.access_code_list):
+            return Access(admin=True)
+        code_id = codes.find_active(code)
+        if code_id is None:
             bad_codes.hit(ip)
             raise HTTPException(401, "That access code isn't valid.")
+        return Access(admin=False, code_id=code_id)
+
+    def require_admin(request: Request, code: str | None) -> None:
+        if not require_code(request, code).admin:
+            raise HTTPException(403, "Only the admin code can do that.")
+
+    def log_use(request: Request, access: Access, event: str) -> None:
+        if access.code_id is not None:
+            codes.record(access.code_id, event, client_ip(request), request.headers.get("user-agent"))
 
     # ------------------------------------------------------------------ meta
     @app.get("/api/health")
@@ -139,8 +177,58 @@ def create_app(
 
     @app.post("/api/access")
     def check_access(body: AccessRequest, request: Request):
-        require_code(request, body.code)
-        return {"ok": True}
+        access = require_code(request, body.code)
+        log_use(request, access, "visit")
+        return {"ok": True, "admin": access.admin}
+
+    # ----------------------------------------------------------------- admin
+    @app.post("/api/admin/check")
+    def admin_check(request: Request, x_access_code: str | None = Header(None)):
+        require_admin(request, x_access_code)
+        return {"ok": True, "persistent": codes.persistent}
+
+    @app.get("/api/admin/codes")
+    def admin_codes(request: Request, x_access_code: str | None = Header(None)):
+        require_admin(request, x_access_code)
+        return {"codes": codes.list(), "persistent": codes.persistent}
+
+    @app.post("/api/admin/codes", status_code=201)
+    def admin_create_code(body: NewCode, request: Request, x_access_code: str | None = Header(None)):
+        require_admin(request, x_access_code)
+        try:
+            created = codes.create(body.note, body.code, reserved=settings.access_code_list)
+        except CodeError as e:
+            raise HTTPException(422, str(e)) from e
+        log.info("recruiter code %s created", created["id"])
+        return created
+
+    def admin_code_or_404(code_id: int) -> dict:
+        found = codes.get(code_id)
+        if not found:
+            raise HTTPException(404, "Code not found.")
+        return found
+
+    @app.get("/api/admin/codes/{code_id}")
+    def admin_code(code_id: int, request: Request, x_access_code: str | None = Header(None)):
+        require_admin(request, x_access_code)
+        return admin_code_or_404(code_id)
+
+    @app.patch("/api/admin/codes/{code_id}")
+    def admin_update_code(code_id: int, body: CodeUpdate, request: Request,
+                          x_access_code: str | None = Header(None)):
+        require_admin(request, x_access_code)
+        admin_code_or_404(code_id)
+        try:
+            return codes.update(code_id, note=body.note, active=body.active)
+        except CodeError as e:
+            raise HTTPException(422, str(e)) from e
+
+    @app.delete("/api/admin/codes/{code_id}", status_code=204)
+    def admin_delete_code(code_id: int, request: Request, x_access_code: str | None = Header(None)):
+        require_admin(request, x_access_code)
+        if not codes.delete(code_id):
+            raise HTTPException(404, "Code not found.")
+        return Response(status_code=204)
 
     # ------------------------------------------------------------------ demo
     @app.get("/api/demo")
@@ -214,7 +302,7 @@ def create_app(
         resumes: list[UploadFile] = File(...),
         x_access_code: str | None = Header(None),
     ):
-        require_code(request, x_access_code)
+        access = require_code(request, x_access_code)
         ip = client_ip(request)
         if not per_ip.allowed(ip):
             raise HTTPException(429, "You've hit the hourly screening limit. Try again later.",
@@ -251,6 +339,7 @@ def create_app(
 
         job = request.app.state.jobs.start(job_name, job_text, parsed)
         log.info("screening %s started: %d resumes", job.id, len(parsed))
+        log_use(request, access, "screening")
         return {"id": job.id, "status": job.status}
 
     def get_job(request: Request, job_id: str):
@@ -286,7 +375,7 @@ def create_app(
         notes: str | None = Form(None),
         x_access_code: str | None = Header(None),
     ):
-        require_code(request, x_access_code)
+        access = require_code(request, x_access_code)
         ip = client_ip(request)
         if not per_ip.allowed(ip):
             raise HTTPException(429, "You've hit the hourly limit. Try again later.",
@@ -358,6 +447,7 @@ def create_app(
             provider_error="The build failed because of a model provider error. Try again later.",
         )
         log.info("build %s started: %d documents", job.id, len(sources))
+        log_use(request, access, "build")
         return {"id": job.id, "status": job.status}
 
     def get_build(request: Request, build_id: str):

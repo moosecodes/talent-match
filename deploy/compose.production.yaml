@@ -16,6 +16,12 @@ services:
     # Same pattern as the RAG chatbot. Use 127.0.0.1 for a Caddy on the host.
     ports:
       - "${TALENT_BIND:-127.0.0.1}:${TALENT_PORT:-8100}:8000"
+    # Recruiter codes and their usage log (SQLite). The only writable,
+    # persistent path; owned by the container's user (uid 10001).
+    environment:
+      DATA_DIR: /data
+    volumes:
+      - ${TALENT_DATA_DIR:-/opt/talent-match/shared/data}:/data
     read_only: true
     tmpfs:
       - /tmp:size=256m

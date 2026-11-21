@@ -168,6 +168,28 @@ export interface Example extends BuildResult {
   notes: string | null;
 }
 
+// --- Admin: recruiter access codes (talent_match/web/codes.py) ---
+export interface RecruiterCode {
+  id: number;
+  code: string;
+  note: string;
+  created: number; // unix seconds
+  active: boolean;
+  visits: number;
+  screenings: number;
+  builds: number;
+  uses: number;
+  distinct_ips: number;
+  first_used: number | null;
+  last_used: number | null;
+  last_ip: string | null;
+}
+
+export interface RecruiterCodeDetail extends RecruiterCode {
+  ips: { ip: string | null; uses: number; first_seen: number; last_seen: number }[];
+  events: { at: number; event: "visit" | "screening" | "build"; ip: string | null; user_agent: string | null }[];
+}
+
 export class ApiError extends Error {
   constructor(public status: number, message: string) {
     super(message);
@@ -202,7 +224,7 @@ export const api = {
       `/api/demo/${encodeURIComponent(id)}/resumes/${encodeURIComponent(resumeFile)}`,
     ),
   checkCode: (code: string) =>
-    request<{ ok: boolean }>("/api/access", {
+    request<{ ok: boolean; admin: boolean }>("/api/access", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ code }),
@@ -235,6 +257,30 @@ export const api = {
   buildPdfUrl: (id: string, style: PdfStyle) => `/api/builds/${encodeURIComponent(id)}/resume.pdf?style=${style}`,
   buildDocxUrl: (id: string) => `/api/builds/${encodeURIComponent(id)}/resume.docx`,
   examples: () => request<ExampleSummary[]>("/api/examples"),
+  admin: {
+    check: (code: string) =>
+      request<{ ok: boolean; persistent: boolean }>("/api/admin/check", { method: "POST", headers: { "X-Access-Code": code } }),
+    list: (code: string) =>
+      request<{ codes: RecruiterCode[]; persistent: boolean }>("/api/admin/codes", { headers: { "X-Access-Code": code } }),
+    get: (code: string, id: number) =>
+      request<RecruiterCodeDetail>(`/api/admin/codes/${id}`, { headers: { "X-Access-Code": code } }),
+    create: (code: string, body: { note: string; code?: string }) =>
+      request<RecruiterCodeDetail>("/api/admin/codes", {
+        method: "POST",
+        headers: { "X-Access-Code": code, "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      }),
+    update: (code: string, id: number, body: { note?: string; active?: boolean }) =>
+      request<RecruiterCodeDetail>(`/api/admin/codes/${id}`, {
+        method: "PATCH",
+        headers: { "X-Access-Code": code, "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      }),
+    remove: async (code: string, id: number) => {
+      const res = await fetch(`/api/admin/codes/${id}`, { method: "DELETE", headers: { "X-Access-Code": code } });
+      if (!res.ok && res.status !== 404) throw new ApiError(res.status, `Delete failed (${res.status})`);
+    },
+  },
   example: (id: string) => request<Example>(`/api/examples/${encodeURIComponent(id)}`),
   examplePdfUrl: (id: string, style: PdfStyle) => `/api/examples/${encodeURIComponent(id)}/resume.pdf?style=${style}`,
   exampleDocxUrl: (id: string) => `/api/examples/${encodeURIComponent(id)}/resume.docx`,

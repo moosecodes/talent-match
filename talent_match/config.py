@@ -40,6 +40,9 @@ class Settings(BaseSettings):
     access_attempts_per_ip: int = Field(10, ge=1)  # per 15 minutes
     result_ttl_minutes: int = Field(60, ge=5)
 
+    # Folder for the recruiter-code database. Empty keeps codes in memory only.
+    data_dir: str = ""
+
     # --- Build Resume -----------------------------------------------------------
     # Writes the tailored resume; requirements and scoring use openai_model.
     builder_model: str = "gpt-5.4-mini"

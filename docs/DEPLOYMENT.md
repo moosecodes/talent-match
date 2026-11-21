@@ -82,14 +82,19 @@ sudo docker logs -f --tail 100 talent-match-app-1
 curl -s 172.30.77.1:8100/api/health
 ```
 
-- **Rotate access codes or the API key**: edit your local copy of `talent.env`
+- **Rotate the admin code or the API key**: edit your local copy of `talent.env`
   and redeploy with `--env`.
+- **Recruiter codes**: create, disable and delete them at
+  `https://talent.moosecodes.net/admin` (sign in with the admin code). They and
+  their usage log live in `/opt/talent-match/shared/data/talent-match.db`
+  (SQLite), which survives redeploys. Back it up with
+  `sudo sqlite3 /opt/talent-match/shared/data/talent-match.db ".backup /root/talent-match-codes.db"`.
 - **Turn live screening off**: set `ACCESS_CODES=` (empty). The demo keeps working.
 - **Resources**: the container is capped at 768 MB RAM and 1 CPU. It idles at
   roughly 150 MB.
 - **State**: screenings, results and rate-limit counters are held in memory and
-  reset on restart. Nothing is written to disk; uploaded files are deleted
-  as soon as their text is extracted.
+  reset on restart. The only thing written to disk is the recruiter-code
+  database above; uploaded files are deleted as soon as their text is extracted.
 
 ## Refreshing the demo
 

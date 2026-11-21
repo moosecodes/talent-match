@@ -267,6 +267,19 @@ textarea { resize: vertical; min-height: 96px; line-height: 1.5; }
 .example-scores { display: flex; align-items: baseline; gap: 8px; font-size: 1.3rem; font-variant-numeric: tabular-nums; color: var(--text-3); }
 .example-scores strong { color: var(--good); }
 
+/* Admin */
+.create-grid { display: grid; grid-template-columns: 2fr 1fr auto; gap: 12px; align-items: end; }
+.admin-table td { vertical-align: top; }
+.admin-table .num { font-variant-numeric: tabular-nums; text-align: right; }
+.admin-table tr.inactive td { opacity: 0.6; }
+.link-button { border: 0; background: none; padding: 0; font: inherit; font-weight: 600; color: var(--accent); cursor: pointer; text-align: left; }
+.link-button:hover { text-decoration: underline; }
+.badge-button { border: 0; cursor: pointer; font: inherit; font-size: 0.8rem; font-weight: 700; }
+.invite-link { flex: 1 1 260px; overflow-wrap: anywhere; }
+.admin-detail { display: grid; grid-template-columns: 1fr 2fr; gap: 20px; padding: 4px 0 8px; }
+.table.compact td { padding: 6px 8px; }
+.admin-detail .ua { white-space: nowrap; }
+
 /* Dialogs (job descriptions, resumes) */
 .btn-sm { padding: 5px 12px; font-size: 0.85rem; }
 .row-actions { white-space: nowrap; text-align: right; }
@@ -304,6 +317,7 @@ textarea { resize: vertical; min-height: 96px; line-height: 1.5; }
   .hero { grid-template-columns: 1fr; gap: 24px; }
   .req-grid { grid-template-columns: 1fr; }
   .detail-grid { grid-template-columns: 1fr; }
+  .create-grid, .admin-detail { grid-template-columns: 1fr; }
   .build-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
