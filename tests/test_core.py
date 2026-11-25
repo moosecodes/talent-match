@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 from langchain_core.exceptions import OutputParserException
 
-from talent_match.config import HF_ROUTER_URL, OPENAI_BASE_URL, Settings
+from talent_match.config import HF_ROUTER_URL, OPENAI_BASE_URL, Settings, build_llm
 from talent_match.core import CandidateScreener, CandidateEvaluation
 from talent_match.core.loaders import find_resumes, load_resume_text
 from talent_match.core.screener import StructuredOutputError
@@ -103,10 +103,20 @@ def test_ties_keep_input_order():
     assert list(rank_evaluations(rows)["resume_file"]) == ["a", "b", "c"]
 
 
+def test_reasoning_effort_applies_to_the_screening_model_only():
+    plain = build_llm(Settings(_env_file=None, openai_api_key="sk-1"))
+    assert (plain.model_name, plain.temperature, plain.reasoning_effort) == ("gpt-5.4-mini", 0.0, None)
+
+    s = Settings(_env_file=None, openai_api_key="sk-1", openai_model="gpt-6-luna", reasoning_effort="none")
+    assert build_llm(s).reasoning_effort == "none"
+    assert build_llm(s, model="gpt-5.4-mini", temperature=0.2).reasoning_effort is None  # the writer
+    assert build_llm(s, model="gpt-5.4-mini", reasoning_effort="low").reasoning_effort == "low"
+
+
 def test_settings_pick_provider_credentials():
     s = Settings(_env_file=None, llm_provider="openai", openai_api_key="sk-1")
     assert s.api_credentials() == ("sk-1", OPENAI_BASE_URL)
-    assert s.model_name == "gpt-4o-mini"
+    assert s.model_name == "gpt-5.4-mini"
 
     h = Settings(_env_file=None, llm_provider="hf", hf_token="hf-1", hf_model="org/model")
     assert h.api_credentials() == ("hf-1", HF_ROUTER_URL)
@@ -119,3 +129,4 @@ def test_settings_pick_provider_credentials():
 def test_access_code_list_parsing():
     s = Settings(_env_file=None, access_codes=" alpha, ,beta ")
     assert s.access_code_list == ["alpha", "beta"]
+

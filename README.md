@@ -12,16 +12,16 @@ It started as a graded project for the **Johns Hopkins University Applied Genera
 
 ### How well does the scoring work?
 
-Measured, not assumed: [`scripts/evaluate_scoring.py`](scripts/evaluate_scoring.py) scores the same resumes against the same requirements with several models. Results for the production model, `gpt-4o-mini` ([full report and model comparison](docs/EVALUATION.md)):
+Measured, not assumed: [`scripts/evaluate_scoring.py`](scripts/evaluate_scoring.py) scores the same resumes against the same requirements with several models. Results for the production model, `gpt-5.4-mini` ([full report and model comparison](docs/EVALUATION.md)):
 
 | Check | Result |
 |---|---|
-| Same resume scored 3 times: identical score | 87% of pairs (recommendation changed in 7%) |
+| Same resume scored 3 times: identical score | 73% of pairs (recommendation never changed) |
 | Juniors (≤ 2 years) recommended for a "3+ years" role | 0 of 19 |
 | Candidates outside the US recommended for a US-based role | 0 of 14 |
 | Agrees with hand labels on clear-cut fits and non-fits | 20 of 21 |
 
-The comparison also kept the production model where it is: `gpt-5.4-mini` separates fits from non-fits more sharply but rejected two clear fits, and `gpt-4.1-mini` recommended a junior for the 3+ years role.
+The comparison chose the production model. `gpt-4o-mini`, the original course model, shuts down on January 14, 2027. `gpt-5.4-mini` matched its accuracy and separates fits from non-fits much more sharply (average 83 vs. 20, against 85 vs. 45). OpenAI's suggested replacement, `gpt-6-luna`, is cheaper but rated four clear fits "Maybe".
 
 ---
 

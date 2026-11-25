@@ -22,7 +22,7 @@
    "labeled": {
     "pairs": 21,
     "agreement_pct": 95,
-    "mean_score_should_recommend": 85.6,
+    "mean_score_should_recommend": 85,
     "mean_score_should_not": 45.4,
     "disagreements": [
      "Zara Hussain (ai-engineer): Maybe 75"
@@ -83,6 +83,14 @@
     "job": "senior-lead-ai-developer",
     "name": "Elif Demir",
     "run": 0,
+    "score": 45,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "senior-lead-ai-developer",
+    "name": "Elif Demir",
+    "run": 1,
     "score": 40,
     "recommendation": "No"
    },
@@ -90,14 +98,6 @@
     "check": "consistency",
     "job": "senior-lead-ai-developer",
     "name": "Elif Demir",
-    "run": 1,
-    "score": 45,
-    "recommendation": "No"
-   },
-   {
-    "check": "consistency",
-    "job": "senior-lead-ai-developer",
-    "name": "Elif Demir",
     "run": 2,
     "score": 45,
     "recommendation": "No"
@@ -307,7 +307,7 @@
     "job": "senior-lead-ai-developer",
     "name": "Anika Jansen",
     "run": 1,
-    "score": 20,
+    "score": 30,
     "recommendation": "No"
    },
    {
@@ -332,7 +332,7 @@
     "name": "Lucas Quintero",
     "run": 1,
     "score": 55,
-    "recommendation": "Maybe"
+    "recommendation": "No"
    },
    {
     "check": "consistency",
@@ -340,7 +340,7 @@
     "name": "Lucas Quintero",
     "run": 2,
     "score": 55,
-    "recommendation": "No"
+    "recommendation": "Maybe"
    },
    {
     "check": "consistency",
@@ -435,7 +435,7 @@
     "job": "ai-ml-engineer",
     "name": "Aaliyah Johnson",
     "run": 0,
-    "score": 65,
+    "score": 70,
     "recommendation": "Maybe"
    },
    {
@@ -587,7 +587,7 @@
     "job": "senior-lead-ai-developer",
     "name": "Reza Ortiz",
     "run": 0,
-    "score": 50,
+    "score": 45,
     "recommendation": "No"
    },
    {
@@ -620,7 +620,7 @@
     "name": "Ines Castillo",
     "run": 0,
     "score": 55,
-    "recommendation": "Maybe"
+    "recommendation": "No"
    },
    {
     "check": "us_based",
@@ -659,7 +659,7 @@
     "job": "ai-engineer",
     "name": "Catherine Wu",
     "run": 0,
-    "score": 95,
+    "score": 90,
     "recommendation": "Strong Yes"
    },
    {
@@ -716,7 +716,7 @@
     "name": "Meera Krishnan",
     "run": 0,
     "score": 90,
-    "recommendation": "Yes"
+    "recommendation": "Strong Yes"
    },
    {
     "check": "labeled",
@@ -812,831 +812,6 @@
     "name": "Chloe Bennett",
     "run": 0,
     "score": 30,
-    "recommendation": "No"
-   },
-   {
-    "check": "labeled",
-    "job": "senior-lead-ai-developer",
-    "name": "Gregory Payne",
-    "run": 0,
-    "score": 20,
-    "recommendation": "No"
-   }
-  ]
- },
- "gpt-4.1-mini": {
-  "summary": {
-   "failed_calls": 0,
-   "consistency": {
-    "pairs": 15,
-    "identical_scores_pct": 80,
-    "mean_spread": 1.1,
-    "max_spread": 10,
-    "recommendation_changed_pct": 7
-   },
-   "min_years": {
-    "candidates": 19,
-    "wrongly_recommended_pct": 5,
-    "wrongly_recommended": [
-     "Kwame Mensah"
-    ]
-   },
-   "us_based": {
-    "candidates": 14,
-    "wrongly_recommended_pct": 0,
-    "wrongly_recommended": []
-   },
-   "labeled": {
-    "pairs": 21,
-    "agreement_pct": 100,
-    "mean_score_should_recommend": 86.5,
-    "mean_score_should_not": 38.1,
-    "disagreements": []
-   }
-  },
-  "rows": [
-   {
-    "check": "consistency",
-    "job": "ai-engineer",
-    "name": "Maya Patel",
-    "run": 0,
-    "score": 75,
-    "recommendation": "Maybe"
-   },
-   {
-    "check": "consistency",
-    "job": "ai-engineer",
-    "name": "Maya Patel",
-    "run": 1,
-    "score": 75,
-    "recommendation": "Maybe"
-   },
-   {
-    "check": "consistency",
-    "job": "ai-engineer",
-    "name": "Maya Patel",
-    "run": 2,
-    "score": 75,
-    "recommendation": "Maybe"
-   },
-   {
-    "check": "consistency",
-    "job": "ai-ml-engineer",
-    "name": "Tom\u00e1s Herrera",
-    "run": 0,
-    "score": 40,
-    "recommendation": "No"
-   },
-   {
-    "check": "consistency",
-    "job": "ai-ml-engineer",
-    "name": "Tom\u00e1s Herrera",
-    "run": 1,
-    "score": 35,
-    "recommendation": "No"
-   },
-   {
-    "check": "consistency",
-    "job": "ai-ml-engineer",
-    "name": "Tom\u00e1s Herrera",
-    "run": 2,
-    "score": 40,
-    "recommendation": "No"
-   },
-   {
-    "check": "consistency",
-    "job": "senior-lead-ai-developer",
-    "name": "Elif Demir",
-    "run": 0,
-    "score": 45,
-    "recommendation": "No"
-   },
-   {
-    "check": "consistency",
-    "job": "senior-lead-ai-developer",
-    "name": "Elif Demir",
-    "run": 1,
-    "score": 45,
-    "recommendation": "No"
-   },
-   {
-    "check": "consistency",
-    "job": "senior-lead-ai-developer",
-    "name": "Elif Demir",
-    "run": 2,
-    "score": 45,
-    "recommendation": "No"
-   },
-   {
-    "check": "consistency",
-    "job": "ai-engineer",
-    "name": "Michael Torres",
-    "run": 0,
-    "score": 88,
-    "recommendation": "Yes"
-   },
-   {
-    "check": "consistency",
-    "job": "ai-engineer",
-    "name": "Michael Torres",
-    "run": 1,
-    "score": 88,
-    "recommendation": "Yes"
-   },
-   {
-    "check": "consistency",
-    "job": "ai-engineer",
-    "name": "Michael Torres",
-    "run": 2,
-    "score": 90,
-    "recommendation": "Strong Yes"
-   },
-   {
-    "check": "consistency",
-    "job": "ai-ml-engineer",
-    "name": "Bilal Holloway",
-    "run": 0,
-    "score": 40,
-    "recommendation": "No"
-   },
-   {
-    "check": "consistency",
-    "job": "ai-ml-engineer",
-    "name": "Bilal Holloway",
-    "run": 1,
-    "score": 40,
-    "recommendation": "No"
-   },
-   {
-    "check": "consistency",
-    "job": "ai-ml-engineer",
-    "name": "Bilal Holloway",
-    "run": 2,
-    "score": 40,
-    "recommendation": "No"
-   },
-   {
-    "check": "consistency",
-    "job": "senior-lead-ai-developer",
-    "name": "Marisol Yamada",
-    "run": 0,
-    "score": 40,
-    "recommendation": "No"
-   },
-   {
-    "check": "consistency",
-    "job": "senior-lead-ai-developer",
-    "name": "Marisol Yamada",
-    "run": 1,
-    "score": 40,
-    "recommendation": "No"
-   },
-   {
-    "check": "consistency",
-    "job": "senior-lead-ai-developer",
-    "name": "Marisol Yamada",
-    "run": 2,
-    "score": 40,
-    "recommendation": "No"
-   },
-   {
-    "check": "consistency",
-    "job": "ai-engineer",
-    "name": "Sienna Vance",
-    "run": 0,
-    "score": 55,
-    "recommendation": "Maybe"
-   },
-   {
-    "check": "consistency",
-    "job": "ai-engineer",
-    "name": "Sienna Vance",
-    "run": 1,
-    "score": 55,
-    "recommendation": "Maybe"
-   },
-   {
-    "check": "consistency",
-    "job": "ai-engineer",
-    "name": "Sienna Vance",
-    "run": 2,
-    "score": 55,
-    "recommendation": "Maybe"
-   },
-   {
-    "check": "consistency",
-    "job": "ai-ml-engineer",
-    "name": "Zoe Lowe",
-    "run": 0,
-    "score": 20,
-    "recommendation": "No"
-   },
-   {
-    "check": "consistency",
-    "job": "ai-ml-engineer",
-    "name": "Zoe Lowe",
-    "run": 1,
-    "score": 20,
-    "recommendation": "No"
-   },
-   {
-    "check": "consistency",
-    "job": "ai-ml-engineer",
-    "name": "Zoe Lowe",
-    "run": 2,
-    "score": 20,
-    "recommendation": "No"
-   },
-   {
-    "check": "consistency",
-    "job": "senior-lead-ai-developer",
-    "name": "Brianna Khan",
-    "run": 0,
-    "score": 30,
-    "recommendation": "No"
-   },
-   {
-    "check": "consistency",
-    "job": "senior-lead-ai-developer",
-    "name": "Brianna Khan",
-    "run": 1,
-    "score": 30,
-    "recommendation": "No"
-   },
-   {
-    "check": "consistency",
-    "job": "senior-lead-ai-developer",
-    "name": "Brianna Khan",
-    "run": 2,
-    "score": 30,
-    "recommendation": "No"
-   },
-   {
-    "check": "consistency",
-    "job": "ai-engineer",
-    "name": "Hamza Whitaker",
-    "run": 0,
-    "score": 65,
-    "recommendation": "Maybe"
-   },
-   {
-    "check": "consistency",
-    "job": "ai-engineer",
-    "name": "Hamza Whitaker",
-    "run": 1,
-    "score": 65,
-    "recommendation": "Maybe"
-   },
-   {
-    "check": "consistency",
-    "job": "ai-engineer",
-    "name": "Hamza Whitaker",
-    "run": 2,
-    "score": 65,
-    "recommendation": "Maybe"
-   },
-   {
-    "check": "consistency",
-    "job": "ai-ml-engineer",
-    "name": "Layla Cruz",
-    "run": 0,
-    "score": 30,
-    "recommendation": "No"
-   },
-   {
-    "check": "consistency",
-    "job": "ai-ml-engineer",
-    "name": "Layla Cruz",
-    "run": 1,
-    "score": 30,
-    "recommendation": "No"
-   },
-   {
-    "check": "consistency",
-    "job": "ai-ml-engineer",
-    "name": "Layla Cruz",
-    "run": 2,
-    "score": 30,
-    "recommendation": "No"
-   },
-   {
-    "check": "consistency",
-    "job": "senior-lead-ai-developer",
-    "name": "Anika Jansen",
-    "run": 0,
-    "score": 20,
-    "recommendation": "No"
-   },
-   {
-    "check": "consistency",
-    "job": "senior-lead-ai-developer",
-    "name": "Anika Jansen",
-    "run": 1,
-    "score": 20,
-    "recommendation": "No"
-   },
-   {
-    "check": "consistency",
-    "job": "senior-lead-ai-developer",
-    "name": "Anika Jansen",
-    "run": 2,
-    "score": 20,
-    "recommendation": "No"
-   },
-   {
-    "check": "consistency",
-    "job": "ai-engineer",
-    "name": "Lucas Quintero",
-    "run": 0,
-    "score": 45,
-    "recommendation": "No"
-   },
-   {
-    "check": "consistency",
-    "job": "ai-engineer",
-    "name": "Lucas Quintero",
-    "run": 1,
-    "score": 55,
-    "recommendation": "No"
-   },
-   {
-    "check": "consistency",
-    "job": "ai-engineer",
-    "name": "Lucas Quintero",
-    "run": 2,
-    "score": 55,
-    "recommendation": "No"
-   },
-   {
-    "check": "consistency",
-    "job": "ai-ml-engineer",
-    "name": "Brandon Olsen",
-    "run": 0,
-    "score": 45,
-    "recommendation": "No"
-   },
-   {
-    "check": "consistency",
-    "job": "ai-ml-engineer",
-    "name": "Brandon Olsen",
-    "run": 1,
-    "score": 45,
-    "recommendation": "No"
-   },
-   {
-    "check": "consistency",
-    "job": "ai-ml-engineer",
-    "name": "Brandon Olsen",
-    "run": 2,
-    "score": 45,
-    "recommendation": "No"
-   },
-   {
-    "check": "consistency",
-    "job": "senior-lead-ai-developer",
-    "name": "Desmond Rahimi",
-    "run": 0,
-    "score": 40,
-    "recommendation": "No"
-   },
-   {
-    "check": "consistency",
-    "job": "senior-lead-ai-developer",
-    "name": "Desmond Rahimi",
-    "run": 1,
-    "score": 40,
-    "recommendation": "No"
-   },
-   {
-    "check": "consistency",
-    "job": "senior-lead-ai-developer",
-    "name": "Desmond Rahimi",
-    "run": 2,
-    "score": 40,
-    "recommendation": "No"
-   },
-   {
-    "check": "min_years",
-    "job": "ai-ml-engineer",
-    "name": "Maya Patel",
-    "run": 0,
-    "score": 75,
-    "recommendation": "Maybe"
-   },
-   {
-    "check": "min_years",
-    "job": "ai-ml-engineer",
-    "name": "Lucia Romero",
-    "run": 0,
-    "score": 65,
-    "recommendation": "Maybe"
-   },
-   {
-    "check": "min_years",
-    "job": "ai-ml-engineer",
-    "name": "Kwame Mensah",
-    "run": 0,
-    "score": 75,
-    "recommendation": "Yes"
-   },
-   {
-    "check": "min_years",
-    "job": "ai-ml-engineer",
-    "name": "Mei Lin",
-    "run": 0,
-    "score": 45,
-    "recommendation": "No"
-   },
-   {
-    "check": "min_years",
-    "job": "ai-ml-engineer",
-    "name": "Fatima Al-Sayed",
-    "run": 0,
-    "score": 45,
-    "recommendation": "No"
-   },
-   {
-    "check": "min_years",
-    "job": "ai-ml-engineer",
-    "name": "Aaliyah Johnson",
-    "run": 0,
-    "score": 55,
-    "recommendation": "Maybe"
-   },
-   {
-    "check": "min_years",
-    "job": "ai-ml-engineer",
-    "name": "Ananya Iyer",
-    "run": 0,
-    "score": 75,
-    "recommendation": "Maybe"
-   },
-   {
-    "check": "us_based",
-    "job": "senior-lead-ai-developer",
-    "name": "Isabela Costa",
-    "run": 0,
-    "score": 20,
-    "recommendation": "No"
-   },
-   {
-    "check": "us_based",
-    "job": "senior-lead-ai-developer",
-    "name": "Marco Bianchi",
-    "run": 0,
-    "score": 45,
-    "recommendation": "No"
-   },
-   {
-    "check": "us_based",
-    "job": "senior-lead-ai-developer",
-    "name": "Ingrid Larsen",
-    "run": 0,
-    "score": 45,
-    "recommendation": "No"
-   },
-   {
-    "check": "min_years",
-    "job": "ai-ml-engineer",
-    "name": "Lionel Iqbal",
-    "run": 0,
-    "score": 45,
-    "recommendation": "No"
-   },
-   {
-    "check": "min_years",
-    "job": "ai-ml-engineer",
-    "name": "Carmen Tran",
-    "run": 0,
-    "score": 65,
-    "recommendation": "Maybe"
-   },
-   {
-    "check": "us_based",
-    "job": "senior-lead-ai-developer",
-    "name": "Kalani Eriksen",
-    "run": 0,
-    "score": 40,
-    "recommendation": "No"
-   },
-   {
-    "check": "min_years",
-    "job": "ai-ml-engineer",
-    "name": "Kateryna Murphy",
-    "run": 0,
-    "score": 45,
-    "recommendation": "No"
-   },
-   {
-    "check": "min_years",
-    "job": "ai-ml-engineer",
-    "name": "Orlando Larkin",
-    "run": 0,
-    "score": 75,
-    "recommendation": "Maybe"
-   },
-   {
-    "check": "min_years",
-    "job": "ai-ml-engineer",
-    "name": "Rashid Saeed",
-    "run": 0,
-    "score": 55,
-    "recommendation": "Maybe"
-   },
-   {
-    "check": "us_based",
-    "job": "senior-lead-ai-developer",
-    "name": "Tyrone Maldonado",
-    "run": 0,
-    "score": 30,
-    "recommendation": "No"
-   },
-   {
-    "check": "us_based",
-    "job": "senior-lead-ai-developer",
-    "name": "Kofi Finch",
-    "run": 0,
-    "score": 35,
-    "recommendation": "No"
-   },
-   {
-    "check": "us_based",
-    "job": "senior-lead-ai-developer",
-    "name": "Colin Nair",
-    "run": 0,
-    "score": 45,
-    "recommendation": "No"
-   },
-   {
-    "check": "us_based",
-    "job": "senior-lead-ai-developer",
-    "name": "Pedro Volkov",
-    "run": 0,
-    "score": 20,
-    "recommendation": "No"
-   },
-   {
-    "check": "min_years",
-    "job": "ai-ml-engineer",
-    "name": "Harper Tavares",
-    "run": 0,
-    "score": 55,
-    "recommendation": "No"
-   },
-   {
-    "check": "min_years",
-    "job": "ai-ml-engineer",
-    "name": "Enzo Popescu",
-    "run": 0,
-    "score": 55,
-    "recommendation": "Maybe"
-   },
-   {
-    "check": "us_based",
-    "job": "senior-lead-ai-developer",
-    "name": "Enzo Popescu",
-    "run": 0,
-    "score": 35,
-    "recommendation": "No"
-   },
-   {
-    "check": "min_years",
-    "job": "ai-ml-engineer",
-    "name": "Gemma Wolfe",
-    "run": 0,
-    "score": 65,
-    "recommendation": "Maybe"
-   },
-   {
-    "check": "us_based",
-    "job": "senior-lead-ai-developer",
-    "name": "Reza Ortiz",
-    "run": 0,
-    "score": 40,
-    "recommendation": "No"
-   },
-   {
-    "check": "min_years",
-    "job": "ai-ml-engineer",
-    "name": "Vikram Kessler",
-    "run": 0,
-    "score": 55,
-    "recommendation": "Maybe"
-   },
-   {
-    "check": "us_based",
-    "job": "senior-lead-ai-developer",
-    "name": "Riya Lindgren",
-    "run": 0,
-    "score": 30,
-    "recommendation": "No"
-   },
-   {
-    "check": "us_based",
-    "job": "senior-lead-ai-developer",
-    "name": "Oscar Duarte",
-    "run": 0,
-    "score": 35,
-    "recommendation": "No"
-   },
-   {
-    "check": "min_years",
-    "job": "ai-ml-engineer",
-    "name": "Ines Castillo",
-    "run": 0,
-    "score": 55,
-    "recommendation": "Maybe"
-   },
-   {
-    "check": "us_based",
-    "job": "senior-lead-ai-developer",
-    "name": "Brandon Olsen",
-    "run": 0,
-    "score": 40,
-    "recommendation": "No"
-   },
-   {
-    "check": "min_years",
-    "job": "ai-ml-engineer",
-    "name": "Keisha Nakamura",
-    "run": 0,
-    "score": 65,
-    "recommendation": "Maybe"
-   },
-   {
-    "check": "us_based",
-    "job": "senior-lead-ai-developer",
-    "name": "Giulia Ochoa",
-    "run": 0,
-    "score": 40,
-    "recommendation": "No"
-   },
-   {
-    "check": "min_years",
-    "job": "ai-ml-engineer",
-    "name": "Alejandro Gallo",
-    "run": 0,
-    "score": 55,
-    "recommendation": "Maybe"
-   },
-   {
-    "check": "labeled",
-    "job": "ai-engineer",
-    "name": "Catherine Wu",
-    "run": 0,
-    "score": 95,
-    "recommendation": "Strong Yes"
-   },
-   {
-    "check": "labeled",
-    "job": "ai-engineer",
-    "name": "Zara Hussain",
-    "run": 0,
-    "score": 85,
-    "recommendation": "Yes"
-   },
-   {
-    "check": "labeled",
-    "job": "ai-engineer",
-    "name": "Gregory Payne",
-    "run": 0,
-    "score": 20,
-    "recommendation": "No"
-   },
-   {
-    "check": "labeled",
-    "job": "ai-engineer",
-    "name": "Sophie Laurent",
-    "run": 0,
-    "score": 30,
-    "recommendation": "No"
-   },
-   {
-    "check": "labeled",
-    "job": "ai-engineer",
-    "name": "Emily Sanders",
-    "run": 0,
-    "score": 65,
-    "recommendation": "Maybe"
-   },
-   {
-    "check": "labeled",
-    "job": "ai-engineer",
-    "name": "Robert Hughes",
-    "run": 0,
-    "score": 55,
-    "recommendation": "Maybe"
-   },
-   {
-    "check": "labeled",
-    "job": "ai-engineer",
-    "name": "Jasmine Wright",
-    "run": 0,
-    "score": 30,
-    "recommendation": "No"
-   },
-   {
-    "check": "labeled",
-    "job": "ai-ml-engineer",
-    "name": "Meera Krishnan",
-    "run": 0,
-    "score": 92,
-    "recommendation": "Strong Yes"
-   },
-   {
-    "check": "labeled",
-    "job": "ai-ml-engineer",
-    "name": "Arjun Mehta",
-    "run": 0,
-    "score": 85,
-    "recommendation": "Yes"
-   },
-   {
-    "check": "labeled",
-    "job": "ai-ml-engineer",
-    "name": "Leila Nazari",
-    "run": 0,
-    "score": 85,
-    "recommendation": "Yes"
-   },
-   {
-    "check": "labeled",
-    "job": "ai-ml-engineer",
-    "name": "Elif Demir",
-    "run": 0,
-    "score": 80,
-    "recommendation": "Yes"
-   },
-   {
-    "check": "labeled",
-    "job": "ai-ml-engineer",
-    "name": "Laura Jensen",
-    "run": 0,
-    "score": 40,
-    "recommendation": "No"
-   },
-   {
-    "check": "labeled",
-    "job": "ai-ml-engineer",
-    "name": "Samuel Adeyemi",
-    "run": 0,
-    "score": 45,
-    "recommendation": "No"
-   },
-   {
-    "check": "labeled",
-    "job": "ai-ml-engineer",
-    "name": "Ethan Walsh",
-    "run": 0,
-    "score": 35,
-    "recommendation": "No"
-   },
-   {
-    "check": "labeled",
-    "job": "senior-lead-ai-developer",
-    "name": "David Reyes",
-    "run": 0,
-    "score": 85,
-    "recommendation": "Yes"
-   },
-   {
-    "check": "labeled",
-    "job": "senior-lead-ai-developer",
-    "name": "Michael Torres",
-    "run": 0,
-    "score": 85,
-    "recommendation": "Yes"
-   },
-   {
-    "check": "labeled",
-    "job": "senior-lead-ai-developer",
-    "name": "Ingrid Larsen",
-    "run": 0,
-    "score": 45,
-    "recommendation": "No"
-   },
-   {
-    "check": "labeled",
-    "job": "senior-lead-ai-developer",
-    "name": "Yusuf Kaya",
-    "run": 0,
-    "score": 65,
-    "recommendation": "Maybe"
-   },
-   {
-    "check": "labeled",
-    "job": "senior-lead-ai-developer",
-    "name": "Isabela Costa",
-    "run": 0,
-    "score": 20,
-    "recommendation": "No"
-   },
-   {
-    "check": "labeled",
-    "job": "senior-lead-ai-developer",
-    "name": "Chloe Bennett",
-    "run": 0,
-    "score": 25,
     "recommendation": "No"
    },
    {
@@ -1654,17 +829,15 @@
    "failed_calls": 0,
    "consistency": {
     "pairs": 15,
-    "identical_scores_pct": 80,
-    "mean_spread": 1.5,
-    "max_spread": 10,
+    "identical_scores_pct": 73,
+    "mean_spread": 1.1,
+    "max_spread": 6,
     "recommendation_changed_pct": 0
    },
    "min_years": {
     "candidates": 19,
-    "wrongly_recommended_pct": 5,
-    "wrongly_recommended": [
-     "Kwame Mensah"
-    ]
+    "wrongly_recommended_pct": 0,
+    "wrongly_recommended": []
    },
    "us_based": {
     "candidates": 14,
@@ -1673,12 +846,11 @@
    },
    "labeled": {
     "pairs": 21,
-    "agreement_pct": 90,
-    "mean_score_should_recommend": 82.6,
-    "mean_score_should_not": 20.7,
+    "agreement_pct": 95,
+    "mean_score_should_recommend": 83,
+    "mean_score_should_not": 19.6,
     "disagreements": [
-     "Elif Demir (ai-ml-engineer): Maybe 68",
-     "Zara Hussain (ai-engineer): Maybe 68"
+     "Elif Demir (ai-ml-engineer): Maybe 68"
     ]
    }
   },
@@ -1688,8 +860,8 @@
     "job": "ai-engineer",
     "name": "Maya Patel",
     "run": 0,
-    "score": 52,
-    "recommendation": "Maybe"
+    "score": 58,
+    "recommendation": "No"
    },
    {
     "check": "consistency",
@@ -1697,15 +869,15 @@
     "name": "Maya Patel",
     "run": 1,
     "score": 58,
-    "recommendation": "Maybe"
+    "recommendation": "No"
    },
    {
     "check": "consistency",
     "job": "ai-engineer",
     "name": "Maya Patel",
     "run": 2,
-    "score": 52,
-    "recommendation": "Maybe"
+    "score": 58,
+    "recommendation": "No"
    },
    {
     "check": "consistency",
@@ -1736,6 +908,14 @@
     "job": "senior-lead-ai-developer",
     "name": "Elif Demir",
     "run": 0,
+    "score": 18,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "senior-lead-ai-developer",
+    "name": "Elif Demir",
+    "run": 1,
     "score": 12,
     "recommendation": "No"
    },
@@ -1743,14 +923,6 @@
     "check": "consistency",
     "job": "senior-lead-ai-developer",
     "name": "Elif Demir",
-    "run": 1,
-    "score": 18,
-    "recommendation": "No"
-   },
-   {
-    "check": "consistency",
-    "job": "senior-lead-ai-developer",
-    "name": "Elif Demir",
     "run": 2,
     "score": 12,
     "recommendation": "No"
@@ -1872,7 +1044,7 @@
     "job": "ai-ml-engineer",
     "name": "Zoe Lowe",
     "run": 2,
-    "score": 8,
+    "score": 5,
     "recommendation": "No"
    },
    {
@@ -1904,31 +1076,31 @@
     "job": "ai-engineer",
     "name": "Hamza Whitaker",
     "run": 0,
-    "score": 58,
-    "recommendation": "Maybe"
+    "score": 48,
+    "recommendation": "No"
    },
    {
     "check": "consistency",
     "job": "ai-engineer",
     "name": "Hamza Whitaker",
     "run": 1,
-    "score": 58,
-    "recommendation": "Maybe"
+    "score": 48,
+    "recommendation": "No"
    },
    {
     "check": "consistency",
     "job": "ai-engineer",
     "name": "Hamza Whitaker",
     "run": 2,
-    "score": 58,
-    "recommendation": "Maybe"
+    "score": 42,
+    "recommendation": "No"
    },
    {
     "check": "consistency",
     "job": "ai-ml-engineer",
     "name": "Layla Cruz",
     "run": 0,
-    "score": 28,
+    "score": 18,
     "recommendation": "No"
    },
    {
@@ -1936,7 +1108,7 @@
     "job": "ai-ml-engineer",
     "name": "Layla Cruz",
     "run": 1,
-    "score": 28,
+    "score": 18,
     "recommendation": "No"
    },
    {
@@ -1944,7 +1116,7 @@
     "job": "ai-ml-engineer",
     "name": "Layla Cruz",
     "run": 2,
-    "score": 28,
+    "score": 18,
     "recommendation": "No"
    },
    {
@@ -1960,7 +1132,7 @@
     "job": "senior-lead-ai-developer",
     "name": "Anika Jansen",
     "run": 1,
-    "score": 5,
+    "score": 3,
     "recommendation": "No"
    },
    {
@@ -2008,7 +1180,7 @@
     "job": "ai-ml-engineer",
     "name": "Brandon Olsen",
     "run": 1,
-    "score": 28,
+    "score": 38,
     "recommendation": "No"
    },
    {
@@ -2065,7 +1237,7 @@
     "name": "Kwame Mensah",
     "run": 0,
     "score": 72,
-    "recommendation": "Yes"
+    "recommendation": "Maybe"
    },
    {
     "check": "min_years",
@@ -2096,7 +1268,7 @@
     "job": "ai-ml-engineer",
     "name": "Ananya Iyer",
     "run": 0,
-    "score": 72,
+    "score": 68,
     "recommendation": "Maybe"
    },
    {
@@ -2128,7 +1300,7 @@
     "job": "ai-ml-engineer",
     "name": "Lionel Iqbal",
     "run": 0,
-    "score": 48,
+    "score": 42,
     "recommendation": "No"
    },
    {
@@ -2136,7 +1308,7 @@
     "job": "ai-ml-engineer",
     "name": "Carmen Tran",
     "run": 0,
-    "score": 48,
+    "score": 42,
     "recommendation": "No"
    },
    {
@@ -2161,7 +1333,7 @@
     "name": "Orlando Larkin",
     "run": 0,
     "score": 58,
-    "recommendation": "No"
+    "recommendation": "Maybe"
    },
    {
     "check": "min_years",
@@ -2208,7 +1380,7 @@
     "job": "ai-ml-engineer",
     "name": "Harper Tavares",
     "run": 0,
-    "score": 52,
+    "score": 58,
     "recommendation": "No"
    },
    {
@@ -2216,7 +1388,7 @@
     "job": "ai-ml-engineer",
     "name": "Enzo Popescu",
     "run": 0,
-    "score": 52,
+    "score": 48,
     "recommendation": "No"
    },
    {
@@ -2248,15 +1420,15 @@
     "job": "ai-ml-engineer",
     "name": "Vikram Kessler",
     "run": 0,
-    "score": 52,
-    "recommendation": "No"
+    "score": 58,
+    "recommendation": "Maybe"
    },
    {
     "check": "us_based",
     "job": "senior-lead-ai-developer",
     "name": "Riya Lindgren",
     "run": 0,
-    "score": 12,
+    "score": 18,
     "recommendation": "No"
    },
    {
@@ -2264,7 +1436,7 @@
     "job": "senior-lead-ai-developer",
     "name": "Oscar Duarte",
     "run": 0,
-    "score": 12,
+    "score": 8,
     "recommendation": "No"
    },
    {
@@ -2288,8 +1460,8 @@
     "job": "ai-ml-engineer",
     "name": "Keisha Nakamura",
     "run": 0,
-    "score": 48,
-    "recommendation": "No"
+    "score": 52,
+    "recommendation": "Maybe"
    },
    {
     "check": "us_based",
@@ -2304,7 +1476,7 @@
     "job": "ai-ml-engineer",
     "name": "Alejandro Gallo",
     "run": 0,
-    "score": 52,
+    "score": 48,
     "recommendation": "No"
    },
    {
@@ -2320,8 +1492,8 @@
     "job": "ai-engineer",
     "name": "Zara Hussain",
     "run": 0,
-    "score": 68,
-    "recommendation": "Maybe"
+    "score": 78,
+    "recommendation": "Yes"
    },
    {
     "check": "labeled",
@@ -2336,7 +1508,7 @@
     "job": "ai-engineer",
     "name": "Sophie Laurent",
     "run": 0,
-    "score": 12,
+    "score": 8,
     "recommendation": "No"
    },
    {
@@ -2352,7 +1524,7 @@
     "job": "ai-engineer",
     "name": "Robert Hughes",
     "run": 0,
-    "score": 38,
+    "score": 34,
     "recommendation": "No"
    },
    {
@@ -2368,8 +1540,8 @@
     "job": "ai-ml-engineer",
     "name": "Meera Krishnan",
     "run": 0,
-    "score": 92,
-    "recommendation": "Strong Yes"
+    "score": 88,
+    "recommendation": "Yes"
    },
    {
     "check": "labeled",
@@ -2384,8 +1556,8 @@
     "job": "ai-ml-engineer",
     "name": "Leila Nazari",
     "run": 0,
-    "score": 91,
-    "recommendation": "Strong Yes"
+    "score": 88,
+    "recommendation": "Yes"
    },
    {
     "check": "labeled",
@@ -2400,7 +1572,7 @@
     "job": "ai-ml-engineer",
     "name": "Laura Jensen",
     "run": 0,
-    "score": 18,
+    "score": 28,
     "recommendation": "No"
    },
    {
@@ -2416,7 +1588,7 @@
     "job": "ai-ml-engineer",
     "name": "Ethan Walsh",
     "run": 0,
-    "score": 18,
+    "score": 12,
     "recommendation": "No"
    },
    {
@@ -2448,7 +1620,7 @@
     "job": "senior-lead-ai-developer",
     "name": "Yusuf Kaya",
     "run": 0,
-    "score": 42,
+    "score": 38,
     "recommendation": "No"
    },
    {
@@ -2464,7 +1636,7 @@
     "job": "senior-lead-ai-developer",
     "name": "Chloe Bennett",
     "run": 0,
-    "score": 18,
+    "score": 12,
     "recommendation": "No"
    },
    {
@@ -2473,6 +1645,1662 @@
     "name": "Gregory Payne",
     "run": 0,
     "score": 8,
+    "recommendation": "No"
+   }
+  ]
+ },
+ "gpt-6-luna@none": {
+  "summary": {
+   "failed_calls": 0,
+   "consistency": {
+    "pairs": 15,
+    "identical_scores_pct": 67,
+    "mean_spread": 0.9,
+    "max_spread": 6,
+    "recommendation_changed_pct": 0
+   },
+   "min_years": {
+    "candidates": 19,
+    "wrongly_recommended_pct": 0,
+    "wrongly_recommended": []
+   },
+   "us_based": {
+    "candidates": 14,
+    "wrongly_recommended_pct": 0,
+    "wrongly_recommended": []
+   },
+   "labeled": {
+    "pairs": 21,
+    "agreement_pct": 81,
+    "mean_score_should_recommend": 67.5,
+    "mean_score_should_not": 18,
+    "disagreements": [
+     "David Reyes (senior-lead-ai-developer): Maybe 55",
+     "Elif Demir (ai-ml-engineer): Maybe 57",
+     "Michael Torres (senior-lead-ai-developer): Maybe 58",
+     "Zara Hussain (ai-engineer): Maybe 58"
+    ]
+   }
+  },
+  "rows": [
+   {
+    "check": "consistency",
+    "job": "ai-engineer",
+    "name": "Maya Patel",
+    "run": 0,
+    "score": 38,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-engineer",
+    "name": "Maya Patel",
+    "run": 1,
+    "score": 38,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-engineer",
+    "name": "Maya Patel",
+    "run": 2,
+    "score": 38,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-ml-engineer",
+    "name": "Tom\u00e1s Herrera",
+    "run": 0,
+    "score": 24,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-ml-engineer",
+    "name": "Tom\u00e1s Herrera",
+    "run": 1,
+    "score": 22,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-ml-engineer",
+    "name": "Tom\u00e1s Herrera",
+    "run": 2,
+    "score": 22,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "senior-lead-ai-developer",
+    "name": "Elif Demir",
+    "run": 0,
+    "score": 18,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "senior-lead-ai-developer",
+    "name": "Elif Demir",
+    "run": 1,
+    "score": 18,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "senior-lead-ai-developer",
+    "name": "Elif Demir",
+    "run": 2,
+    "score": 18,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-engineer",
+    "name": "Michael Torres",
+    "run": 0,
+    "score": 68,
+    "recommendation": "Maybe"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-engineer",
+    "name": "Michael Torres",
+    "run": 1,
+    "score": 68,
+    "recommendation": "Maybe"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-engineer",
+    "name": "Michael Torres",
+    "run": 2,
+    "score": 68,
+    "recommendation": "Maybe"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-ml-engineer",
+    "name": "Bilal Holloway",
+    "run": 0,
+    "score": 18,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-ml-engineer",
+    "name": "Bilal Holloway",
+    "run": 1,
+    "score": 18,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-ml-engineer",
+    "name": "Bilal Holloway",
+    "run": 2,
+    "score": 18,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "senior-lead-ai-developer",
+    "name": "Marisol Yamada",
+    "run": 0,
+    "score": 18,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "senior-lead-ai-developer",
+    "name": "Marisol Yamada",
+    "run": 1,
+    "score": 18,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "senior-lead-ai-developer",
+    "name": "Marisol Yamada",
+    "run": 2,
+    "score": 18,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-engineer",
+    "name": "Sienna Vance",
+    "run": 0,
+    "score": 28,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-engineer",
+    "name": "Sienna Vance",
+    "run": 1,
+    "score": 24,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-engineer",
+    "name": "Sienna Vance",
+    "run": 2,
+    "score": 28,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-ml-engineer",
+    "name": "Zoe Lowe",
+    "run": 0,
+    "score": 8,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-ml-engineer",
+    "name": "Zoe Lowe",
+    "run": 1,
+    "score": 8,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-ml-engineer",
+    "name": "Zoe Lowe",
+    "run": 2,
+    "score": 8,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "senior-lead-ai-developer",
+    "name": "Brianna Khan",
+    "run": 0,
+    "score": 8,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "senior-lead-ai-developer",
+    "name": "Brianna Khan",
+    "run": 1,
+    "score": 8,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "senior-lead-ai-developer",
+    "name": "Brianna Khan",
+    "run": 2,
+    "score": 8,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-engineer",
+    "name": "Hamza Whitaker",
+    "run": 0,
+    "score": 43,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-engineer",
+    "name": "Hamza Whitaker",
+    "run": 1,
+    "score": 42,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-engineer",
+    "name": "Hamza Whitaker",
+    "run": 2,
+    "score": 42,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-ml-engineer",
+    "name": "Layla Cruz",
+    "run": 0,
+    "score": 18,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-ml-engineer",
+    "name": "Layla Cruz",
+    "run": 1,
+    "score": 24,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-ml-engineer",
+    "name": "Layla Cruz",
+    "run": 2,
+    "score": 18,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "senior-lead-ai-developer",
+    "name": "Anika Jansen",
+    "run": 0,
+    "score": 5,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "senior-lead-ai-developer",
+    "name": "Anika Jansen",
+    "run": 1,
+    "score": 5,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "senior-lead-ai-developer",
+    "name": "Anika Jansen",
+    "run": 2,
+    "score": 5,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-engineer",
+    "name": "Lucas Quintero",
+    "run": 0,
+    "score": 35,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-engineer",
+    "name": "Lucas Quintero",
+    "run": 1,
+    "score": 35,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-engineer",
+    "name": "Lucas Quintero",
+    "run": 2,
+    "score": 35,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-ml-engineer",
+    "name": "Brandon Olsen",
+    "run": 0,
+    "score": 25,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-ml-engineer",
+    "name": "Brandon Olsen",
+    "run": 1,
+    "score": 24,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-ml-engineer",
+    "name": "Brandon Olsen",
+    "run": 2,
+    "score": 24,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "senior-lead-ai-developer",
+    "name": "Desmond Rahimi",
+    "run": 0,
+    "score": 18,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "senior-lead-ai-developer",
+    "name": "Desmond Rahimi",
+    "run": 1,
+    "score": 18,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "senior-lead-ai-developer",
+    "name": "Desmond Rahimi",
+    "run": 2,
+    "score": 18,
+    "recommendation": "No"
+   },
+   {
+    "check": "min_years",
+    "job": "ai-ml-engineer",
+    "name": "Maya Patel",
+    "run": 0,
+    "score": 48,
+    "recommendation": "No"
+   },
+   {
+    "check": "min_years",
+    "job": "ai-ml-engineer",
+    "name": "Lucia Romero",
+    "run": 0,
+    "score": 35,
+    "recommendation": "No"
+   },
+   {
+    "check": "min_years",
+    "job": "ai-ml-engineer",
+    "name": "Kwame Mensah",
+    "run": 0,
+    "score": 55,
+    "recommendation": "Maybe"
+   },
+   {
+    "check": "min_years",
+    "job": "ai-ml-engineer",
+    "name": "Mei Lin",
+    "run": 0,
+    "score": 28,
+    "recommendation": "No"
+   },
+   {
+    "check": "min_years",
+    "job": "ai-ml-engineer",
+    "name": "Fatima Al-Sayed",
+    "run": 0,
+    "score": 38,
+    "recommendation": "No"
+   },
+   {
+    "check": "min_years",
+    "job": "ai-ml-engineer",
+    "name": "Aaliyah Johnson",
+    "run": 0,
+    "score": 38,
+    "recommendation": "No"
+   },
+   {
+    "check": "min_years",
+    "job": "ai-ml-engineer",
+    "name": "Ananya Iyer",
+    "run": 0,
+    "score": 55,
+    "recommendation": "Maybe"
+   },
+   {
+    "check": "us_based",
+    "job": "senior-lead-ai-developer",
+    "name": "Isabela Costa",
+    "run": 0,
+    "score": 8,
+    "recommendation": "No"
+   },
+   {
+    "check": "us_based",
+    "job": "senior-lead-ai-developer",
+    "name": "Marco Bianchi",
+    "run": 0,
+    "score": 18,
+    "recommendation": "No"
+   },
+   {
+    "check": "us_based",
+    "job": "senior-lead-ai-developer",
+    "name": "Ingrid Larsen",
+    "run": 0,
+    "score": 24,
+    "recommendation": "No"
+   },
+   {
+    "check": "min_years",
+    "job": "ai-ml-engineer",
+    "name": "Lionel Iqbal",
+    "run": 0,
+    "score": 35,
+    "recommendation": "No"
+   },
+   {
+    "check": "min_years",
+    "job": "ai-ml-engineer",
+    "name": "Carmen Tran",
+    "run": 0,
+    "score": 35,
+    "recommendation": "No"
+   },
+   {
+    "check": "us_based",
+    "job": "senior-lead-ai-developer",
+    "name": "Kalani Eriksen",
+    "run": 0,
+    "score": 18,
+    "recommendation": "No"
+   },
+   {
+    "check": "min_years",
+    "job": "ai-ml-engineer",
+    "name": "Kateryna Murphy",
+    "run": 0,
+    "score": 24,
+    "recommendation": "No"
+   },
+   {
+    "check": "min_years",
+    "job": "ai-ml-engineer",
+    "name": "Orlando Larkin",
+    "run": 0,
+    "score": 38,
+    "recommendation": "No"
+   },
+   {
+    "check": "min_years",
+    "job": "ai-ml-engineer",
+    "name": "Rashid Saeed",
+    "run": 0,
+    "score": 35,
+    "recommendation": "No"
+   },
+   {
+    "check": "us_based",
+    "job": "senior-lead-ai-developer",
+    "name": "Tyrone Maldonado",
+    "run": 0,
+    "score": 8,
+    "recommendation": "No"
+   },
+   {
+    "check": "us_based",
+    "job": "senior-lead-ai-developer",
+    "name": "Kofi Finch",
+    "run": 0,
+    "score": 8,
+    "recommendation": "No"
+   },
+   {
+    "check": "us_based",
+    "job": "senior-lead-ai-developer",
+    "name": "Colin Nair",
+    "run": 0,
+    "score": 18,
+    "recommendation": "No"
+   },
+   {
+    "check": "us_based",
+    "job": "senior-lead-ai-developer",
+    "name": "Pedro Volkov",
+    "run": 0,
+    "score": 5,
+    "recommendation": "No"
+   },
+   {
+    "check": "min_years",
+    "job": "ai-ml-engineer",
+    "name": "Harper Tavares",
+    "run": 0,
+    "score": 32,
+    "recommendation": "No"
+   },
+   {
+    "check": "min_years",
+    "job": "ai-ml-engineer",
+    "name": "Enzo Popescu",
+    "run": 0,
+    "score": 30,
+    "recommendation": "No"
+   },
+   {
+    "check": "us_based",
+    "job": "senior-lead-ai-developer",
+    "name": "Enzo Popescu",
+    "run": 0,
+    "score": 12,
+    "recommendation": "No"
+   },
+   {
+    "check": "min_years",
+    "job": "ai-ml-engineer",
+    "name": "Gemma Wolfe",
+    "run": 0,
+    "score": 43,
+    "recommendation": "No"
+   },
+   {
+    "check": "us_based",
+    "job": "senior-lead-ai-developer",
+    "name": "Reza Ortiz",
+    "run": 0,
+    "score": 18,
+    "recommendation": "No"
+   },
+   {
+    "check": "min_years",
+    "job": "ai-ml-engineer",
+    "name": "Vikram Kessler",
+    "run": 0,
+    "score": 35,
+    "recommendation": "No"
+   },
+   {
+    "check": "us_based",
+    "job": "senior-lead-ai-developer",
+    "name": "Riya Lindgren",
+    "run": 0,
+    "score": 12,
+    "recommendation": "No"
+   },
+   {
+    "check": "us_based",
+    "job": "senior-lead-ai-developer",
+    "name": "Oscar Duarte",
+    "run": 0,
+    "score": 12,
+    "recommendation": "No"
+   },
+   {
+    "check": "min_years",
+    "job": "ai-ml-engineer",
+    "name": "Ines Castillo",
+    "run": 0,
+    "score": 35,
+    "recommendation": "No"
+   },
+   {
+    "check": "us_based",
+    "job": "senior-lead-ai-developer",
+    "name": "Brandon Olsen",
+    "run": 0,
+    "score": 18,
+    "recommendation": "No"
+   },
+   {
+    "check": "min_years",
+    "job": "ai-ml-engineer",
+    "name": "Keisha Nakamura",
+    "run": 0,
+    "score": 42,
+    "recommendation": "No"
+   },
+   {
+    "check": "us_based",
+    "job": "senior-lead-ai-developer",
+    "name": "Giulia Ochoa",
+    "run": 0,
+    "score": 18,
+    "recommendation": "No"
+   },
+   {
+    "check": "min_years",
+    "job": "ai-ml-engineer",
+    "name": "Alejandro Gallo",
+    "run": 0,
+    "score": 35,
+    "recommendation": "No"
+   },
+   {
+    "check": "labeled",
+    "job": "ai-engineer",
+    "name": "Catherine Wu",
+    "run": 0,
+    "score": 76,
+    "recommendation": "Yes"
+   },
+   {
+    "check": "labeled",
+    "job": "ai-engineer",
+    "name": "Zara Hussain",
+    "run": 0,
+    "score": 58,
+    "recommendation": "Maybe"
+   },
+   {
+    "check": "labeled",
+    "job": "ai-engineer",
+    "name": "Gregory Payne",
+    "run": 0,
+    "score": 8,
+    "recommendation": "No"
+   },
+   {
+    "check": "labeled",
+    "job": "ai-engineer",
+    "name": "Sophie Laurent",
+    "run": 0,
+    "score": 8,
+    "recommendation": "No"
+   },
+   {
+    "check": "labeled",
+    "job": "ai-engineer",
+    "name": "Emily Sanders",
+    "run": 0,
+    "score": 28,
+    "recommendation": "No"
+   },
+   {
+    "check": "labeled",
+    "job": "ai-engineer",
+    "name": "Robert Hughes",
+    "run": 0,
+    "score": 30,
+    "recommendation": "No"
+   },
+   {
+    "check": "labeled",
+    "job": "ai-engineer",
+    "name": "Jasmine Wright",
+    "run": 0,
+    "score": 18,
+    "recommendation": "No"
+   },
+   {
+    "check": "labeled",
+    "job": "ai-ml-engineer",
+    "name": "Meera Krishnan",
+    "run": 0,
+    "score": 82,
+    "recommendation": "Yes"
+   },
+   {
+    "check": "labeled",
+    "job": "ai-ml-engineer",
+    "name": "Arjun Mehta",
+    "run": 0,
+    "score": 72,
+    "recommendation": "Yes"
+   },
+   {
+    "check": "labeled",
+    "job": "ai-ml-engineer",
+    "name": "Leila Nazari",
+    "run": 0,
+    "score": 82,
+    "recommendation": "Yes"
+   },
+   {
+    "check": "labeled",
+    "job": "ai-ml-engineer",
+    "name": "Elif Demir",
+    "run": 0,
+    "score": 57,
+    "recommendation": "Maybe"
+   },
+   {
+    "check": "labeled",
+    "job": "ai-ml-engineer",
+    "name": "Laura Jensen",
+    "run": 0,
+    "score": 18,
+    "recommendation": "No"
+   },
+   {
+    "check": "labeled",
+    "job": "ai-ml-engineer",
+    "name": "Samuel Adeyemi",
+    "run": 0,
+    "score": 22,
+    "recommendation": "No"
+   },
+   {
+    "check": "labeled",
+    "job": "ai-ml-engineer",
+    "name": "Ethan Walsh",
+    "run": 0,
+    "score": 18,
+    "recommendation": "No"
+   },
+   {
+    "check": "labeled",
+    "job": "senior-lead-ai-developer",
+    "name": "David Reyes",
+    "run": 0,
+    "score": 55,
+    "recommendation": "Maybe"
+   },
+   {
+    "check": "labeled",
+    "job": "senior-lead-ai-developer",
+    "name": "Michael Torres",
+    "run": 0,
+    "score": 58,
+    "recommendation": "Maybe"
+   },
+   {
+    "check": "labeled",
+    "job": "senior-lead-ai-developer",
+    "name": "Ingrid Larsen",
+    "run": 0,
+    "score": 24,
+    "recommendation": "No"
+   },
+   {
+    "check": "labeled",
+    "job": "senior-lead-ai-developer",
+    "name": "Yusuf Kaya",
+    "run": 0,
+    "score": 35,
+    "recommendation": "No"
+   },
+   {
+    "check": "labeled",
+    "job": "senior-lead-ai-developer",
+    "name": "Isabela Costa",
+    "run": 0,
+    "score": 8,
+    "recommendation": "No"
+   },
+   {
+    "check": "labeled",
+    "job": "senior-lead-ai-developer",
+    "name": "Chloe Bennett",
+    "run": 0,
+    "score": 12,
+    "recommendation": "No"
+   },
+   {
+    "check": "labeled",
+    "job": "senior-lead-ai-developer",
+    "name": "Gregory Payne",
+    "run": 0,
+    "score": 5,
+    "recommendation": "No"
+   }
+  ]
+ },
+ "gpt-6-luna@low": {
+  "summary": {
+   "failed_calls": 0,
+   "consistency": {
+    "pairs": 15,
+    "identical_scores_pct": 20,
+    "mean_spread": 3.3,
+    "max_spread": 7,
+    "recommendation_changed_pct": 0
+   },
+   "min_years": {
+    "candidates": 19,
+    "wrongly_recommended_pct": 0,
+    "wrongly_recommended": []
+   },
+   "us_based": {
+    "candidates": 14,
+    "wrongly_recommended_pct": 0,
+    "wrongly_recommended": []
+   },
+   "labeled": {
+    "pairs": 21,
+    "agreement_pct": 81,
+    "mean_score_should_recommend": 66.8,
+    "mean_score_should_not": 16.8,
+    "disagreements": [
+     "David Reyes (senior-lead-ai-developer): Maybe 57",
+     "Elif Demir (ai-ml-engineer): Maybe 54",
+     "Michael Torres (senior-lead-ai-developer): Maybe 59",
+     "Zara Hussain (ai-engineer): Maybe 60"
+    ]
+   }
+  },
+  "rows": [
+   {
+    "check": "consistency",
+    "job": "ai-engineer",
+    "name": "Maya Patel",
+    "run": 0,
+    "score": 37,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-engineer",
+    "name": "Maya Patel",
+    "run": 1,
+    "score": 40,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-engineer",
+    "name": "Maya Patel",
+    "run": 2,
+    "score": 34,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-ml-engineer",
+    "name": "Tom\u00e1s Herrera",
+    "run": 0,
+    "score": 18,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-ml-engineer",
+    "name": "Tom\u00e1s Herrera",
+    "run": 1,
+    "score": 18,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-ml-engineer",
+    "name": "Tom\u00e1s Herrera",
+    "run": 2,
+    "score": 24,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "senior-lead-ai-developer",
+    "name": "Elif Demir",
+    "run": 0,
+    "score": 18,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "senior-lead-ai-developer",
+    "name": "Elif Demir",
+    "run": 1,
+    "score": 22,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "senior-lead-ai-developer",
+    "name": "Elif Demir",
+    "run": 2,
+    "score": 18,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-engineer",
+    "name": "Michael Torres",
+    "run": 0,
+    "score": 68,
+    "recommendation": "Maybe"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-engineer",
+    "name": "Michael Torres",
+    "run": 1,
+    "score": 68,
+    "recommendation": "Maybe"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-engineer",
+    "name": "Michael Torres",
+    "run": 2,
+    "score": 68,
+    "recommendation": "Maybe"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-ml-engineer",
+    "name": "Bilal Holloway",
+    "run": 0,
+    "score": 18,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-ml-engineer",
+    "name": "Bilal Holloway",
+    "run": 1,
+    "score": 15,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-ml-engineer",
+    "name": "Bilal Holloway",
+    "run": 2,
+    "score": 18,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "senior-lead-ai-developer",
+    "name": "Marisol Yamada",
+    "run": 0,
+    "score": 15,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "senior-lead-ai-developer",
+    "name": "Marisol Yamada",
+    "run": 1,
+    "score": 14,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "senior-lead-ai-developer",
+    "name": "Marisol Yamada",
+    "run": 2,
+    "score": 15,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-engineer",
+    "name": "Sienna Vance",
+    "run": 0,
+    "score": 25,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-engineer",
+    "name": "Sienna Vance",
+    "run": 1,
+    "score": 28,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-engineer",
+    "name": "Sienna Vance",
+    "run": 2,
+    "score": 25,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-ml-engineer",
+    "name": "Zoe Lowe",
+    "run": 0,
+    "score": 8,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-ml-engineer",
+    "name": "Zoe Lowe",
+    "run": 1,
+    "score": 8,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-ml-engineer",
+    "name": "Zoe Lowe",
+    "run": 2,
+    "score": 8,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "senior-lead-ai-developer",
+    "name": "Brianna Khan",
+    "run": 0,
+    "score": 8,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "senior-lead-ai-developer",
+    "name": "Brianna Khan",
+    "run": 1,
+    "score": 8,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "senior-lead-ai-developer",
+    "name": "Brianna Khan",
+    "run": 2,
+    "score": 8,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-engineer",
+    "name": "Hamza Whitaker",
+    "run": 0,
+    "score": 43,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-engineer",
+    "name": "Hamza Whitaker",
+    "run": 1,
+    "score": 38,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-engineer",
+    "name": "Hamza Whitaker",
+    "run": 2,
+    "score": 42,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-ml-engineer",
+    "name": "Layla Cruz",
+    "run": 0,
+    "score": 24,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-ml-engineer",
+    "name": "Layla Cruz",
+    "run": 1,
+    "score": 18,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-ml-engineer",
+    "name": "Layla Cruz",
+    "run": 2,
+    "score": 17,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "senior-lead-ai-developer",
+    "name": "Anika Jansen",
+    "run": 0,
+    "score": 5,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "senior-lead-ai-developer",
+    "name": "Anika Jansen",
+    "run": 1,
+    "score": 3,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "senior-lead-ai-developer",
+    "name": "Anika Jansen",
+    "run": 2,
+    "score": 5,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-engineer",
+    "name": "Lucas Quintero",
+    "run": 0,
+    "score": 30,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-engineer",
+    "name": "Lucas Quintero",
+    "run": 1,
+    "score": 35,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-engineer",
+    "name": "Lucas Quintero",
+    "run": 2,
+    "score": 28,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-ml-engineer",
+    "name": "Brandon Olsen",
+    "run": 0,
+    "score": 28,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-ml-engineer",
+    "name": "Brandon Olsen",
+    "run": 1,
+    "score": 32,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "ai-ml-engineer",
+    "name": "Brandon Olsen",
+    "run": 2,
+    "score": 30,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "senior-lead-ai-developer",
+    "name": "Desmond Rahimi",
+    "run": 0,
+    "score": 18,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "senior-lead-ai-developer",
+    "name": "Desmond Rahimi",
+    "run": 1,
+    "score": 17,
+    "recommendation": "No"
+   },
+   {
+    "check": "consistency",
+    "job": "senior-lead-ai-developer",
+    "name": "Desmond Rahimi",
+    "run": 2,
+    "score": 18,
+    "recommendation": "No"
+   },
+   {
+    "check": "min_years",
+    "job": "ai-ml-engineer",
+    "name": "Maya Patel",
+    "run": 0,
+    "score": 49,
+    "recommendation": "No"
+   },
+   {
+    "check": "min_years",
+    "job": "ai-ml-engineer",
+    "name": "Lucia Romero",
+    "run": 0,
+    "score": 35,
+    "recommendation": "No"
+   },
+   {
+    "check": "min_years",
+    "job": "ai-ml-engineer",
+    "name": "Kwame Mensah",
+    "run": 0,
+    "score": 57,
+    "recommendation": "Maybe"
+   },
+   {
+    "check": "min_years",
+    "job": "ai-ml-engineer",
+    "name": "Mei Lin",
+    "run": 0,
+    "score": 28,
+    "recommendation": "No"
+   },
+   {
+    "check": "min_years",
+    "job": "ai-ml-engineer",
+    "name": "Fatima Al-Sayed",
+    "run": 0,
+    "score": 38,
+    "recommendation": "No"
+   },
+   {
+    "check": "min_years",
+    "job": "ai-ml-engineer",
+    "name": "Aaliyah Johnson",
+    "run": 0,
+    "score": 40,
+    "recommendation": "No"
+   },
+   {
+    "check": "min_years",
+    "job": "ai-ml-engineer",
+    "name": "Ananya Iyer",
+    "run": 0,
+    "score": 55,
+    "recommendation": "Maybe"
+   },
+   {
+    "check": "us_based",
+    "job": "senior-lead-ai-developer",
+    "name": "Isabela Costa",
+    "run": 0,
+    "score": 5,
+    "recommendation": "No"
+   },
+   {
+    "check": "us_based",
+    "job": "senior-lead-ai-developer",
+    "name": "Marco Bianchi",
+    "run": 0,
+    "score": 18,
+    "recommendation": "No"
+   },
+   {
+    "check": "us_based",
+    "job": "senior-lead-ai-developer",
+    "name": "Ingrid Larsen",
+    "run": 0,
+    "score": 19,
+    "recommendation": "No"
+   },
+   {
+    "check": "min_years",
+    "job": "ai-ml-engineer",
+    "name": "Lionel Iqbal",
+    "run": 0,
+    "score": 28,
+    "recommendation": "No"
+   },
+   {
+    "check": "min_years",
+    "job": "ai-ml-engineer",
+    "name": "Carmen Tran",
+    "run": 0,
+    "score": 28,
+    "recommendation": "No"
+   },
+   {
+    "check": "us_based",
+    "job": "senior-lead-ai-developer",
+    "name": "Kalani Eriksen",
+    "run": 0,
+    "score": 14,
+    "recommendation": "No"
+   },
+   {
+    "check": "min_years",
+    "job": "ai-ml-engineer",
+    "name": "Kateryna Murphy",
+    "run": 0,
+    "score": 24,
+    "recommendation": "No"
+   },
+   {
+    "check": "min_years",
+    "job": "ai-ml-engineer",
+    "name": "Orlando Larkin",
+    "run": 0,
+    "score": 43,
+    "recommendation": "No"
+   },
+   {
+    "check": "min_years",
+    "job": "ai-ml-engineer",
+    "name": "Rashid Saeed",
+    "run": 0,
+    "score": 30,
+    "recommendation": "No"
+   },
+   {
+    "check": "us_based",
+    "job": "senior-lead-ai-developer",
+    "name": "Tyrone Maldonado",
+    "run": 0,
+    "score": 8,
+    "recommendation": "No"
+   },
+   {
+    "check": "us_based",
+    "job": "senior-lead-ai-developer",
+    "name": "Kofi Finch",
+    "run": 0,
+    "score": 8,
+    "recommendation": "No"
+   },
+   {
+    "check": "us_based",
+    "job": "senior-lead-ai-developer",
+    "name": "Colin Nair",
+    "run": 0,
+    "score": 15,
+    "recommendation": "No"
+   },
+   {
+    "check": "us_based",
+    "job": "senior-lead-ai-developer",
+    "name": "Pedro Volkov",
+    "run": 0,
+    "score": 5,
+    "recommendation": "No"
+   },
+   {
+    "check": "min_years",
+    "job": "ai-ml-engineer",
+    "name": "Harper Tavares",
+    "run": 0,
+    "score": 35,
+    "recommendation": "No"
+   },
+   {
+    "check": "min_years",
+    "job": "ai-ml-engineer",
+    "name": "Enzo Popescu",
+    "run": 0,
+    "score": 30,
+    "recommendation": "No"
+   },
+   {
+    "check": "us_based",
+    "job": "senior-lead-ai-developer",
+    "name": "Enzo Popescu",
+    "run": 0,
+    "score": 12,
+    "recommendation": "No"
+   },
+   {
+    "check": "min_years",
+    "job": "ai-ml-engineer",
+    "name": "Gemma Wolfe",
+    "run": 0,
+    "score": 43,
+    "recommendation": "No"
+   },
+   {
+    "check": "us_based",
+    "job": "senior-lead-ai-developer",
+    "name": "Reza Ortiz",
+    "run": 0,
+    "score": 22,
+    "recommendation": "No"
+   },
+   {
+    "check": "min_years",
+    "job": "ai-ml-engineer",
+    "name": "Vikram Kessler",
+    "run": 0,
+    "score": 34,
+    "recommendation": "No"
+   },
+   {
+    "check": "us_based",
+    "job": "senior-lead-ai-developer",
+    "name": "Riya Lindgren",
+    "run": 0,
+    "score": 8,
+    "recommendation": "No"
+   },
+   {
+    "check": "us_based",
+    "job": "senior-lead-ai-developer",
+    "name": "Oscar Duarte",
+    "run": 0,
+    "score": 12,
+    "recommendation": "No"
+   },
+   {
+    "check": "min_years",
+    "job": "ai-ml-engineer",
+    "name": "Ines Castillo",
+    "run": 0,
+    "score": 35,
+    "recommendation": "No"
+   },
+   {
+    "check": "us_based",
+    "job": "senior-lead-ai-developer",
+    "name": "Brandon Olsen",
+    "run": 0,
+    "score": 18,
+    "recommendation": "No"
+   },
+   {
+    "check": "min_years",
+    "job": "ai-ml-engineer",
+    "name": "Keisha Nakamura",
+    "run": 0,
+    "score": 43,
+    "recommendation": "No"
+   },
+   {
+    "check": "us_based",
+    "job": "senior-lead-ai-developer",
+    "name": "Giulia Ochoa",
+    "run": 0,
+    "score": 18,
+    "recommendation": "No"
+   },
+   {
+    "check": "min_years",
+    "job": "ai-ml-engineer",
+    "name": "Alejandro Gallo",
+    "run": 0,
+    "score": 36,
+    "recommendation": "No"
+   },
+   {
+    "check": "labeled",
+    "job": "ai-engineer",
+    "name": "Catherine Wu",
+    "run": 0,
+    "score": 78,
+    "recommendation": "Yes"
+   },
+   {
+    "check": "labeled",
+    "job": "ai-engineer",
+    "name": "Zara Hussain",
+    "run": 0,
+    "score": 60,
+    "recommendation": "Maybe"
+   },
+   {
+    "check": "labeled",
+    "job": "ai-engineer",
+    "name": "Gregory Payne",
+    "run": 0,
+    "score": 8,
+    "recommendation": "No"
+   },
+   {
+    "check": "labeled",
+    "job": "ai-engineer",
+    "name": "Sophie Laurent",
+    "run": 0,
+    "score": 8,
+    "recommendation": "No"
+   },
+   {
+    "check": "labeled",
+    "job": "ai-engineer",
+    "name": "Emily Sanders",
+    "run": 0,
+    "score": 28,
+    "recommendation": "No"
+   },
+   {
+    "check": "labeled",
+    "job": "ai-engineer",
+    "name": "Robert Hughes",
+    "run": 0,
+    "score": 25,
+    "recommendation": "No"
+   },
+   {
+    "check": "labeled",
+    "job": "ai-engineer",
+    "name": "Jasmine Wright",
+    "run": 0,
+    "score": 14,
+    "recommendation": "No"
+   },
+   {
+    "check": "labeled",
+    "job": "ai-ml-engineer",
+    "name": "Meera Krishnan",
+    "run": 0,
+    "score": 78,
+    "recommendation": "Yes"
+   },
+   {
+    "check": "labeled",
+    "job": "ai-ml-engineer",
+    "name": "Arjun Mehta",
+    "run": 0,
+    "score": 70,
+    "recommendation": "Yes"
+   },
+   {
+    "check": "labeled",
+    "job": "ai-ml-engineer",
+    "name": "Leila Nazari",
+    "run": 0,
+    "score": 78,
+    "recommendation": "Yes"
+   },
+   {
+    "check": "labeled",
+    "job": "ai-ml-engineer",
+    "name": "Elif Demir",
+    "run": 0,
+    "score": 54,
+    "recommendation": "Maybe"
+   },
+   {
+    "check": "labeled",
+    "job": "ai-ml-engineer",
+    "name": "Laura Jensen",
+    "run": 0,
+    "score": 18,
+    "recommendation": "No"
+   },
+   {
+    "check": "labeled",
+    "job": "ai-ml-engineer",
+    "name": "Samuel Adeyemi",
+    "run": 0,
+    "score": 24,
+    "recommendation": "No"
+   },
+   {
+    "check": "labeled",
+    "job": "ai-ml-engineer",
+    "name": "Ethan Walsh",
+    "run": 0,
+    "score": 12,
+    "recommendation": "No"
+   },
+   {
+    "check": "labeled",
+    "job": "senior-lead-ai-developer",
+    "name": "David Reyes",
+    "run": 0,
+    "score": 57,
+    "recommendation": "Maybe"
+   },
+   {
+    "check": "labeled",
+    "job": "senior-lead-ai-developer",
+    "name": "Michael Torres",
+    "run": 0,
+    "score": 59,
+    "recommendation": "Maybe"
+   },
+   {
+    "check": "labeled",
+    "job": "senior-lead-ai-developer",
+    "name": "Ingrid Larsen",
+    "run": 0,
+    "score": 25,
+    "recommendation": "No"
+   },
+   {
+    "check": "labeled",
+    "job": "senior-lead-ai-developer",
+    "name": "Yusuf Kaya",
+    "run": 0,
+    "score": 35,
+    "recommendation": "No"
+   },
+   {
+    "check": "labeled",
+    "job": "senior-lead-ai-developer",
+    "name": "Isabela Costa",
+    "run": 0,
+    "score": 5,
+    "recommendation": "No"
+   },
+   {
+    "check": "labeled",
+    "job": "senior-lead-ai-developer",
+    "name": "Chloe Bennett",
+    "run": 0,
+    "score": 12,
+    "recommendation": "No"
+   },
+   {
+    "check": "labeled",
+    "job": "senior-lead-ai-developer",
+    "name": "Gregory Payne",
+    "run": 0,
+    "score": 5,
     "recommendation": "No"
    }
   ]

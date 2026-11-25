@@ -21,10 +21,13 @@ class Settings(BaseSettings):
     # --- Model provider -----------------------------------------------------
     llm_provider: Literal["openai", "hf"] = "openai"
     openai_api_key: SecretStr | None = None
-    openai_model: str = "gpt-4o-mini"
+    openai_model: str = "gpt-5.4-mini"
     hf_token: SecretStr | None = None
     hf_model: str = "meta-llama/Llama-3.1-8B-Instruct"
     temperature: float = 0.0
+    # Reasoning effort for the screening model ("none", "low", ...). Empty sends
+    # nothing. gpt-6-luna needs "none" to accept temperature 0.
+    reasoning_effort: str = ""
 
     # --- Web app --------------------------------------------------------------
     # Comma-separated codes that unlock live screening. Empty disables it.
@@ -80,14 +83,28 @@ def get_settings() -> Settings:
     return Settings()
 
 
-def build_llm(settings: Settings, model: str | None = None, temperature: float | None = None):
-    """Create the chat model for the configured provider."""
+def build_llm(
+    settings: Settings,
+    model: str | None = None,
+    temperature: float | None = None,
+    reasoning_effort: str | None = None,
+):
+    """Create the chat model for the configured provider.
+
+    REASONING_EFFORT applies to the screening model only; other models (such as
+    the Build Resume writer) get it only when it's passed in.
+    """
     from langchain_openai import ChatOpenAI
 
     api_key, base_url = settings.api_credentials()
+    model = model or settings.model_name
+    if reasoning_effort is None and model == settings.model_name and settings.llm_provider == "openai":
+        reasoning_effort = settings.reasoning_effort
+    extra = {"reasoning_effort": reasoning_effort} if reasoning_effort else {}
     return ChatOpenAI(
-        model=model or settings.model_name,
+        model=model,
         temperature=settings.temperature if temperature is None else temperature,
+        **extra,
         api_key=api_key,
         base_url=base_url,
         timeout=90,

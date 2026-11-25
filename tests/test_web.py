@@ -80,7 +80,7 @@ def test_health_and_config(tmp_path):
     with make_client(tmp_path) as c:
         assert c.get("/api/health").json()["status"] == "ok"
         cfg = c.get("/api/config").json()
-        assert cfg["live_enabled"] is True and cfg["model"] == "gpt-4o-mini"
+        assert cfg["live_enabled"] is True and cfg["model"] == "gpt-5.4-mini"
         assert "sk-test" not in json.dumps(cfg)
 
 

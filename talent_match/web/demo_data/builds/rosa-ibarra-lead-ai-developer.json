@@ -4,73 +4,85 @@
   "job_id": "senior-lead-ai-developer",
   "job_title": "Senior/Lead AI Developer",
   "notes": null,
-  "generated_at": "2026-11-21T04:22:07+00:00",
+  "generated_at": "2026-11-25T16:06:41+00:00",
   "requirements": {
     "title": "Senior/Lead AI Developer",
     "seniority": "Senior",
     "core_skills": [
       {
-        "core_skill": "AI System Architecture",
+        "core_skill": "Production LLM systems",
         "additional_skills": [
           "RAG pipelines",
+          "LLM architecture",
           "model routing",
+          "OpenAI API",
+          "Anthropic API",
+          "Google Gemini API"
+        ]
+      },
+      {
+        "core_skill": "Retrieval-Augmented Generation (RAG)",
+        "additional_skills": [
           "vector databases",
-          "evaluation infrastructure"
+          "hybrid semantic search",
+          "embedding strategies",
+          "retrieval techniques"
         ]
       },
       {
-        "core_skill": "Production AI Development",
+        "core_skill": "AI data pipelines",
         "additional_skills": [
-          "LLM systems",
-          "data optimization",
-          "real-world complexity handling"
+          "SQL",
+          "CSV",
+          "PDF processing",
+          "document ingestion",
+          "email ingestion",
+          "structured data",
+          "unstructured data"
         ]
       },
       {
-        "core_skill": "Data Pipeline Development",
+        "core_skill": "Agentic AI systems",
         "additional_skills": [
-          "structured data processing",
-          "unstructured data processing",
-          "ingestion pipelines"
-        ]
-      },
-      {
-        "core_skill": "Cloud Deployment",
-        "additional_skills": [
-          "Azure"
-        ]
-      },
-      {
-        "core_skill": "Evaluation Methodologies",
-        "additional_skills": [
-          "hallucination mitigation",
-          "drift detection",
-          "quality control"
-        ]
-      },
-      {
-        "core_skill": "Agentic Systems Development",
-        "additional_skills": [
-          "multi-agent systems",
-          "agent patterns",
+          "multi-agent workflows",
           "function calling",
           "orchestration"
         ]
       },
       {
-        "core_skill": "AI FinOps",
+        "core_skill": "AI evaluation and quality control",
         "additional_skills": [
-          "cost management",
-          "latency management",
-          "throughput management"
+          "hallucination mitigation",
+          "drift detection",
+          "evaluation pipelines",
+          "safety mechanisms"
+        ]
+      },
+      {
+        "core_skill": "Cloud AI deployment on Azure",
+        "additional_skills": [
+          "cloud-native AI systems",
+          "operating AI services"
+        ]
+      },
+      {
+        "core_skill": "AI performance and cost optimization",
+        "additional_skills": [
+          "latency optimization",
+          "throughput optimization",
+          "AI FinOps",
+          "token usage optimization"
         ]
       }
     ],
     "nice_to_have": [],
     "must_have_constraints": [
-      "Full-time, US-based role",
-      "Ability to work PST ± 4 hours",
-      "Professional references required"
+      "Full-time role",
+      "US-based candidates only",
+      "Must be able to work PST ± 4 hours",
+      "Excellent English communication required",
+      "Professional references required",
+      "Must be located in and performing services in the United States, excluding Alaska, Hawaii, Nevada, South Carolina, and West Virginia"
     ]
   },
   "name": "Rosa Ibarra",
@@ -81,8 +93,8 @@
     "links": []
   },
   "resume": {
-    "headline": "AI Engineer II | Machine Learning Engineer",
-    "summary": "AI engineer with 6 years of professional experience specializing in cybersecurity solutions, machine learning model development, and model monitoring. Experience includes deploying production ML systems, improving inference speed, and leading a team of 3 data scientists on prompt engineering work. Strong background in Python, SQL, OpenCV, and security-focused data analysis.",
+    "headline": "AI Engineer | Machine Learning, Model Monitoring, and Prompt Engineering",
+    "summary": "AI engineer with 6 years of professional experience building and deploying machine learning solutions in cybersecurity. Strong background in model monitoring, optimization, prompt engineering, and SQL, with experience leading a small team and improving detection performance and inference speed. Holds an M.S. in Computer Science with a specialization in Machine Learning and Cybersecurity.",
     "experience": [
       {
         "title": "AI Engineer II",
@@ -145,8 +157,9 @@
       {
         "category": "Machine Learning & AI",
         "items": [
+          "Prompt Engineering",
           "Model Monitoring",
-          "Prompt Engineering"
+          "ONNX"
         ]
       },
       {
@@ -157,10 +170,9 @@
         ]
       },
       {
-        "category": "Computer Vision & Deployment",
+        "category": "Computer Vision",
         "items": [
-          "OpenCV",
-          "ONNX"
+          "OpenCV"
         ]
       }
     ],
@@ -169,76 +181,111 @@
     ],
     "work_authorization": null
   },
-  "resume_text": "Rosa Ibarra\nAI Engineer II | Machine Learning Engineer\nColumbus, OH | (614) 555-0129 | rosa.ibarra@example.com\n\nSUMMARY\nAI engineer with 6 years of professional experience specializing in cybersecurity solutions, machine learning model development, and model monitoring. Experience includes deploying production ML systems, improving inference speed, and leading a team of 3 data scientists on prompt engineering work. Strong background in Python, SQL, OpenCV, and security-focused data analysis.\n\nEXPERIENCE\nAI Engineer II, SecureGuard Technologies (Columbus, OH | Jan 2023 – Present)\n- Develop and optimize machine learning models to detect and prevent cybersecurity threats, reducing incident response time by 25% through advanced model monitoring techniques.\n- Led a team of 3 data scientists in the development of a novel prompt engineering framework, improving threat analysis speed by 15%.\n- Integrated ONNX models into existing security systems, resulting in a 20% increase in model inference speed.\n- Implemented OpenCV-based surveillance algorithms that enhanced real-time threat detection accuracy by 30%.\nMachine Learning Engineer, CyberNet Solutions (Columbus, OH | Jun 2020 – Dec 2022)\n- Designed and deployed machine learning models for fraud detection, achieving a 40% reduction in false positives.\n- Conducted regular model monitoring and tuning to ensure optimal performance under varying network conditions.\n- Developed custom OpenCV solutions for enhanced video surveillance applications.\nData Analyst, DataSecure Corp (Columbus, OH | Jul 2018 – May 2020)\n- Analyzed cybersecurity data to inform strategic decisions, contributing to a 10% decrease in security breaches.\n- Implemented data preprocessing and feature extraction techniques for improved machine learning outcomes.\n\nPROJECTS\nAI-Driven Malware Detection: Developed a machine learning-based system to detect new strains of malware, improving early detection rates by 35%. Utilized prompt engineering to refine threat recognition algorithms.\n\nEDUCATION\nMaster of Science in Computer Science, Ohio State University, 2018 — Specialization in Machine Learning and Cybersecurity\nBachelor of Science in Information Technology, Ohio University, 2016 — Focused on data analysis and security protocols\n\nSKILLS\nMachine Learning & AI: Model Monitoring, Prompt Engineering\nProgramming & Data: Python, SQL\nComputer Vision & Deployment: OpenCV, ONNX\n\nCERTIFICATIONS\n- Certified Information Systems Security Professional (CISSP)",
+  "resume_text": "Rosa Ibarra\nAI Engineer | Machine Learning, Model Monitoring, and Prompt Engineering\nColumbus, OH | (614) 555-0129 | rosa.ibarra@example.com\n\nSUMMARY\nAI engineer with 6 years of professional experience building and deploying machine learning solutions in cybersecurity. Strong background in model monitoring, optimization, prompt engineering, and SQL, with experience leading a small team and improving detection performance and inference speed. Holds an M.S. in Computer Science with a specialization in Machine Learning and Cybersecurity.\n\nEXPERIENCE\nAI Engineer II, SecureGuard Technologies (Columbus, OH | Jan 2023 – Present)\n- Develop and optimize machine learning models to detect and prevent cybersecurity threats, reducing incident response time by 25% through advanced model monitoring techniques.\n- Led a team of 3 data scientists in the development of a novel prompt engineering framework, improving threat analysis speed by 15%.\n- Integrated ONNX models into existing security systems, resulting in a 20% increase in model inference speed.\n- Implemented OpenCV-based surveillance algorithms that enhanced real-time threat detection accuracy by 30%.\nMachine Learning Engineer, CyberNet Solutions (Columbus, OH | Jun 2020 – Dec 2022)\n- Designed and deployed machine learning models for fraud detection, achieving a 40% reduction in false positives.\n- Conducted regular model monitoring and tuning to ensure optimal performance under varying network conditions.\n- Developed custom OpenCV solutions for enhanced video surveillance applications.\nData Analyst, DataSecure Corp (Columbus, OH | Jul 2018 – May 2020)\n- Analyzed cybersecurity data to inform strategic decisions, contributing to a 10% decrease in security breaches.\n- Implemented data preprocessing and feature extraction techniques for improved machine learning outcomes.\n\nPROJECTS\nAI-Driven Malware Detection: Developed a machine learning-based system to detect new strains of malware, improving early detection rates by 35%. Utilized prompt engineering to refine threat recognition algorithms.\n\nEDUCATION\nMaster of Science in Computer Science, Ohio State University, 2018 — Specialization in Machine Learning and Cybersecurity\nBachelor of Science in Information Technology, Ohio University, 2016 — Focused on data analysis and security protocols\n\nSKILLS\nMachine Learning & AI: Prompt Engineering, Model Monitoring, ONNX\nProgramming & Data: Python, SQL\nComputer Vision: OpenCV\n\nCERTIFICATIONS\n- Certified Information Systems Security Professional (CISSP)",
   "changes": [
-    "Reordered experience to lead with the current AI Engineer II role and its most relevant production ML and optimization work.",
-    "Highlighted prompt engineering, model monitoring, inference speed, and deployment-related accomplishments to align with the role’s production AI focus.",
-    "Kept the summary tightly grounded in the profile while emphasizing hands-on ML systems work and team leadership.",
-    "Grouped skills into concise categories and prioritized the most relevant technical areas from the profile.",
-    "Included the malware detection project because it best supports applied AI system development and threat detection work."
+    "Reordered experience to lead with the current AI Engineer II role and the most relevant machine learning achievements.",
+    "Emphasized production-oriented work such as model monitoring, deployment, optimization, and inference speed improvements.",
+    "Kept the prompt engineering and team leadership bullet prominent because it is the closest match to agentic/LLM-adjacent work in the profile.",
+    "Condensed older roles to the strongest machine learning and data-preprocessing bullets to keep the resume focused.",
+    "Used only verified skills from the profile and grouped them into broader categories for readability."
   ],
   "gaps": [
     {
-      "requirement": "RAG pipelines, vector databases, model routing, and evaluation infrastructure",
-      "suggestion": "If true, add these to the summary, skills, or a relevant experience bullet with specific systems you built or owned."
+      "requirement": "Production LLM systems, RAG pipelines, model routing, and major LLM APIs (OpenAI, Anthropic, Google Gemini)",
+      "suggestion": "If true, add these to the summary, skills, or a project bullet with the specific systems you built and the APIs used."
     },
     {
-      "requirement": "Production LLM systems and cloud deployment on Azure",
-      "suggestion": "If true, add the LLM platforms and Azure services used in a position bullet or skills section."
+      "requirement": "Retrieval-Augmented Generation (RAG), vector databases, hybrid semantic search, embedding strategies, and retrieval techniques",
+      "suggestion": "If true, add a project or experience bullet describing the retrieval stack, vector store, and embedding/retrieval approach."
     },
     {
-      "requirement": "Structured and unstructured data ingestion pipelines",
-      "suggestion": "If true, describe the data sources and pipeline work in the most relevant role or project."
+      "requirement": "AI data pipelines for structured and unstructured data ingestion (CSV, PDF, documents, emails)",
+      "suggestion": "If true, add a bullet under the most relevant role describing ingestion, parsing, or preprocessing pipelines and the data types handled."
     },
     {
-      "requirement": "Agentic or multi-agent systems, function calling, and orchestration",
-      "suggestion": "If true, add a project or bullet showing the agent workflow, orchestration approach, and outcome."
+      "requirement": "Agentic AI systems, multi-agent workflows, function calling, and orchestration",
+      "suggestion": "If true, add a project or experience bullet showing agent workflows, orchestration logic, or function-calling implementation."
     },
     {
-      "requirement": "Evaluation methodologies such as hallucination mitigation, drift detection, and quality control",
-      "suggestion": "If true, expand the model monitoring bullets to name the evaluation methods and quality controls used."
+      "requirement": "Evaluation pipelines, hallucination mitigation, drift detection, and safety mechanisms",
+      "suggestion": "If true, expand the model monitoring bullets to name evaluation methods, quality controls, or mitigation steps used in production."
     },
     {
-      "requirement": "Full-time, US-based role, ability to work PST ± 4 hours, and professional references",
-      "suggestion": "These are application constraints rather than resume content; confirm them in the application or cover letter if true."
+      "requirement": "Cloud AI deployment on Azure and operating AI services",
+      "suggestion": "If true, add the cloud platform and deployment/operations details to the current or previous role bullets."
+    },
+    {
+      "requirement": "AI performance and cost optimization, including latency, throughput, token usage, and AI FinOps",
+      "suggestion": "If true, add a bullet quantifying latency, throughput, or cost improvements from model or system changes."
+    },
+    {
+      "requirement": "Full-time US-based role with PST ± 4 hours, excellent English communication, and professional references",
+      "suggestion": "These are not shown in the profile; add them only if true in your resume header, summary, or application materials, and provide references separately if requested."
     }
   ],
   "warnings": [],
   "before": {
     "candidate_name": "Rosa Ibarra",
-    "overall_fit_score": 50,
-    "strong_matches": [],
-    "gaps": [
-      "AI System Architecture",
-      "Production AI Development",
-      "Data Pipeline Development",
-      "Cloud Deployment",
-      "Evaluation Methodologies",
-      "Agentic Systems Development",
-      "AI FinOps"
+    "overall_fit_score": 28,
+    "strong_matches": [
+      "US-based candidate located in Columbus, OH",
+      "Strong Python and SQL skills",
+      "6 years of professional experience",
+      "Experience developing and deploying machine learning models",
+      "Model monitoring and optimization experience",
+      "Led a small team of data scientists",
+      "Excellent evidence of applied AI/ML work in production-like environments"
     ],
-    "red_flags": [],
-    "rationale": "Rosa Ibarra has experience in machine learning and cybersecurity but lacks direct experience in the core skills required for the Senior/Lead AI Developer role. There is no evidence of experience with AI system architecture, production AI development, or cloud deployment, which are critical for this position. Additionally, her background does not indicate familiarity with evaluation methodologies or agentic systems development, leading to a significant gap in qualifications.",
+    "gaps": [
+      "No evidence of production LLM systems or LLM architecture",
+      "No evidence of RAG pipelines, vector databases, hybrid semantic search, or embedding strategies",
+      "No evidence of OpenAI, Anthropic, or Google Gemini API experience",
+      "No evidence of AI data pipelines involving CSV, PDF processing, document ingestion, or email ingestion",
+      "No evidence of agentic AI systems, multi-agent workflows, function calling, or orchestration",
+      "No evidence of AI evaluation/quality control beyond general model monitoring; no hallucination mitigation, drift detection, or safety mechanisms mentioned",
+      "No evidence of Azure cloud deployment or operating AI services on Azure",
+      "No evidence of AI performance/cost optimization such as token, latency, throughput, or FinOps work",
+      "No evidence of PST availability, full-time availability, English communication level, or professional references",
+      "Location is in Ohio, but the resume does not confirm compliance with all geographic restrictions"
+    ],
+    "red_flags": [
+      "Background is primarily cybersecurity and computer vision rather than LLM/agentic AI",
+      "Senior/Lead AI Developer requirements are substantially more specialized than the resume demonstrates"
+    ],
+    "rationale": "Rosa Ibarra shows solid general ML experience, including model deployment, monitoring, optimization, Python, SQL, and team leadership. However, the resume does not provide evidence for the core LLM, RAG, agentic AI, Azure, or AI cost/performance optimization requirements. Based on the available text, this is a significant mismatch for a Senior/Lead AI Developer role focused on production LLM systems.",
     "recommendation": "No"
   },
   "after": {
     "candidate_name": "Rosa Ibarra",
-    "overall_fit_score": 65,
+    "overall_fit_score": 28,
     "strong_matches": [
-      "Experience in deploying production ML systems",
-      "Strong background in machine learning model development",
-      "Experience in model monitoring and optimization"
+      "6 years of professional AI/ML experience",
+      "Experience building and deploying machine learning solutions",
+      "Strong SQL background",
+      "Model monitoring and optimization experience",
+      "Prompt engineering experience",
+      "Led a small team of 3 data scientists",
+      "Improved inference speed and detection performance",
+      "Located in Columbus, OH (US-based)"
     ],
     "gaps": [
-      "No direct experience with AI System Architecture",
-      "No mention of RAG pipelines, model routing, vector databases, or evaluation infrastructure",
-      "No experience with Cloud Deployment specifically on Azure",
-      "No experience with Evaluation Methodologies such as hallucination mitigation or drift detection",
-      "No experience with Agentic Systems Development or AI FinOps"
+      "No evidence of production LLM systems or RAG pipelines",
+      "No evidence of LLM architecture, model routing, or use of OpenAI/Anthropic/Gemini APIs",
+      "No evidence of vector databases, hybrid semantic search, embedding strategies, or retrieval techniques",
+      "No evidence of AI data pipelines involving CSV, PDF processing, document/email ingestion, or structured/unstructured document workflows",
+      "No evidence of agentic AI systems, multi-agent workflows, function calling, or orchestration",
+      "No evidence of AI evaluation/quality control beyond model monitoring; no hallucination mitigation, drift detection, evaluation pipelines, or safety mechanisms explicitly stated",
+      "No evidence of Azure cloud deployment or operating AI services in Azure",
+      "No evidence of AI FinOps, token usage optimization, or explicit latency/throughput optimization beyond inference speed improvement",
+      "No evidence of full-time availability, PST overlap, English communication assessment, or professional references",
+      "State eligibility is unknown; resume shows Ohio, which is allowed, but no explicit confirmation of current work location/services in the US"
     ],
-    "red_flags": [],
-    "rationale": "Rosa has a solid background in machine learning and AI, particularly in cybersecurity applications, which demonstrates her ability to handle real-world complexities. However, she lacks direct experience in several core areas required for the Senior/Lead AI Developer role, such as AI System Architecture and Cloud Deployment on Azure. This results in a partial match with significant gaps in the required skills.",
-    "recommendation": "Maybe"
+    "red_flags": [
+      "Resume is centered on cybersecurity ML rather than senior/lead LLM application development",
+      "Missing most required LLM/RAG/agentic/cloud-AI competencies"
+    ],
+    "rationale": "Rosa has solid general ML experience, including model monitoring, prompt engineering, SQL, and team leadership, which are relevant but not sufficient for this Senior/Lead AI Developer role. The resume does not show hands-on experience with production LLM systems, RAG, agentic workflows, Azure deployment, or the other core requirements. Based on the evidence provided, this is a significant skills mismatch despite strong general AI/ML background.",
+    "recommendation": "No"
   },
   "original_resume": "Rosa_Ibarra_Resume.pdf",
   "sources": [
