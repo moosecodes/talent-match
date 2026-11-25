@@ -1,4 +1,6 @@
+import { useEffect, useState } from "react";
 import { NavLink, Link, Route, Routes, useLocation, useNavigate } from "react-router";
+import { api, type AppConfig } from "./api";
 import { useAuth } from "./auth";
 import Home from "./pages/Home";
 import DemoPage from "./pages/DemoPage";
@@ -15,6 +17,11 @@ export default function App() {
   const auth = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
+  const [config, setConfig] = useState<AppConfig | null>(null);
+  useEffect(() => {
+    api.config().then(setConfig).catch(() => setConfig(null));
+  }, []);
+  const versionInfo = config && `Talent Match v${config.version} · screening model ${config.model} · Build Resume writer ${config.builder_model}`;
   const logOut = () => {
     auth.logout();
     if (location.pathname === "/admin") navigate("/");
@@ -28,6 +35,12 @@ export default function App() {
             <img src="/favicon.svg" alt="" />
             <span>Talent Match</span>
           </Link>
+          {config && (
+            <span className="app-meta" title={versionInfo ?? undefined}>
+              <span className="app-version">v{config.version}</span>
+              <span className="app-model">{config.model}</span>
+            </span>
+          )}
           <nav className="nav" aria-label="Main">
             <NavLink to="/" end>
               Overview
@@ -74,6 +87,7 @@ export default function App() {
           </span>
           <span>AI scores support human review. They are not hiring decisions.</span>
           <span>Access codes are personal: each use is recorded with the time and IP address.</span>
+          {versionInfo && <span className="footer-version">{versionInfo}</span>}
         </div>
       </footer>
     </>

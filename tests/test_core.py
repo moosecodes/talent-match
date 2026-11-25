@@ -130,3 +130,14 @@ def test_access_code_list_parsing():
     s = Settings(_env_file=None, access_codes=" alpha, ,beta ")
     assert s.access_code_list == ["alpha", "beta"]
 
+
+def test_versions_match():
+    """The app version shows in the header; keep the Python and front-end copies in sync."""
+    import json
+    import tomllib
+
+    from talent_match import __version__
+
+    root = Path(__file__).resolve().parents[1]
+    assert tomllib.loads((root / "pyproject.toml").read_text())["project"]["version"] == __version__
+    assert json.loads((root / "frontend" / "package.json").read_text())["version"] == __version__

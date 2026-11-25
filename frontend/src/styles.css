@@ -80,6 +80,10 @@ code { font-family: var(--mono); font-size: 0.9em; background: var(--surface-2);
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text); font-size: 1.05rem; }
 .brand:hover { text-decoration: none; }
 .brand img { width: 26px; height: 26px; }
+.app-meta { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; white-space: nowrap; }
+.app-version { font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 2px 7px; border-radius: 999px; }
+.app-model { font-family: var(--mono); color: var(--text-3); border: 1px solid var(--border); padding: 1px 7px; border-radius: 999px; }
+.footer-version { font-family: var(--mono); font-size: 0.8rem; }
 .nav { display: flex; gap: 4px; margin-left: auto; }
 .nav a { color: var(--text-2); padding: 6px 12px; border-radius: var(--radius-sm); font-weight: 500; font-size: 0.95rem; }
 .nav a:hover { background: var(--surface-2); text-decoration: none; color: var(--text); }
@@ -323,6 +327,9 @@ textarea { resize: vertical; min-height: 96px; line-height: 1.5; }
 .skeleton { background: var(--surface-2); border-radius: var(--radius-sm); height: 1em; }
 
 /* ---------------------------------------------------------------- responsive */
+@media (max-width: 960px) {
+  .app-model { display: none; }
+}
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; gap: 24px; }
   .req-grid { grid-template-columns: 1fr; }
@@ -335,6 +342,7 @@ textarea { resize: vertical; min-height: 96px; line-height: 1.5; }
   .nav a, .nav-button { padding: 6px 8px; font-size: 0.9rem; }
   .nav { overflow-x: auto; scrollbar-width: none; }
   .brand span { display: none; }
+  .app-meta { display: none; }
   .table .hide-sm { display: none; }
   .score { min-width: 0; }
   .score-bar { display: none; }
