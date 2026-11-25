@@ -7,8 +7,8 @@
 # 2. Unpacks the release and builds/starts the container
 # 3. Waits for /api/health, then points `current` at the release
 #    (or restores the previous release if the health check fails)
-# 4. Adds the talent.moosecodes.net block to the shared Caddyfile once,
-#    validates it, and reloads Caddy (restoring the backup if invalid)
+# 4. Installs the talent.moosecodes.net block as /opt/caddy-sites/talent.caddy
+#    when it changed, validates it, and reloads Caddy (restoring it if invalid)
 set -euo pipefail
 
 RELEASE_NAME="$1"
@@ -18,7 +18,8 @@ OWNER="${SUDO_USER:-deploy}"
 UPLOADS="$(getent passwd "$OWNER" | cut -d: -f6)/talent-match-uploads"
 BIND=172.30.77.1      # gateway of the Caddy (edge) container's network
 PORT=8100
-CADDYFILE=/opt/yesterbox/app/deploy/Caddyfile
+SITES_DIR=/opt/caddy-sites   # imported by the Yesterbox edge Caddy
+SITE_FILE="$SITES_DIR/talent.caddy"
 DOMAIN=talent.moosecodes.net
 KEEP=5
 
@@ -84,24 +85,32 @@ ls -1dt "$BASE"/releases/* | tail -n +$((KEEP + 1)) | xargs -r rm -rf
 docker image prune -f >/dev/null
 
 # ----------------------------------------------------------------- 3. Caddy
-if grep -q "^$DOMAIN" "$CADDYFILE"; then
+# The Yesterbox edge Caddy imports every /opt/caddy-sites/*.caddy file (mounted
+# into the container at /etc/caddy/sites). Install this site's block there,
+# never in the Yesterbox git checkout, then validate and reload.
+SITE_SRC="$RELEASE/deploy/Caddyfile.talent"
+if cmp -s "$SITE_SRC" "$SITE_FILE"; then
   log "Caddy already serves $DOMAIN"
 else
-  log "Adding $DOMAIN to $CADDYFILE"
+  log "Installing $SITE_FILE"
   EDGE="$(docker ps --filter publish=443 --format '{{.Names}}' | head -n1)"
-  [ -n "$EDGE" ] || { echo "No container publishes :443; add deploy/Caddyfile.talent by hand."; exit 1; }
-  BACKUP="$CADDYFILE.bak-talent-$(date +%Y%m%d-%H%M%S)"
-  cp -p "$CADDYFILE" "$BACKUP"
-  # Append in place: the file is bind-mounted into the container, and
-  # replacing it (e.g. sed -i) would leave the container on the old copy.
-  { printf '\n'; cat "$RELEASE/deploy/Caddyfile.talent"; } >> "$CADDYFILE"
+  [ -n "$EDGE" ] || { echo "No container publishes :443; install $SITE_SRC as $SITE_FILE by hand."; exit 1; }
+  docker exec "$EDGE" test -d /etc/caddy/sites || {
+    echo "$EDGE does not mount $SITES_DIR at /etc/caddy/sites; deploy Yesterbox first."; exit 1; }
+  BACKUP=""
+  if [ -f "$SITE_FILE" ]; then
+    BACKUP="$(mktemp)"
+    cp -p "$SITE_FILE" "$BACKUP"
+  fi
+  install -m 644 -o "$OWNER" -g "$OWNER" "$SITE_SRC" "$SITE_FILE"
   if docker exec "$EDGE" caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile >/dev/null 2>&1; then
     docker exec "$EDGE" caddy reload --config /etc/caddy/Caddyfile --adapter caddyfile
-    echo "Caddy reloaded (backup at $BACKUP)."
+    echo "Caddy reloaded."
+    [ -z "$BACKUP" ] || rm -f "$BACKUP"
   else
-    echo "New Caddyfile failed validation; restoring backup."
+    echo "New site file failed validation; restoring the previous one."
     docker exec "$EDGE" caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile || true
-    cat "$BACKUP" > "$CADDYFILE"
+    if [ -n "$BACKUP" ]; then mv "$BACKUP" "$SITE_FILE"; else rm -f "$SITE_FILE"; fi
     exit 1
   fi
 fi

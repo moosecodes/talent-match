@@ -24,7 +24,7 @@ Caddy can reach it; the internet can't.
 | Current release | `/opt/talent-match/current` (symlink) |
 | Secrets | `/opt/talent-match/shared/talent.env` (root, mode 600, never in git) |
 | Compose file | `deploy/compose.production.yaml` (project name `talent-match`) |
-| Caddy site block | `deploy/Caddyfile.talent`, appended to `/opt/yesterbox/app/deploy/Caddyfile` |
+| Caddy site block | `deploy/Caddyfile.talent`, installed as `/opt/caddy-sites/talent.caddy` (imported by the Yesterbox edge Caddy) |
 | Port | `172.30.77.1:8100` |
 
 ## Before the first deploy
@@ -57,10 +57,11 @@ You'll be asked for the deploy user's sudo password once. The script:
    container;
 3. waits for `/api/health`, then switches `current`. If the health check fails
    it prints the logs and restarts the previous release;
-4. on the first deploy only, backs up the shared Caddyfile, appends the
-   `talent.moosecodes.net` block, validates it inside the Caddy container and
-   reloads Caddy. If validation fails it restores the backup, so Yesterbox and
-   the RAG chatbot are never left with a broken config.
+4. whenever `deploy/Caddyfile.talent` has changed, installs it as
+   `/opt/caddy-sites/talent.caddy`, validates the config inside the Caddy
+   container and reloads Caddy. If validation fails it puts the previous file
+   back, so Yesterbox and the RAG chatbot are never left with a broken config.
+   It never edits the Yesterbox Caddyfile.
 
 ### Deploying from GitHub Actions (optional)
 

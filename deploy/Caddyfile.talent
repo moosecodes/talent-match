@@ -1,6 +1,7 @@
-# Site block appended to the Caddyfile of the Caddy that owns :80/:443 on the
-# droplet (the Yesterbox "edge" container). deploy/remote-deploy.sh adds it
-# once, validates the config, and reloads Caddy.
+# Site block for the Caddy that owns :80/:443 on the droplet (the Yesterbox
+# "edge" container). deploy/remote-deploy.sh installs it as
+# /opt/caddy-sites/talent.caddy, which that Caddy imports, then validates the
+# config and reloads Caddy.
 talent.moosecodes.net {
     # 25 resumes x 5 MB plus the job description, with headroom
     request_body {
