@@ -52,7 +52,7 @@ export default function LoginForm({ eyebrow = "Log in", title = "Log in with you
       {error && <div className="alert alert-error">{error}</div>}
       <div className="row" style={{ justifyContent: "space-between" }}>
         <button className="btn btn-primary" disabled={busy || !code.trim()}>
-          {busy ? "Checking…" : "Log in"}
+          {busy ? "Checking…" : "Log In"}
         </button>
         <span className="small muted">You stay logged in on this browser until you log out.</span>
       </div>

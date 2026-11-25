@@ -38,10 +38,10 @@ export default function Home() {
           </p>
           <div className="row">
             <Link to="/demo" className="btn btn-primary">
-              See the demo
+              See the Demo
             </Link>
             <Link to="/screen" className="btn btn-secondary">
-              Screen your own resumes
+              Screen Your Own Resumes
             </Link>
           </div>
         </div>

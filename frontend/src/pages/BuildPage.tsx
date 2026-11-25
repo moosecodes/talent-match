@@ -107,7 +107,7 @@ function BuildForm({ config, code }: { config: AppConfig; code: string }) {
         <div className="segmented" role="tablist" aria-labelledby="job-label">
           {(["link", "upload", "paste"] as JobMode[]).map((m) => (
             <button key={m} type="button" role="tab" aria-selected={mode === m} onClick={() => setMode(m)}>
-              {m === "link" ? "Link" : m === "upload" ? "Upload" : "Paste text"}
+              {m === "link" ? "Link" : m === "upload" ? "Upload" : "Paste Text"}
             </button>
           ))}
         </div>
@@ -195,7 +195,7 @@ function BuildForm({ config, code }: { config: AppConfig; code: string }) {
 
       <div className="row">
         <button className="btn btn-primary" onClick={submit} disabled={!jobReady || !candidateReady || submitting}>
-          {submitting ? (mode === "link" ? "Reading the job posting…" : "Uploading…") : "Build my resume"}
+          {submitting ? (mode === "link" ? "Reading the Job Posting…" : "Uploading…") : "Build My Resume"}
         </button>
         <span className="small muted">
           Writer: <code>{config.builder_model}</code> · {config.screenings_left_today} runs left today

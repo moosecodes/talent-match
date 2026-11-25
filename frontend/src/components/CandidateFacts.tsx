@@ -15,7 +15,7 @@ export default function CandidateFacts({ candidate }: { candidate: CandidateResu
     <div className="facts">
       {years != null && (
         <div className="fact">
-          <div className="fact-label">Years of experience</div>
+          <div className="fact-label">Years of Experience</div>
           <div className="fact-value">{formatYears(years)}</div>
         </div>
       )}

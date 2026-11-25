@@ -27,10 +27,7 @@ export default function Results({ result, jobFile, csvUrl, meta, onViewJob, onVi
       {result.results.length > 0 && (
         <section>
           <div className="section-head">
-            <div>
-              <div className="eyebrow">Stage 3 · Ranking</div>
-              <h2>Top candidates</h2>
-            </div>
+            <h2>Top Candidates</h2>
           </div>
           <TopPicks results={result.results} onViewResume={onViewResume} resumePdfUrl={resumePdfUrl} />
         </section>
@@ -40,10 +37,7 @@ export default function Results({ result, jobFile, csvUrl, meta, onViewJob, onVi
 
       <section>
         <div className="section-head">
-          <div>
-            <div className="eyebrow">Stage 2 · Evaluations</div>
-            <h2>All candidates</h2>
-          </div>
+          <h2>All Candidates</h2>
           <div className="row">
             {meta}
             {csvUrl && (

@@ -294,7 +294,8 @@ textarea { resize: vertical; min-height: 96px; line-height: 1.5; }
 .row-actions { white-space: nowrap; text-align: right; }
 .row-actions .btn { margin-right: 6px; }
 .pick-action { margin-top: 6px; }
-.req-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; flex-wrap: wrap; }
+.req-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.req-head h2 { margin: 0; }
 .dialog {
   width: min(760px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); padding: 0;
   border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text);

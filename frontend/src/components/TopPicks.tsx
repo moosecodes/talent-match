@@ -22,7 +22,7 @@ export default function TopPicks({
     <div className="picks-grid">
       {picks.map((c, i) => (
         <article key={c.resume_file} className={`card pick${i === 0 ? " top" : ""}`}>
-          <div className="pick-label">{i === 0 ? "Top pick" : `Runner-up #${i}`}</div>
+          <div className="pick-label">{i === 0 ? "Top Pick" : `Runner-Up #${i}`}</div>
           <div className="pick-head">
             <div style={{ minWidth: 0 }}>
               <div className="pick-name">{displayName(c.candidate_name)}</div>

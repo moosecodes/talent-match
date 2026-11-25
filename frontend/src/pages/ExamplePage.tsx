@@ -46,7 +46,7 @@ export default function ExamplePage() {
         }
         action={
           <Link to="/build" className="btn btn-primary">
-            Build your own
+            Build Your Own
           </Link>
         }
       />

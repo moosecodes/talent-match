@@ -18,7 +18,7 @@ export default function JobListingsDialog({ demos, initialId = null, onShowResul
 
   if (!selected) {
     return (
-      <Dialog title="Job listings" subtitle={`${demos.length} sample job descriptions`} onClose={onClose}>
+      <Dialog title="Job Listings" subtitle={`${demos.length} sample job descriptions`} onClose={onClose}>
         <ul className="listings">
           {demos.map((d) => (
             <li key={d.id}>
@@ -46,10 +46,10 @@ export default function JobListingsDialog({ demos, initialId = null, onShowResul
       actions={
         <>
           <button type="button" className="btn btn-ghost" onClick={() => setSelectedId(null)}>
-            ‹ All listings
+            ‹ All Listings
           </button>
           <button type="button" className="btn btn-primary" onClick={() => onShowResults(selected.id)}>
-            See ranked candidates
+            See Ranked Candidates
           </button>
         </>
       }

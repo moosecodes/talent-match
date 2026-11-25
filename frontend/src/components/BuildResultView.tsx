@@ -81,7 +81,7 @@ export default function BuildResultView({ result, pdfUrl, docxUrl, eyebrow = "Bu
                 Word
               </a>
               <button type="button" className="btn btn-ghost" onClick={copy}>
-                {copied ? "Copied" : "Copy text"}
+                {copied ? "Copied" : "Copy Text"}
               </button>
             </div>
             {keepNote && (

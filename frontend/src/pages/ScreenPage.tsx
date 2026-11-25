@@ -129,7 +129,7 @@ function UploadForm({ config, code }: { config: AppConfig; code: string }) {
 
       <div className="row">
         <button className="btn btn-primary" onClick={submit} disabled={!job || !resumes.length || submitting}>
-          {submitting ? "Uploading…" : `Screen ${resumes.length || ""} resume${resumes.length === 1 ? "" : "s"}`}
+          {submitting ? "Uploading…" : `Screen ${resumes.length || ""} Resume${resumes.length === 1 ? "" : "s"}`}
         </button>
         <span className="small muted">{config.screenings_left_today} screenings left today on this server</span>
       </div>

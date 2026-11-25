@@ -24,7 +24,7 @@ export default function AdminPage() {
         <h1 style={{ fontSize: "1.6rem" }}>Admin only</h1>
         <p className="muted">You're logged in with a code that can use the app but not manage codes.</p>
         <Link to="/" className="btn btn-primary">
-          Back to the app
+          Back to the App
         </Link>
       </div>
     );
@@ -151,7 +151,7 @@ function CodeManager({ admin }: { admin: string }) {
                         <code>{c.code}</code>
                         <div className="row" style={{ gap: 4, marginTop: 4 }}>
                           <CopyButton text={c.code} label="Copy" />
-                          <CopyButton text={inviteLink(c.code)} label="Copy link" />
+                          <CopyButton text={inviteLink(c.code)} label="Copy Link" />
                         </div>
                       </td>
                       <td className="num">{c.visits}</td>
@@ -234,7 +234,7 @@ function CreateCode({ admin, onCreated }: { admin: string; onCreated: (c: Recrui
           <input id="custom" type="text" maxLength={64} placeholder="Leave empty to generate one" value={custom} onChange={(e) => setCustom(e.target.value)} />
         </div>
         <button className="btn btn-primary" disabled={busy || !note.trim()}>
-          {busy ? "Creating…" : "Create code"}
+          {busy ? "Creating…" : "Create Code"}
         </button>
       </div>
       {error && <div className="alert alert-error">{error}</div>}
@@ -251,7 +251,7 @@ function NewCodeNotice({ code, onDismiss }: { code: RecruiterCode; onDismiss: ()
       </div>
       <div className="row">
         <code className="invite-link">{inviteLink(code.code)}</code>
-        <CopyButton text={inviteLink(code.code)} label="Copy link" primary />
+        <CopyButton text={inviteLink(code.code)} label="Copy Link" primary />
         <button type="button" className="btn btn-ghost btn-sm" onClick={onDismiss}>
           Dismiss
         </button>

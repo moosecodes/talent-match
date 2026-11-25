@@ -33,7 +33,7 @@ export default function DemoPage() {
       <div className="section-head" style={{ marginBottom: 20 }}>
         <div>
           <div className="eyebrow">Demo</div>
-          <h1 style={{ marginBottom: 8 }}>Sample screening results</h1>
+          <h1 style={{ marginBottom: 8 }}>Sample Screening Results</h1>
           <p className="muted" style={{ margin: 0, maxWidth: "48em" }}>
             Real model output for the job descriptions supplied with the course assignment, screened against 200
             fictional junior, mid-level and senior candidates generated for this demo. Results were computed ahead of
@@ -42,10 +42,10 @@ export default function DemoPage() {
         </div>
         <div className="row">
           <button type="button" className="btn btn-secondary" onClick={() => setJobView("")} disabled={!demos?.length}>
-            Job listings
+            Job Listings
           </button>
           <Link to="/screen" className="btn btn-primary">
-            Screen your own
+            Screen Your Own
           </Link>
         </div>
       </div>
@@ -101,7 +101,7 @@ export default function DemoPage() {
       {resume && demo && <ResumeDialog demoId={demo.id} candidate={resume} onClose={() => setResume(null)} />}
 
       <div style={{ marginTop: 48 }}>
-        <ExampleList title="Build Resume examples: tailoring a candidate's resume to these jobs" />
+        <ExampleList title="Build Resume Examples: Tailoring a Candidate's Resume to These Jobs" />
       </div>
     </>
   );

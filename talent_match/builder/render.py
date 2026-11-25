@@ -212,7 +212,7 @@ def docx_bytes(name: str, c: dict, info: dict) -> bytes:
 
 # --------------------------------------------------------------- plain text
 def plain_text(name: str, c: dict, info: dict) -> str:
-    """The resume as text: what the scorer reads and what "Copy text" copies."""
+    """The resume as text: what the scorer reads and what "Copy Text" copies."""
     lines = [name]
     if c.get("headline"):
         lines.append(c["headline"])

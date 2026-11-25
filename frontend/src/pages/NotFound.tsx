@@ -6,7 +6,7 @@ export default function NotFound() {
       <h1 style={{ fontSize: "1.6rem" }}>Page not found</h1>
       <p className="muted">That page doesn't exist.</p>
       <Link to="/" className="btn btn-primary">
-        Go home
+        Go Home
       </Link>
     </div>
   );

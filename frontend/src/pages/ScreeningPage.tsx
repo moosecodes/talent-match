@@ -88,7 +88,7 @@ export default function ScreeningPage() {
         <h1 style={{ fontSize: "1.6rem" }}>Screening not found</h1>
         <p className="muted">{state.error}</p>
         <Link to="/screen" className="btn btn-primary">
-          Start a new screening
+          Start a New Screening
         </Link>
       </div>
     );
@@ -103,7 +103,7 @@ export default function ScreeningPage() {
             <h1 style={{ marginBottom: 0 }}>Results</h1>
           </div>
           <Link to="/screen" className="btn btn-secondary">
-            New screening
+            New Screening
           </Link>
         </div>
         <Results result={state.result} csvUrl={api.screeningCsvUrl(jobId)} />
@@ -127,7 +127,7 @@ export default function ScreeningPage() {
 
       {state.phase === "failed" ? (
         <div className="alert alert-error">
-          {state.error} <Link to="/screen">Try again</Link>
+          {state.error} <Link to="/screen">Try Again</Link>
         </div>
       ) : (
         <div className="card stack">

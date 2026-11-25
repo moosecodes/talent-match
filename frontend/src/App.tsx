@@ -33,16 +33,16 @@ export default function App() {
               Overview
             </NavLink>
             <NavLink to="/demo">Demo</NavLink>
-            <NavLink to="/screen">Screen resumes</NavLink>
+            <NavLink to="/screen">Screen Resumes</NavLink>
             <NavLink to="/build">Build Resume</NavLink>
             {auth.admin && <NavLink to="/admin">Admin</NavLink>}
             {auth.status === "in" ? (
               <button type="button" className="nav-button" onClick={logOut}>
-                Log out
+                Log Out
               </button>
             ) : (
               <NavLink to={location.pathname === "/" || location.pathname === "/login" ? "/login" : `/login?next=${encodeURIComponent(location.pathname)}`}>
-                Log in
+                Log In
               </NavLink>
             )}
           </nav>

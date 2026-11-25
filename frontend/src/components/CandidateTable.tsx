@@ -119,7 +119,7 @@ export default function CandidateTable({ results, onViewResume, resumePdfUrl }: 
                       <td colSpan={6}>
                         <div className="detail-grid">
                           <div>
-                            <h4>Strong matches</h4>
+                            <h4>Strong Matches</h4>
                             <Chips items={c.strong_matches} tone="good" />
                           </div>
                           <div>
@@ -127,7 +127,7 @@ export default function CandidateTable({ results, onViewResume, resumePdfUrl }: 
                             <Chips items={c.gaps} tone="warn" />
                           </div>
                           <div>
-                            <h4>Red flags</h4>
+                            <h4>Red Flags</h4>
                             <Chips items={c.red_flags} tone="bad" />
                           </div>
                         </div>

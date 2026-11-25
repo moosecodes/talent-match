@@ -29,7 +29,7 @@ export default function AccessGate({ feature, children, locked }: Props) {
         <h1 style={{ fontSize: "1.6rem" }}>{feature} is off</h1>
         <p className="muted">This deployment only shows pre-computed results.</p>
         <Link to="/demo" className="btn btn-primary">
-          See the demo
+          See the Demo
         </Link>
       </div>
     );

@@ -11,10 +11,10 @@ export default function Requirements({ req, jobFile, onViewJob }: Props) {
   return (
     <section className="card" aria-labelledby="req-title">
       <div className="req-head">
-        <div className="eyebrow">Stage 1 · Extracted job requirements</div>
+        <h2>Extracted Job Requirements</h2>
         {onViewJob && (
           <button type="button" className="btn btn-secondary btn-sm" onClick={onViewJob}>
-            View job description
+            View Job Description
           </button>
         )}
       </div>
@@ -27,7 +27,7 @@ export default function Requirements({ req, jobFile, onViewJob }: Props) {
       </p>
       <div className="req-grid">
         <div>
-          <h4 className="small muted">Core skills ({req.core_skills.length})</h4>
+          <h4 className="small muted">Core Skills ({req.core_skills.length})</h4>
           <ol className="skill-list">
             {req.core_skills.map((group, i) => (
               <li key={`${group.core_skill}-${i}`}>
@@ -45,7 +45,7 @@ export default function Requirements({ req, jobFile, onViewJob }: Props) {
         </div>
         <div className="stack">
           <div>
-            <h4 className="small muted">Hard constraints</h4>
+            <h4 className="small muted">Hard Constraints</h4>
             {req.must_have_constraints.length ? (
               <ul className="list-plain">
                 {req.must_have_constraints.map((c, i) => (
@@ -57,7 +57,7 @@ export default function Requirements({ req, jobFile, onViewJob }: Props) {
             )}
           </div>
           <div>
-            <h4 className="small muted">Nice to have</h4>
+            <h4 className="small muted">Nice to Have</h4>
             <Chips items={req.nice_to_have} empty="None listed" />
           </div>
         </div>

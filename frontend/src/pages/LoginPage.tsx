@@ -22,7 +22,7 @@ export default function LoginPage() {
         </div>
         <div className="row">
           <Link to="/screen" className="btn btn-primary">
-            Screen resumes
+            Screen Resumes
           </Link>
           <Link to="/build" className="btn btn-secondary">
             Build Resume
@@ -33,7 +33,7 @@ export default function LoginPage() {
             </Link>
           )}
           <button type="button" className="btn btn-ghost" onClick={auth.logout}>
-            Log out
+            Log Out
           </button>
         </div>
       </div>

@@ -292,7 +292,7 @@ export const api = {
   exampleDocxUrl: (id: string) => `/api/examples/${encodeURIComponent(id)}/resume.docx`,
 };
 
-// The logged-in access code, kept in this browser until "Log out". The
+// The logged-in access code, kept in this browser until "Log Out". The
 // server re-checks it on every request; storing it only saves retyping.
 const CODE_KEY = "talent-match:access-code";
 export const savedCode = {

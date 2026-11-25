@@ -74,7 +74,7 @@ export default function BuildResultPage() {
         <h1 style={{ fontSize: "1.6rem" }}>Resume not found</h1>
         <p className="muted">{state.error}</p>
         <Link to="/build" className="btn btn-primary">
-          Build a resume
+          Build a Resume
         </Link>
       </div>
     );
@@ -90,7 +90,7 @@ export default function BuildResultPage() {
         keepNote="Kept on the server for about an hour. Download it to keep it."
         action={
           <Link to="/build" className="btn btn-secondary">
-            Build another
+            Build Another
           </Link>
         }
       />
@@ -106,7 +106,7 @@ export default function BuildResultPage() {
       </div>
       {state.phase === "failed" ? (
         <div className="alert alert-error">
-          {state.error} <Link to="/build">Try again</Link>
+          {state.error} <Link to="/build">Try Again</Link>
         </div>
       ) : (
         <div className="card">
