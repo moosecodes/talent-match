@@ -11,9 +11,8 @@ services:
     restart: unless-stopped
     env_file:
       - ${TALENT_ENV_FILE:-/opt/talent-match/shared/talent.env}
-    # Published only on the gateway of the Docker network the Caddy (edge)
-    # container lives on, so Caddy can reach it but the internet can't.
-    # Same pattern as the RAG chatbot. Use 127.0.0.1 for a Caddy on the host.
+    # Published only on 127.0.0.1: the edge Caddy (host network) can reach it,
+    # the internet can't. remote-deploy.sh sets TALENT_BIND.
     ports:
       - "${TALENT_BIND:-127.0.0.1}:${TALENT_PORT:-8100}:8000"
     # Recruiter codes and their usage log (SQLite). The only writable,

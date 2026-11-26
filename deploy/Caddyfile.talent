@@ -1,5 +1,5 @@
-# Site block for the Caddy that owns :80/:443 on the droplet (the Yesterbox
-# "edge" container). deploy/remote-deploy.sh installs it as
+# Site block for the Caddy that owns :80/:443 on the droplet (the standalone
+# edge app in /opt/edge, host network). deploy/remote-deploy.sh installs it as
 # /opt/caddy-sites/talent.caddy, which that Caddy imports, then validates the
 # config and reloads Caddy.
 talent.moosecodes.net {
@@ -17,7 +17,7 @@ talent.moosecodes.net {
         -Server
     }
 
-    reverse_proxy 172.30.77.1:8100 {
+    reverse_proxy 127.0.0.1:8100 {
         flush_interval -1
     }
 }

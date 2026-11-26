@@ -9,6 +9,9 @@
 #    (or restores the previous release if the health check fails)
 # 4. Installs the talent.moosecodes.net block as /opt/caddy-sites/talent.caddy
 #    when it changed, validates it, and reloads Caddy (restoring it if invalid)
+#
+# Caddy is the standalone edge app in /opt/edge (container edge-caddy-1, host
+# network), so the app only listens on 127.0.0.1.
 set -euo pipefail
 
 RELEASE_NAME="$1"
@@ -16,15 +19,24 @@ TARBALL="$2"
 BASE=/opt/talent-match
 OWNER="${SUDO_USER:-deploy}"
 UPLOADS="$(getent passwd "$OWNER" | cut -d: -f6)/talent-match-uploads"
-BIND=172.30.77.1      # gateway of the Caddy (edge) container's network
+BIND=127.0.0.1        # the edge Caddy uses host networking
 PORT=8100
-SITES_DIR=/opt/caddy-sites   # imported by the Yesterbox edge Caddy
+EDGE=edge-caddy-1            # the Caddy container, from /opt/edge
+SITES_DIR=/opt/caddy-sites   # imported by the edge Caddy
 SITE_FILE="$SITES_DIR/talent.caddy"
 DOMAIN=talent.moosecodes.net
 KEEP=5
 
 [ "$(id -u)" -eq 0 ] || { echo "Run with sudo."; exit 1; }
 log() { printf '\n==> %s\n' "$*"; }
+
+# Before the edge cutover, Caddy ran in a Docker network and couldn't reach
+# 127.0.0.1, so moving the app there would take the site down. Check first.
+if [ "$(docker inspect -f '{{.State.Running}}' "$EDGE" 2>/dev/null)" != "true" ]; then
+  echo "$EDGE isn't running. This release needs the /opt/edge Caddy; do the cutover"
+  echo "(see the droplet-edge README) or deploy v1.3.0 instead."
+  exit 1
+fi
 
 # ---------------------------------------------------------------- 1. layout
 log "Preparing $BASE"
@@ -85,18 +97,14 @@ ls -1dt "$BASE"/releases/* | tail -n +$((KEEP + 1)) | xargs -r rm -rf
 docker image prune -f >/dev/null
 
 # ----------------------------------------------------------------- 3. Caddy
-# The Yesterbox edge Caddy imports every /opt/caddy-sites/*.caddy file (mounted
-# into the container at /etc/caddy/sites). Install this site's block there,
-# never in the Yesterbox git checkout, then validate and reload.
+# The edge Caddy imports every /opt/caddy-sites/*.caddy file (mounted into the
+# container at /etc/caddy/sites). Install this site's block there, never in
+# /opt/edge, then validate and reload.
 SITE_SRC="$RELEASE/deploy/Caddyfile.talent"
 if cmp -s "$SITE_SRC" "$SITE_FILE"; then
   log "Caddy already serves $DOMAIN"
 else
   log "Installing $SITE_FILE"
-  EDGE="$(docker ps --filter publish=443 --format '{{.Names}}' | head -n1)"
-  [ -n "$EDGE" ] || { echo "No container publishes :443; install $SITE_SRC as $SITE_FILE by hand."; exit 1; }
-  docker exec "$EDGE" test -d /etc/caddy/sites || {
-    echo "$EDGE does not mount $SITES_DIR at /etc/caddy/sites; deploy Yesterbox first."; exit 1; }
   BACKUP=""
   if [ -f "$SITE_FILE" ]; then
     BACKUP="$(mktemp)"

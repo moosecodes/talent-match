@@ -1,22 +1,28 @@
 # Deployment
 
 Talent Match runs as one Docker container on the `yesterbox-prod-01` droplet,
-next to Yesterbox and the RAG chatbot. HTTPS is handled by the Caddy server in
-the Yesterbox `edge` container, which owns ports 80/443 for every site on the
-droplet.
+next to Yesterbox and the RAG chatbot. HTTPS is handled by the standalone edge
+Caddy (the `droplet-edge` repo, installed in `/opt/edge`, container
+`edge-caddy-1`). It owns ports 80/443 for every site on the droplet and
+doesn't belong to any app.
 
 ```
-Internet ──443──> Caddy (yesterbox "edge" container, 172.30.77.10)
-                     │  reverse_proxy 172.30.77.1:8100
+Internet ──443──> Caddy (edge-caddy-1, host network)
+                     │  reverse_proxy 127.0.0.1:8100
                      ▼
               talent-match container (uvicorn :8000)
                ├─ /api/*   FastAPI
                └─ /*       React build
 ```
 
-The container's port is published only on `172.30.77.1`, the gateway of the
-Docker network Caddy lives on, the same way the RAG chatbot uses `:8090`.
-Caddy can reach it; the internet can't.
+The container's port is published only on `127.0.0.1`. The edge Caddy uses
+host networking, so it can reach it; the internet can't. Talent Match shares
+no Docker network with any other app.
+
+Releases up to v1.3.0 listened on `172.30.77.1`, the gateway of Yesterbox's
+Docker network, where the old Caddy lived. v1.3.1 and later refuse to deploy
+until `edge-caddy-1` is running (see the cutover steps in the droplet-edge
+README).
 
 | What | Where |
 |---|---|
@@ -24,8 +30,8 @@ Caddy can reach it; the internet can't.
 | Current release | `/opt/talent-match/current` (symlink) |
 | Secrets | `/opt/talent-match/shared/talent.env` (root, mode 600, never in git) |
 | Compose file | `deploy/compose.production.yaml` (project name `talent-match`) |
-| Caddy site block | `deploy/Caddyfile.talent`, installed as `/opt/caddy-sites/talent.caddy` (imported by the Yesterbox edge Caddy) |
-| Port | `172.30.77.1:8100` |
+| Caddy site block | `deploy/Caddyfile.talent`, installed as `/opt/caddy-sites/talent.caddy` (imported by the edge Caddy) |
+| Port | `127.0.0.1:8100` |
 
 ## Before the first deploy
 
@@ -58,10 +64,10 @@ You'll be asked for the deploy user's sudo password once. The script:
 3. waits for `/api/health`, then switches `current`. If the health check fails
    it prints the logs and restarts the previous release;
 4. whenever `deploy/Caddyfile.talent` has changed, installs it as
-   `/opt/caddy-sites/talent.caddy`, validates the config inside the Caddy
-   container and reloads Caddy. If validation fails it puts the previous file
-   back, so Yesterbox and the RAG chatbot are never left with a broken config.
-   It never edits the Yesterbox Caddyfile.
+   `/opt/caddy-sites/talent.caddy`, validates the config inside
+   `edge-caddy-1` and reloads Caddy. If validation fails it puts the previous
+   file back, so the other sites are never left with a broken config. It
+   never edits `/opt/edge` or another app's site file.
 
 ### Deploying from GitHub Actions (optional)
 
@@ -80,7 +86,7 @@ and the repository secrets `DEPLOY_SSH_KEY`, `DEPLOY_HOST`
 ssh yesterbox
 sudo docker ps --filter name=talent-match
 sudo docker logs -f --tail 100 talent-match-app-1
-curl -s 172.30.77.1:8100/api/health
+curl -s 127.0.0.1:8100/api/health
 ```
 
 - **Rotate the admin code or the API key**: edit your local copy of `talent.env`
